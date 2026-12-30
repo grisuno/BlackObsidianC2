@@ -6,5 +6,5 @@
 - Symbols:
   - `loadDashboard` (function, line 10)
   - `loadImplantsList` (function, line 36)
-  - `openTerminal` (function, line 61)
-  - `logout` (function, line 65)
+  - `openTerminal` (function, line 62)
+  - `logout` (function, line 66)

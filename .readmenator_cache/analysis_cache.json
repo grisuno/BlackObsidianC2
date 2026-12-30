@@ -1,0 +1,60 @@
+{
+  "analysis_v2": {
+    "god_nodes": [
+      [
+        "app.py",
+        7.2
+      ],
+      [
+        "handlers.go",
+        1.7000000000000002
+      ],
+      [
+        "beacon_sessions.go",
+        1.4000000000000001
+      ],
+      [
+        "crypto.go",
+        1.3
+      ],
+      [
+        "web/js/dashboard.js",
+        0.4
+      ],
+      [
+        "main.go",
+        0.1
+      ],
+      [
+        "schemas.go",
+        0.1
+      ],
+      [
+        "install.sh",
+        0.0
+      ]
+    ],
+    "communities": [],
+    "surprising_connections": [],
+    "suggested_questions": [
+      "What does app.py depend on, and what depends on it? (0 connections)",
+      "What does handlers.go depend on, and what depends on it? (0 connections)",
+      "What does beacon_sessions.go depend on, and what depends on it? (0 connections)",
+      "What is StatusBar in app.py and how is it used?",
+      "What is beaconSession in beacon_sessions.go and how is it used?"
+    ]
+  },
+  "layers": {
+    "app.py": "utility",
+    "beacon_sessions.go": "utility",
+    "crypto.go": "utility",
+    "handlers.go": "presentation",
+    "install.sh": "utility",
+    "main.go": "utility",
+    "schemas.go": "utility",
+    "web/js/dashboard.js": "utility"
+  },
+  "security": {
+    "findings": []
+  }
+}

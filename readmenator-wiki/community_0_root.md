@@ -1,18 +1,19 @@
 # root
 
-*Community 0 | 7 files | cohesion 1.00*
+*Community 0 | 8 files | cohesion 1.00*
 
 ## Definition
 
-This community groups 7 file(s) rooted at `root` with dominant language go (cohesion 1.00). Central symbols: `AESDecrypt`, `AESEncrypt`, `GetAESKey`, `HandleDownload`, `HandleGetCommand`, `HandleGetConnectedClients`, `HandleGetResults`, `HandleIssueCommand`. Core file: `app.py` (72 symbols). Documented purpose: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:.
+This community groups 8 file(s) rooted at `root` with dominant language go (cohesion 1.00). Central symbols: `Accepts`, `BeaconHybridResponder`, `BeaconNewCounter`, `BeaconOpenFrame`, `BeaconReplayWindow`, `BeaconSealFrame`, `BeaconSessionKeys`, `BeaconSessionStore`. Core file: `app.py` (72 symbols). Documented purpose: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:.
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `app.py` | py | utility | 72 | yes |
-| `crypto.go` | go | utility | 3 | no |
-| `handlers.go` | go | presentation | 13 | no |
+| `beacon_sessions.go` | go | utility | 14 | no |
+| `crypto.go` | go | utility | 13 | no |
+| `handlers.go` | go | presentation | 17 | no |
 | `install.sh` | sh | utility | 0 | no |
 | `main.go` | go | utility | 1 | no |
 | `schemas.go` | go | utility | 1 | no |
@@ -48,8 +49,8 @@ This community groups 7 file(s) rooted at `root` with dominant language go (cohe
 - `toggle_view` (method, `app.py:601`) `def toggle_view(self)`
 - `show_table_view` (method, `app.py:611`) `def show_table_view(self)`
 - `show_card_view` (method, `app.py:656`) `def show_card_view(self)`
-- `login` (method, `app.py:662`) `def login()`
-- `show_notification` (method, `app.py:683`) `def show_notification(message, type)` - Mostrar notificación en el sistema
+- `login` (function, `app.py:662`) `def login()`
+- `show_notification` (function, `app.py:683`) `def show_notification(message, type)` - Mostrar notificación en el sistema
 
 ## Internal vs External Edges
 
@@ -67,7 +68,7 @@ This community groups 7 file(s) rooted at `root` with dominant language go (cohe
 
 ## Open Questions
 
-- Why do 6 file(s) lack file-level docs (e.g. `crypto.go`)? What purpose do they serve?
+- Why do 7 file(s) lack file-level docs (e.g. `beacon_sessions.go`)? What purpose do they serve?
 - Is the dangerous import `requests` in `app.py` still required, or can it be isolated?
 - What would break if the most connected file in root changed?
 - Should root be split, given cohesion 1.00?
@@ -75,6 +76,7 @@ This community groups 7 file(s) rooted at `root` with dominant language go (cohe
 ## Sources
 
 - `app.py`
+- `beacon_sessions.go`
 - `crypto.go`
 - `handlers.go`
 - `install.sh`

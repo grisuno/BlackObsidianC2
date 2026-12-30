@@ -12,7 +12,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: What does dashboard.js depend on, and what depends on it? (0 connections)
+### Q: What does beacon_sessions.go depend on, and what depends on it? (0 connections)
 
 - Status: unanswered
 
@@ -20,7 +20,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: What is the overall architecture of this codebase?
+### Q: What is beaconSession in beacon_sessions.go and how is it used?
 
 - Status: unanswered
 

@@ -1,8 +1,8 @@
 # Subsystem: root
 
 ## app.py
+- Doc: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación...
 - Layer: utility
-- Doc: app.py  Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licenci
 - Language: py
 - Symbols:
   - `setup_modern_theme` (function, line 73) `def setup_modern_theme()`
@@ -10,44 +10,44 @@
   - `ModernTreeview` (class, line 199) `class ModernTreeview(Frame)`
   - `ModernConsole` (class, line 256) `class ModernConsole(Frame)`
   - `ImplantCard` (class, line 391) `class ImplantCard(Frame)`
-  - `login` (method, line 662) `def login()`
-  - `show_notification` (method, line 683) `def show_notification(message, type)`
-  - `refresh_clients` (method, line 699) `def refresh_clients()`
-  - `select_client` (method, line 718) `def select_client(client_id)`
-  - `create_beacon_tab` (method, line 729) `def create_beacon_tab(client_id)`
-  - `load_implant_config` (method, line 756) `def load_implant_config(client_id)`
-  - `create_intel_tab` (method, line 769) `def create_intel_tab(parent, client_id)`
-  - `create_section_header` (method, line 850) `def create_section_header(parent, title)`
-  - `load_intel_data` (method, line 857) `def load_intel_data(client_id)`
-  - `is_client_active` (method, line 922) `def is_client_active(client_id)`
-  - `load_latest_client_info_dict` (method, line 928) `def load_latest_client_info_dict(client_id)`
-  - `refresh_table_view` (method, line 963) `def refresh_table_view(tree)`
-  - `create_table_view_frame` (method, line 987) `def create_table_view_frame(parent)`
-  - `toggle_global_view` (method, line 1021) `def toggle_global_view()`
-  - `create_section_header` (method, line 1042) `def create_section_header(parent, title)`
-  - `load_intel_data` (method, line 1049) `def load_intel_data(client_id)`
+  - `login` (function, line 662) `def login()`
+  - `show_notification` (function, line 683) `def show_notification(message, type)`
+  - `refresh_clients` (function, line 699) `def refresh_clients()`
+  - `select_client` (function, line 718) `def select_client(client_id)`
+  - `create_beacon_tab` (function, line 729) `def create_beacon_tab(client_id)`
+  - `load_implant_config` (function, line 756) `def load_implant_config(client_id)`
+  - `create_intel_tab` (function, line 769) `def create_intel_tab(parent, client_id)`
+  - `create_section_header` (function, line 850) `def create_section_header(parent, title)`
+  - `load_intel_data` (function, line 857) `def load_intel_data(client_id)`
+  - `is_client_active` (function, line 922) `def is_client_active(client_id)`
+  - `load_latest_client_info_dict` (function, line 928) `def load_latest_client_info_dict(client_id)`
+  - `refresh_table_view` (function, line 963) `def refresh_table_view(tree)`
+  - `create_table_view_frame` (function, line 987) `def create_table_view_frame(parent)`
+  - `toggle_global_view` (function, line 1021) `def toggle_global_view()`
+  - `create_section_header` (function, line 1042) `def create_section_header(parent, title)`
+  - `load_intel_data` (function, line 1049) `def load_intel_data(client_id)`
   - `LogHandler` (class, line 1115) `class LogHandler(FileSystemEventHandler)`
-  - `process_queue` (method, line 1163) `def process_queue()`
-  - `start_polling` (method, line 1181) `def start_polling()`
-  - `stop_polling` (method, line 1190) `def stop_polling()`
-  - `auto_refresh_clients` (method, line 1197) `def auto_refresh_clients()`
-  - `load_implants_data` (method, line 1206) `def load_implants_data()`
-  - `load_banners_data` (method, line 1218) `def load_banners_data()`
-  - `load_access_log` (method, line 1226) `def load_access_log()`
-  - `upload_file` (method, line 1244) `def upload_file()`
-  - `create_modern_ui` (method, line 1265) `def create_modern_ui()`
-  - `create_tools_grid` (method, line 1427) `def create_tools_grid(parent)`
-  - `create_tool_card` (method, line 1479) `def create_tool_card(parent, tool)`
-  - `create_modern_menu` (method, line 1503) `def create_modern_menu()`
-  - `setup_keyboard_shortcuts` (method, line 1541) `def setup_keyboard_shortcuts()`
-  - `export_logs` (method, line 1551) `def export_logs()`
-  - `manage_payloads` (method, line 1586) `def manage_payloads()`
-  - `show_statistics` (method, line 1626) `def show_statistics()`
-  - `show_settings` (method, line 1668) `def show_settings()`
-  - `show_help` (method, line 1721) `def show_help()`
-  - `show_about` (method, line 1792) `def show_about()`
-  - `on_closing` (method, line 1804) `def on_closing()`
-  - `main` (method, line 1811) `def main()`
+  - `process_queue` (function, line 1163) `def process_queue()`
+  - `start_polling` (function, line 1181) `def start_polling()`
+  - `stop_polling` (function, line 1190) `def stop_polling()`
+  - `auto_refresh_clients` (function, line 1197) `def auto_refresh_clients()`
+  - `load_implants_data` (function, line 1206) `def load_implants_data()`
+  - `load_banners_data` (function, line 1218) `def load_banners_data()`
+  - `load_access_log` (function, line 1226) `def load_access_log()`
+  - `upload_file` (function, line 1244) `def upload_file()`
+  - `create_modern_ui` (function, line 1265) `def create_modern_ui()`
+  - `create_tools_grid` (function, line 1427) `def create_tools_grid(parent)`
+  - `create_tool_card` (function, line 1479) `def create_tool_card(parent, tool)`
+  - `create_modern_menu` (function, line 1503) `def create_modern_menu()`
+  - `setup_keyboard_shortcuts` (function, line 1541) `def setup_keyboard_shortcuts()`
+  - `export_logs` (function, line 1551) `def export_logs()`
+  - `manage_payloads` (function, line 1586) `def manage_payloads()`
+  - `show_statistics` (function, line 1626) `def show_statistics()`
+  - `show_settings` (function, line 1668) `def show_settings()`
+  - `show_help` (function, line 1721) `def show_help()`
+  - `show_about` (function, line 1792) `def show_about()`
+  - `on_closing` (function, line 1804) `def on_closing()`
+  - `main` (function, line 1811) `def main()`
   - `__init__` (method, line 173) `def __init__(self, parent)`
   - `update_status` (method, line 188) `def update_status(self, text, connected)`
   - `update_time` (method, line 194) `def update_time(self)`
@@ -71,38 +71,71 @@
   - `toggle_view` (method, line 601) `def toggle_view(self)`
   - `show_table_view` (method, line 611) `def show_table_view(self)`
   - `show_card_view` (method, line 656) `def show_card_view(self)`
-  - `on_table_select` (method, line 1011) `def on_table_select(event)`
+  - `on_table_select` (function, line 1011) `def on_table_select(event)`
   - `__init__` (method, line 1116) `def __init__(self, log_dir)`
   - `on_modified` (method, line 1120) `def on_modified(self, event)`
   - `process_log_file` (method, line 1131) `def process_log_file(self, client_id)`
-  - `configure_canvas_width` (method, line 1292) `def configure_canvas_width(event)`
-  - `configure_scroll_region` (method, line 1342) `def configure_scroll_region(event)`
+  - `configure_canvas_width` (function, line 1292) `def configure_canvas_width(event)`
+  - `configure_scroll_region` (function, line 1342) `def configure_scroll_region(event)`
+
+## beacon_sessions.go
+- Layer: utility
+- Language: go
+- Symbols:
+  - `NewBeaconSessionStore` (function, line 34) `func NewBeaconSessionStore(`
+  - `sweep` (function, line 38) `func (s *BeaconSessionStore) sweep(`
+  - `Create` (function, line 46) `func (s *BeaconSessionStore) Create(`
+  - `getLocked` (function, line 76) `func (s *BeaconSessionStore) getLocked(`
+  - `get` (function, line 88) `func (s *BeaconSessionStore) get(`
+  - `Keys` (function, line 94) `func (s *BeaconSessionStore) Keys(`
+  - `BindClient` (function, line 102) `func (s *BeaconSessionStore) BindClient(`
+  - `SealToBeacon` (function, line 119) `func (s *BeaconSessionStore) SealToBeacon(`
+  - `OpenFromBeacon` (function, line 130) `func (s *BeaconSessionStore) OpenFromBeacon(`
+  - `Drop` (function, line 140) `func (s *BeaconSessionStore) Drop(`
+  - `EncodeHandshakeResponse` (function, line 146) `func EncodeHandshakeResponse(`
+  - `BeaconNewCounter` (function, line 155) `func BeaconNewCounter(`
+  - `beaconSession` (struct, line 21)
+  - `BeaconSessionStore` (struct, line 29)
 
 ## crypto.go
 - Layer: utility
 - Language: go
 - Symbols:
-  - `GetAESKey` (function, line 21) `func GetAESKey(`
-  - `AESEncrypt` (function, line 40) `func AESEncrypt(`
-  - `AESDecrypt` (function, line 71) `func AESDecrypt(`
+  - `base64DecodeStrict` (function, line 51) `func base64DecodeStrict(`
+  - `Respond` (function, line 58) `func (r *BeaconHybridResponder) Respond(`
+  - `deriveBeaconSessionKeys` (function, line 114) `func deriveBeaconSessionKeys(`
+  - `keyFor` (function, line 138) `func (k *BeaconSessionKeys) keyFor(`
+  - `BeaconSealFrame` (function, line 152) `func BeaconSealFrame(`
+  - `NewBeaconReplayWindow` (function, line 185) `func NewBeaconReplayWindow(`
+  - `Accepts` (function, line 192) `func (w *BeaconReplayWindow) Accepts(`
+  - `Remember` (function, line 206) `func (w *BeaconReplayWindow) Remember(`
+  - `BeaconOpenFrame` (function, line 227) `func BeaconOpenFrame(`
+  - `beaconHandshakeMessage` (struct, line 36)
+  - `BeaconSessionKeys` (struct, line 43)
+  - `BeaconHybridResponder` (struct, line 49)
+  - `BeaconReplayWindow` (struct, line 179)
 
 ## handlers.go
 - Layer: presentation
 - Language: go
 - Symbols:
-  - `RegisterC2Routes` (function, line 30) `func RegisterC2Routes(`
-  - `HandleLogin` (function, line 83) `func HandleLogin(`
-  - `HandleGetConnectedClients` (function, line 125) `func HandleGetConnectedClients(`
-  - `HandleIssueCommandLegacy` (function, line 154) `func HandleIssueCommandLegacy(`
-  - `HandleGetCommand` (function, line 195) `func HandleGetCommand(`
-  - `HandleUpload` (function, line 267) `func HandleUpload(`
-  - `HandleDownload` (function, line 308) `func HandleDownload(`
-  - `HandleIssueCommand` (function, line 343) `func HandleIssueCommand(`
-  - `HandlePostResult` (function, line 383) `func HandlePostResult(`
-  - `writeLogCSV` (function, line 526) `func writeLogCSV(`
-  - `HandleListClients` (function, line 595) `func HandleListClients(`
-  - `HandleGetResults` (function, line 626) `func HandleGetResults(`
-  - `truncate` (function, line 661) `func truncate(`
+  - `RegisterC2Routes` (function, line 46) `func RegisterC2Routes(`
+  - `HandleBeaconHandshake` (function, line 87) `func HandleBeaconHandshake(`
+  - `HandleLazyBeaconPoll` (function, line 111) `func HandleLazyBeaconPoll(`
+  - `HandleLazyBeaconReport` (function, line 139) `func HandleLazyBeaconReport(`
+  - `touchClient` (function, line 173) `func touchClient(`
+  - `pendingCommand` (function, line 197) `func pendingCommand(`
+  - `recordResult` (function, line 214) `func recordResult(`
+  - `HandleLogin` (function, line 270) `func HandleLogin(`
+  - `HandleGetConnectedClients` (function, line 298) `func HandleGetConnectedClients(`
+  - `HandleIssueCommandLegacy` (function, line 318) `func HandleIssueCommandLegacy(`
+  - `HandleIssueCommand` (function, line 327) `func HandleIssueCommand(`
+  - `enqueueCommand` (function, line 341) `func enqueueCommand(`
+  - `writeLogCSV` (function, line 360) `func writeLogCSV(`
+  - `HandleListClients` (function, line 403) `func HandleListClients(`
+  - `HandleGetResults` (function, line 425) `func HandleGetResults(`
+  - `truncate` (function, line 455) `func truncate(`
+  - `beaconReport` (struct, line 33)
 
 ## install.sh
 - Layer: utility
@@ -115,6 +148,7 @@
   - `main` (function, line 13) `func main(`
 
 ## schemas.go
+- Doc: InitializeCollections: InitializeCollections crea las colecciones necesarias si no existen...
 - Layer: utility
 - Language: go
 - Symbols:

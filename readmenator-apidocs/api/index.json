@@ -1,0 +1,159 @@
+{
+ "schema_version": 1,
+ "format": "jsonl",
+ "meta": {
+  "modules": 8,
+  "entities": 115,
+  "languages": {
+   "go": 5,
+   "js": 1,
+   "py": 1,
+   "sh": 1
+  },
+  "kinds": {
+   "class": 5,
+   "constant": 6,
+   "constructor": 5,
+   "function": 66,
+   "method": 21,
+   "module": 8,
+   "struct": 4
+  },
+  "truncated": false,
+  "skipped_files": 0,
+  "privacy_mode": false
+ },
+ "coverage": {
+  "overall": {
+   "documented": 26,
+   "total": 109,
+   "percent": 23.9
+  },
+  "by_kind": {
+   "class": {
+    "documented": 0,
+    "total": 5,
+    "percent": 0.0
+   },
+   "constructor": {
+    "documented": 0,
+    "total": 5,
+    "percent": 0.0
+   },
+   "function": {
+    "documented": 19,
+    "total": 66,
+    "percent": 28.8
+   },
+   "method": {
+    "documented": 6,
+    "total": 21,
+    "percent": 28.6
+   },
+   "module": {
+    "documented": 1,
+    "total": 8,
+    "percent": 12.5
+   },
+   "struct": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   }
+  },
+  "by_module": {
+   "app.py": {
+    "documented": 25,
+    "total": 68,
+    "percent": 36.8
+   },
+   "beacon_sessions.go": {
+    "documented": 0,
+    "total": 11,
+    "percent": 0.0
+   },
+   "crypto.go": {
+    "documented": 0,
+    "total": 10,
+    "percent": 0.0
+   },
+   "handlers.go": {
+    "documented": 0,
+    "total": 11,
+    "percent": 0.0
+   },
+   "install.sh": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "main.go": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "schemas.go": {
+    "documented": 1,
+    "total": 2,
+    "percent": 50.0
+   },
+   "web/js/dashboard.js": {
+    "documented": 0,
+    "total": 5,
+    "percent": 0.0
+   }
+  }
+ },
+ "modules": [
+  {
+   "uid": "app.py",
+   "path": "modules/app.py.jsonl",
+   "entities": 74
+  },
+  {
+   "uid": "beacon_sessions.go",
+   "path": "modules/beacon_sessions.go.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "crypto.go",
+   "path": "modules/crypto.go.jsonl",
+   "entities": 10
+  },
+  {
+   "uid": "handlers.go",
+   "path": "modules/handlers.go.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "install.sh",
+   "path": "modules/install.sh.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "main.go",
+   "path": "modules/main.go.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "schemas.go",
+   "path": "modules/schemas.go.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "web/js/dashboard.js",
+   "path": "modules/web.js.dashboard.js.jsonl",
+   "entities": 5
+  }
+ ],
+ "warnings": {
+  "path": "warnings.jsonl",
+  "total": 83
+ },
+ "usage": [
+  "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "grep -h '\"qualname\":\"<Owner.method>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "cat readmenator-apidocs/api/modules/<module-slug>.jsonl",
+  "grep -h '\"code\":\"DOC001\"' readmenator-apidocs/api/warnings.jsonl"
+ ]
+}

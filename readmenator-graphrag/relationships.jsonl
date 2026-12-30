@@ -1,0 +1,293 @@
+{"confidence": "INFERRED", "description": "concept beacon appears in app.py", "relation": "documents", "source": "concept:beacon", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept beacon appears in beacon_sessions.go", "relation": "documents", "source": "concept:beacon", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept beacon appears in crypto.go", "relation": "documents", "source": "concept:beacon", "target": "file:crypto.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept beacon appears in handlers.go", "relation": "documents", "source": "concept:beacon", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept client appears in app.py", "relation": "documents", "source": "concept:client", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept client appears in beacon_sessions.go", "relation": "documents", "source": "concept:client", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept client appears in handlers.go", "relation": "documents", "source": "concept:client", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept clients appears in app.py", "relation": "documents", "source": "concept:clients", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept clients appears in handlers.go", "relation": "documents", "source": "concept:clients", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept command appears in app.py", "relation": "documents", "source": "concept:command", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept command appears in handlers.go", "relation": "documents", "source": "concept:command", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept crea appears in app.py", "relation": "documents", "source": "concept:crea", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept crea appears in schemas.go", "relation": "documents", "source": "concept:crea", "target": "file:schemas.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept create appears in app.py", "relation": "documents", "source": "concept:create", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept create appears in beacon_sessions.go", "relation": "documents", "source": "concept:create", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept frame appears in app.py", "relation": "documents", "source": "concept:frame", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept frame appears in crypto.go", "relation": "documents", "source": "concept:frame", "target": "file:crypto.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept get appears in beacon_sessions.go", "relation": "documents", "source": "concept:get", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept get appears in handlers.go", "relation": "documents", "source": "concept:get", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept handshake appears in beacon_sessions.go", "relation": "documents", "source": "concept:handshake", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept handshake appears in crypto.go", "relation": "documents", "source": "concept:handshake", "target": "file:crypto.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept handshake appears in handlers.go", "relation": "documents", "source": "concept:handshake", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept implants appears in app.py", "relation": "documents", "source": "concept:implants", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept implants appears in dashboard.js", "relation": "documents", "source": "concept:implants", "target": "file:web/js/dashboard.js", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept keys appears in beacon_sessions.go", "relation": "documents", "source": "concept:keys", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept keys appears in crypto.go", "relation": "documents", "source": "concept:keys", "target": "file:crypto.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept list appears in handlers.go", "relation": "documents", "source": "concept:list", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept list appears in dashboard.js", "relation": "documents", "source": "concept:list", "target": "file:web/js/dashboard.js", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in app.py", "relation": "documents", "source": "concept:load", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in dashboard.js", "relation": "documents", "source": "concept:load", "target": "file:web/js/dashboard.js", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept log appears in app.py", "relation": "documents", "source": "concept:log", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept log appears in handlers.go", "relation": "documents", "source": "concept:log", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept login appears in app.py", "relation": "documents", "source": "concept:login", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept login appears in handlers.go", "relation": "documents", "source": "concept:login", "target": "file:handlers.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept new appears in beacon_sessions.go", "relation": "documents", "source": "concept:new", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept new appears in crypto.go", "relation": "documents", "source": "concept:new", "target": "file:crypto.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept open appears in app.py", "relation": "documents", "source": "concept:open", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept open appears in beacon_sessions.go", "relation": "documents", "source": "concept:open", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept open appears in crypto.go", "relation": "documents", "source": "concept:open", "target": "file:crypto.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept open appears in dashboard.js", "relation": "documents", "source": "concept:open", "target": "file:web/js/dashboard.js", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept seal appears in beacon_sessions.go", "relation": "documents", "source": "concept:seal", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept seal appears in crypto.go", "relation": "documents", "source": "concept:seal", "target": "file:crypto.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept session appears in beacon_sessions.go", "relation": "documents", "source": "concept:session", "target": "file:beacon_sessions.go", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept session appears in crypto.go", "relation": "documents", "source": "concept:session", "target": "file:crypto.go", "weight": 0.45}
+{"confidence": "EXTRACTED", "description": "app.py imports external PIL", "relation": "imports", "source": "file:app.py", "target": "ext:PIL", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external csv", "relation": "imports", "source": "file:app.py", "target": "ext:csv", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external datetime", "relation": "imports", "source": "file:app.py", "target": "ext:datetime", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external json", "relation": "imports", "source": "file:app.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external os", "relation": "imports", "source": "file:app.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external queue", "relation": "imports", "source": "file:app.py", "target": "ext:queue", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external re", "relation": "imports", "source": "file:app.py", "target": "ext:re", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external requests", "relation": "imports", "source": "file:app.py", "target": "ext:requests", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external threading", "relation": "imports", "source": "file:app.py", "target": "ext:threading", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external time", "relation": "imports", "source": "file:app.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external tkinter", "relation": "imports", "source": "file:app.py", "target": "ext:tkinter", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external watchdog.events", "relation": "imports", "source": "file:app.py", "target": "ext:watchdog.events", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py imports external watchdog.observers", "relation": "imports", "source": "file:app.py", "target": "ext:watchdog.observers", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "app.py defines class ImplantCard", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::ImplantCard@391", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines class LogHandler", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::LogHandler@1115", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines class ModernConsole", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::ModernConsole@256", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines class ModernTreeview", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::ModernTreeview@199", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines class StatusBar", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::StatusBar@172", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method __init__", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::__init__@1116", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method __init__", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::__init__@173", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method __init__", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::__init__@200", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method __init__", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::__init__@257", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method __init__", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::__init__@392", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method add_text", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::add_text@387", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function auto_refresh_clients", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::auto_refresh_clients@1197", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function configure_canvas_width", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::configure_canvas_width@1292", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function configure_scroll_region", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::configure_scroll_region@1342", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_beacon_tab", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_beacon_tab@729", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_intel_tab", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_intel_tab@769", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_modern_menu", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_modern_menu@1503", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_modern_ui", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_modern_ui@1265", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_section_header", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_section_header@1042", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_section_header", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_section_header@850", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_table_view_frame", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_table_view_frame@987", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_tool_card", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_tool_card@1479", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function create_tools_grid", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::create_tools_grid@1427", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function export_logs", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::export_logs@1551", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function is_client_active", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::is_client_active@922", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function load_access_log", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_access_log@1226", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function load_banners_data", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_banners_data@1218", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method load_command_history", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_command_history@310", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function load_implant_config", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_implant_config@756", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function load_implants_data", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_implants_data@1206", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function load_intel_data", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_intel_data@1049", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function load_intel_data", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_intel_data@857", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method load_latest_client_info", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_latest_client_info@489", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function load_latest_client_info_dict", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_latest_client_info_dict@928", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method load_os_image", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::load_os_image@570", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function login", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::login@662", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function main", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::main@1811", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function manage_payloads", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::manage_payloads@1586", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method navigate_history_down", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::navigate_history_down@372", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method navigate_history_up", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::navigate_history_up@358", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method on_card_click", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::on_card_click@554", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function on_closing", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::on_closing@1804", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method on_modified", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::on_modified@1120", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function on_table_select", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::on_table_select@1011", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method open_console", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::open_console@558", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method open_files", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::open_files@562", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method open_processes", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::open_processes@566", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method process_log_file", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::process_log_file@1131", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function process_queue", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::process_queue@1163", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function refresh_clients", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::refresh_clients@699", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method refresh_data", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::refresh_data@241", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function refresh_table_view", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::refresh_table_view@963", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function select_client", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::select_client@718", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method send_command", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::send_command@333", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method set_title", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::set_title@253", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function setup_keyboard_shortcuts", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::setup_keyboard_shortcuts@1541", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function setup_modern_theme", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::setup_modern_theme@73", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function show_about", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::show_about@1792", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method show_card_view", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::show_card_view@656", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function show_help", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::show_help@1721", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function show_notification", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::show_notification@683", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function show_settings", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::show_settings@1668", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function show_statistics", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::show_statistics@1626", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method show_table_view", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::show_table_view@611", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function start_polling", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::start_polling@1181", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function stop_polling", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::stop_polling@1190", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function toggle_global_view", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::toggle_global_view@1021", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method toggle_view", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::toggle_view@601", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method update_status", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::update_status@188", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method update_status_indicator", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::update_status_indicator@539", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines method update_time", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::update_time@194", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py defines function upload_file", "relation": "defines", "source": "file:app.py", "target": "sym:app.py::upload_file@1244", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go imports external crypto/rand", "relation": "imports", "source": "file:beacon_sessions.go", "target": "ext:crypto/rand", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go imports external encoding/base64", "relation": "imports", "source": "file:beacon_sessions.go", "target": "ext:encoding/base64", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go imports external encoding/binary", "relation": "imports", "source": "file:beacon_sessions.go", "target": "ext:encoding/binary", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go imports external errors", "relation": "imports", "source": "file:beacon_sessions.go", "target": "ext:errors", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go imports external sync", "relation": "imports", "source": "file:beacon_sessions.go", "target": "ext:sync", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go imports external time", "relation": "imports", "source": "file:beacon_sessions.go", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function BeaconNewCounter", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::BeaconNewCounter@155", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines struct BeaconSessionStore", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::BeaconSessionStore@29", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function BindClient", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::BindClient@102", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function Create", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::Create@46", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function Drop", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::Drop@140", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function EncodeHandshakeResponse", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::EncodeHandshakeResponse@146", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function Keys", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::Keys@94", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function NewBeaconSessionStore", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::NewBeaconSessionStore@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function OpenFromBeacon", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::OpenFromBeacon@130", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function SealToBeacon", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::SealToBeacon@119", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines struct beaconSession", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::beaconSession@21", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function get", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::get@88", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function getLocked", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::getLocked@76", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon_sessions.go defines function sweep", "relation": "defines", "source": "file:beacon_sessions.go", "target": "sym:beacon_sessions.go::sweep@38", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external crypto/aes", "relation": "imports", "source": "file:crypto.go", "target": "ext:crypto/aes", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external crypto/cipher", "relation": "imports", "source": "file:crypto.go", "target": "ext:crypto/cipher", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external crypto/ecdh", "relation": "imports", "source": "file:crypto.go", "target": "ext:crypto/ecdh", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external crypto/hkdf", "relation": "imports", "source": "file:crypto.go", "target": "ext:crypto/hkdf", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external crypto/mlkem", "relation": "imports", "source": "file:crypto.go", "target": "ext:crypto/mlkem", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external crypto/rand", "relation": "imports", "source": "file:crypto.go", "target": "ext:crypto/rand", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external crypto/sha256", "relation": "imports", "source": "file:crypto.go", "target": "ext:crypto/sha256", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external encoding/base64", "relation": "imports", "source": "file:crypto.go", "target": "ext:encoding/base64", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external encoding/binary", "relation": "imports", "source": "file:crypto.go", "target": "ext:encoding/binary", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external encoding/json", "relation": "imports", "source": "file:crypto.go", "target": "ext:encoding/json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external errors", "relation": "imports", "source": "file:crypto.go", "target": "ext:errors", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go imports external fmt", "relation": "imports", "source": "file:crypto.go", "target": "ext:fmt", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function Accepts", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::Accepts@192", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines struct BeaconHybridResponder", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::BeaconHybridResponder@49", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function BeaconOpenFrame", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::BeaconOpenFrame@227", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines struct BeaconReplayWindow", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::BeaconReplayWindow@179", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function BeaconSealFrame", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::BeaconSealFrame@152", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines struct BeaconSessionKeys", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::BeaconSessionKeys@43", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function NewBeaconReplayWindow", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::NewBeaconReplayWindow@185", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function Remember", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::Remember@206", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function Respond", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::Respond@58", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function base64DecodeStrict", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::base64DecodeStrict@51", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines struct beaconHandshakeMessage", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::beaconHandshakeMessage@36", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function deriveBeaconSessionKeys", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::deriveBeaconSessionKeys@114", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "crypto.go defines function keyFor", "relation": "defines", "source": "file:crypto.go", "target": "sym:crypto.go::keyFor@138", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external encoding/csv", "relation": "imports", "source": "file:handlers.go", "target": "ext:encoding/csv", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external encoding/json", "relation": "imports", "source": "file:handlers.go", "target": "ext:encoding/json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external fmt", "relation": "imports", "source": "file:handlers.go", "target": "ext:fmt", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external github.com/pocketbase/dbx", "relation": "imports", "source": "file:handlers.go", "target": "ext:github.com/pocketbase/dbx", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external github.com/pocketbase/pocketbase", "relation": "imports", "source": "file:handlers.go", "target": "ext:github.com/pocketbase/pocketbase", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external github.com/pocketbase/pocketbase/apis", "relation": "imports", "source": "file:handlers.go", "target": "ext:github.com/pocketbase/pocketbase/apis", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external github.com/pocketbase/pocketbase/core", "relation": "imports", "source": "file:handlers.go", "target": "ext:github.com/pocketbase/pocketbase/core", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external io", "relation": "imports", "source": "file:handlers.go", "target": "ext:io", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external net/http", "relation": "imports", "source": "file:handlers.go", "target": "ext:net/http", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external os", "relation": "imports", "source": "file:handlers.go", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external path/filepath", "relation": "imports", "source": "file:handlers.go", "target": "ext:path/filepath", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external regexp", "relation": "imports", "source": "file:handlers.go", "target": "ext:regexp", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external strings", "relation": "imports", "source": "file:handlers.go", "target": "ext:strings", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go imports external time", "relation": "imports", "source": "file:handlers.go", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleBeaconHandshake", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleBeaconHandshake@87", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleGetConnectedClients", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleGetConnectedClients@298", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleGetResults", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleGetResults@425", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleIssueCommand", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleIssueCommand@327", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleIssueCommandLegacy", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleIssueCommandLegacy@318", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleLazyBeaconPoll", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleLazyBeaconPoll@111", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleLazyBeaconReport", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleLazyBeaconReport@139", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleListClients", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleListClients@403", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function HandleLogin", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::HandleLogin@270", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function RegisterC2Routes", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::RegisterC2Routes@46", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines struct beaconReport", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::beaconReport@33", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function enqueueCommand", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::enqueueCommand@341", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function pendingCommand", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::pendingCommand@197", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function recordResult", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::recordResult@214", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function touchClient", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::touchClient@173", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function truncate", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::truncate@455", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "handlers.go defines function writeLogCSV", "relation": "defines", "source": "file:handlers.go", "target": "sym:handlers.go::writeLogCSV@360", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "main.go imports external crypto/tls", "relation": "imports", "source": "file:main.go", "target": "ext:crypto/tls", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.go imports external github.com/pocketbase/pocketbase", "relation": "imports", "source": "file:main.go", "target": "ext:github.com/pocketbase/pocketbase", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.go imports external github.com/pocketbase/pocketbase/core", "relation": "imports", "source": "file:main.go", "target": "ext:github.com/pocketbase/pocketbase/core", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.go imports external log", "relation": "imports", "source": "file:main.go", "target": "ext:log", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.go imports external net/http", "relation": "imports", "source": "file:main.go", "target": "ext:net/http", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.go imports external os", "relation": "imports", "source": "file:main.go", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.go imports external path/filepath", "relation": "imports", "source": "file:main.go", "target": "ext:path/filepath", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "main.go defines function main", "relation": "defines", "source": "file:main.go", "target": "sym:main.go::main@13", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "schemas.go imports external github.com/pocketbase/pocketbase", "relation": "imports", "source": "file:schemas.go", "target": "ext:github.com/pocketbase/pocketbase", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "schemas.go imports external github.com/pocketbase/pocketbase/core", "relation": "imports", "source": "file:schemas.go", "target": "ext:github.com/pocketbase/pocketbase/core", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "schemas.go defines function InitializeCollections", "relation": "defines", "source": "file:schemas.go", "target": "sym:schemas.go::InitializeCollections@10", "weight": 0.7}
+{"confidence": "INFERRED", "description": "dashboard.js calls loadDashboard", "relation": "calls", "source": "file:web/js/dashboard.js", "target": "sym:web/js/dashboard.js::loadDashboard@10", "weight": 1.0}
+{"confidence": "EXTRACTED", "description": "dashboard.js defines function loadDashboard", "relation": "defines", "source": "file:web/js/dashboard.js", "target": "sym:web/js/dashboard.js::loadDashboard@10", "weight": 0.7}
+{"confidence": "INFERRED", "description": "dashboard.js calls loadImplantsList", "relation": "calls", "source": "file:web/js/dashboard.js", "target": "sym:web/js/dashboard.js::loadImplantsList@36", "weight": 1.0}
+{"confidence": "EXTRACTED", "description": "dashboard.js defines function loadImplantsList", "relation": "defines", "source": "file:web/js/dashboard.js", "target": "sym:web/js/dashboard.js::loadImplantsList@36", "weight": 0.7}
+{"confidence": "INFERRED", "description": "dashboard.js calls logout", "relation": "calls", "source": "file:web/js/dashboard.js", "target": "sym:web/js/dashboard.js::logout@66", "weight": 1.0}
+{"confidence": "EXTRACTED", "description": "dashboard.js defines function logout", "relation": "defines", "source": "file:web/js/dashboard.js", "target": "sym:web/js/dashboard.js::logout@66", "weight": 0.7}
+{"confidence": "INFERRED", "description": "dashboard.js calls openTerminal", "relation": "calls", "source": "file:web/js/dashboard.js", "target": "sym:web/js/dashboard.js::openTerminal@62", "weight": 1.0}
+{"confidence": "EXTRACTED", "description": "dashboard.js defines function openTerminal", "relation": "defines", "source": "file:web/js/dashboard.js", "target": "sym:web/js/dashboard.js::openTerminal@62", "weight": 0.7}
+{"confidence": "INFERRED", "description": "__init__ calls load_command_history", "relation": "calls", "source": "sym:app.py::__init__@173", "target": "sym:app.py::load_command_history@310", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls load_latest_client_info", "relation": "calls", "source": "sym:app.py::__init__@173", "target": "sym:app.py::load_latest_client_info@489", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls load_os_image", "relation": "calls", "source": "sym:app.py::__init__@173", "target": "sym:app.py::load_os_image@570", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls refresh_data", "relation": "calls", "source": "sym:app.py::__init__@173", "target": "sym:app.py::refresh_data@241", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls send_command", "relation": "calls", "source": "sym:app.py::__init__@173", "target": "sym:app.py::send_command@333", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls update_status_indicator", "relation": "calls", "source": "sym:app.py::__init__@173", "target": "sym:app.py::update_status_indicator@539", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls update_time", "relation": "calls", "source": "sym:app.py::__init__@173", "target": "sym:app.py::update_time@194", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls get", "relation": "calls", "source": "sym:app.py::__init__@173", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_beacon_tab calls ModernConsole", "relation": "calls", "source": "sym:app.py::create_beacon_tab@729", "target": "sym:app.py::ModernConsole@256", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_beacon_tab calls create_intel_tab", "relation": "calls", "source": "sym:app.py::create_beacon_tab@729", "target": "sym:app.py::create_intel_tab@769", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_intel_tab calls create_section_header", "relation": "calls", "source": "sym:app.py::create_intel_tab@769", "target": "sym:app.py::create_section_header@850", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_intel_tab calls load_implant_config", "relation": "calls", "source": "sym:app.py::create_intel_tab@769", "target": "sym:app.py::load_implant_config@756", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_intel_tab calls load_intel_data", "relation": "calls", "source": "sym:app.py::create_intel_tab@769", "target": "sym:app.py::load_intel_data@857", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_intel_tab calls get", "relation": "calls", "source": "sym:app.py::create_intel_tab@769", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls ModernConsole", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::ModernConsole@256", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls ModernTreeview", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::ModernTreeview@199", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls StatusBar", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::StatusBar@172", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls create_modern_menu", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::create_modern_menu@1503", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls create_tools_grid", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::create_tools_grid@1427", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls set_title", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::set_title@253", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls setup_keyboard_shortcuts", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::setup_keyboard_shortcuts@1541", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls setup_modern_theme", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::setup_modern_theme@73", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_modern_ui calls show_notification", "relation": "calls", "source": "sym:app.py::create_modern_ui@1265", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_table_view_frame calls refresh_table_view", "relation": "calls", "source": "sym:app.py::create_table_view_frame@987", "target": "sym:app.py::refresh_table_view@963", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_table_view_frame calls select_client", "relation": "calls", "source": "sym:app.py::create_table_view_frame@987", "target": "sym:app.py::select_client@718", "weight": 1.0}
+{"confidence": "INFERRED", "description": "create_tools_grid calls create_tool_card", "relation": "calls", "source": "sym:app.py::create_tools_grid@1427", "target": "sym:app.py::create_tool_card@1479", "weight": 1.0}
+{"confidence": "INFERRED", "description": "export_logs calls show_notification", "relation": "calls", "source": "sym:app.py::export_logs@1551", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "export_logs calls get", "relation": "calls", "source": "sym:app.py::export_logs@1551", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_access_log calls show_notification", "relation": "calls", "source": "sym:app.py::load_access_log@1226", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_banners_data calls show_notification", "relation": "calls", "source": "sym:app.py::load_banners_data@1218", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_implants_data calls show_notification", "relation": "calls", "source": "sym:app.py::load_implants_data@1206", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_latest_client_info calls get", "relation": "calls", "source": "sym:app.py::load_latest_client_info@489", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_latest_client_info_dict calls get", "relation": "calls", "source": "sym:app.py::load_latest_client_info_dict@928", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "login calls refresh_clients", "relation": "calls", "source": "sym:app.py::login@662", "target": "sym:app.py::refresh_clients@699", "weight": 1.0}
+{"confidence": "INFERRED", "description": "login calls show_notification", "relation": "calls", "source": "sym:app.py::login@662", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "login calls start_polling", "relation": "calls", "source": "sym:app.py::login@662", "target": "sym:app.py::start_polling@1181", "weight": 1.0}
+{"confidence": "INFERRED", "description": "login calls update_status", "relation": "calls", "source": "sym:app.py::login@662", "target": "sym:app.py::update_status@188", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls create_modern_ui", "relation": "calls", "source": "sym:app.py::main@1811", "target": "sym:app.py::create_modern_ui@1265", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_closing calls stop_polling", "relation": "calls", "source": "sym:app.py::on_closing@1804", "target": "sym:app.py::stop_polling@1190", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_modified calls process_log_file", "relation": "calls", "source": "sym:app.py::on_modified@1120", "target": "sym:app.py::process_log_file@1131", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_table_select calls select_client", "relation": "calls", "source": "sym:app.py::on_table_select@1011", "target": "sym:app.py::select_client@718", "weight": 1.0}
+{"confidence": "INFERRED", "description": "process_log_file calls get", "relation": "calls", "source": "sym:app.py::process_log_file@1131", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "process_queue calls add_text", "relation": "calls", "source": "sym:app.py::process_queue@1163", "target": "sym:app.py::add_text@387", "weight": 1.0}
+{"confidence": "INFERRED", "description": "process_queue calls show_notification", "relation": "calls", "source": "sym:app.py::process_queue@1163", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "refresh_clients calls ImplantCard", "relation": "calls", "source": "sym:app.py::refresh_clients@699", "target": "sym:app.py::ImplantCard@391", "weight": 1.0}
+{"confidence": "INFERRED", "description": "refresh_clients calls show_notification", "relation": "calls", "source": "sym:app.py::refresh_clients@699", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "refresh_clients calls get", "relation": "calls", "source": "sym:app.py::refresh_clients@699", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "refresh_data calls get", "relation": "calls", "source": "sym:app.py::refresh_data@241", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "refresh_table_view calls is_client_active", "relation": "calls", "source": "sym:app.py::refresh_table_view@963", "target": "sym:app.py::is_client_active@922", "weight": 1.0}
+{"confidence": "INFERRED", "description": "refresh_table_view calls load_latest_client_info_dict", "relation": "calls", "source": "sym:app.py::refresh_table_view@963", "target": "sym:app.py::load_latest_client_info_dict@928", "weight": 1.0}
+{"confidence": "INFERRED", "description": "refresh_table_view calls show_notification", "relation": "calls", "source": "sym:app.py::refresh_table_view@963", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "refresh_table_view calls get", "relation": "calls", "source": "sym:app.py::refresh_table_view@963", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "select_client calls create_beacon_tab", "relation": "calls", "source": "sym:app.py::select_client@718", "target": "sym:app.py::create_beacon_tab@729", "weight": 1.0}
+{"confidence": "INFERRED", "description": "select_client calls show_notification", "relation": "calls", "source": "sym:app.py::select_client@718", "target": "sym:app.py::show_notification@683", "weight": 1.0}
+{"confidence": "INFERRED", "description": "send_command calls add_text", "relation": "calls", "source": "sym:app.py::send_command@333", "target": "sym:app.py::add_text@387", "weight": 1.0}
+{"confidence": "INFERRED", "description": "send_command calls get", "relation": "calls", "source": "sym:app.py::send_command@333", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "setup_keyboard_shortcuts calls export_logs", "relation": "calls", "source": "sym:app.py::setup_keyboard_shortcuts@1541", "target": "sym:app.py::export_logs@1551", "weight": 1.0}
+{"confidence": "INFERRED", "description": "setup_keyboard_shortcuts calls login", "relation": "calls", "source": "sym:app.py::setup_keyboard_shortcuts@1541", "target": "sym:app.py::login@662", "weight": 1.0}
+{"confidence": "INFERRED", "description": "setup_keyboard_shortcuts calls on_closing", "relation": "calls", "source": "sym:app.py::setup_keyboard_shortcuts@1541", "target": "sym:app.py::on_closing@1804", "weight": 1.0}
+{"confidence": "INFERRED", "description": "setup_keyboard_shortcuts calls refresh_clients", "relation": "calls", "source": "sym:app.py::setup_keyboard_shortcuts@1541", "target": "sym:app.py::refresh_clients@699", "weight": 1.0}
+{"confidence": "INFERRED", "description": "setup_keyboard_shortcuts calls upload_file", "relation": "calls", "source": "sym:app.py::setup_keyboard_shortcuts@1541", "target": "sym:app.py::upload_file@1244", "weight": 1.0}
+{"confidence": "INFERRED", "description": "show_notification calls get", "relation": "calls", "source": "sym:app.py::show_notification@683", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "show_table_view calls get", "relation": "calls", "source": "sym:app.py::show_table_view@611", "target": "sym:beacon_sessions.go::get@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "start_polling calls LogHandler", "relation": "calls", "source": "sym:app.py::start_polling@1181", "target": "sym:app.py::LogHandler@1115", "weight": 1.0}
+{"confidence": "INFERRED", "description": "toggle_global_view calls create_table_view_frame", "relation": "calls", "source": "sym:app.py::toggle_global_view@1021", "target": "sym:app.py::create_table_view_frame@987", "weight": 1.0}
+{"confidence": "INFERRED", "description": "toggle_global_view calls refresh_clients", "relation": "calls", "source": "sym:app.py::toggle_global_view@1021", "target": "sym:app.py::refresh_clients@699", "weight": 1.0}
+{"confidence": "INFERRED", "description": "toggle_view calls show_card_view", "relation": "calls", "source": "sym:app.py::toggle_view@601", "target": "sym:app.py::show_card_view@656", "weight": 1.0}
+{"confidence": "INFERRED", "description": "toggle_view calls show_table_view", "relation": "calls", "source": "sym:app.py::toggle_view@601", "target": "sym:app.py::show_table_view@611", "weight": 1.0}
+{"confidence": "INFERRED", "description": "upload_file calls show_notification", "relation": "calls", "source": "sym:app.py::upload_file@1244", "target": "sym:app.py::show_notification@683", "weight": 1.0}

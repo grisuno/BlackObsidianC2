@@ -1,0 +1,1518 @@
+{
+ "metadata": {
+  "generated_at": "2026-12-30T02:38:29.682291+00:00",
+  "source_tree_hash": "dd150a512c6223de87acfb4d43a97cd0b01d843c387e176f1640dd10ef74cedf",
+  "repo_name": "BlackObsidianC2",
+  "depth_level": 2,
+  "depth_cap": 3,
+  "file_coverage_summary": {
+   "total_files": 8,
+   "analyzed": 8,
+   "not_analyzed": 0,
+   "not_analyzed_by_reason": {}
+  },
+  "tree_spec": {}
+ },
+ "description": "Static architecture map of 8 files (go, js, py, sh) in 1 components: project. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
+ "files": {
+  "app.py": {
+   "language": "py",
+   "symbols": 72
+  },
+  "beacon_sessions.go": {
+   "language": "go",
+   "symbols": 14
+  },
+  "crypto.go": {
+   "language": "go",
+   "symbols": 13
+  },
+  "handlers.go": {
+   "language": "go",
+   "symbols": 17
+  },
+  "install.sh": {
+   "language": "sh",
+   "symbols": 0
+  },
+  "main.go": {
+   "language": "go",
+   "symbols": 1
+  },
+  "schemas.go": {
+   "language": "go",
+   "symbols": 1
+  },
+  "web/js/dashboard.js": {
+   "language": "js",
+   "symbols": 4
+  }
+ },
+ "methods_index": {
+  "app.py|app.py::setup_modern_theme": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::setup_modern_theme",
+   "start_line": 73,
+   "end_line": 171,
+   "type": "FUNCTION",
+   "content_hash": "aae885df24235086"
+  },
+  "app.py|app.py::StatusBar": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::StatusBar",
+   "start_line": 172,
+   "end_line": 172,
+   "type": "CLASS",
+   "content_hash": "675f67cac31094b3"
+  },
+  "app.py|app.py::__init__": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::__init__",
+   "start_line": 1116,
+   "end_line": 1119,
+   "type": "FUNCTION",
+   "content_hash": "eaed4442721263cf"
+  },
+  "app.py|app.py::update_status": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::update_status",
+   "start_line": 188,
+   "end_line": 193,
+   "type": "FUNCTION",
+   "content_hash": "5242cf211b50d484"
+  },
+  "app.py|app.py::update_time": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::update_time",
+   "start_line": 194,
+   "end_line": 198,
+   "type": "FUNCTION",
+   "content_hash": "1c82684a331069f3"
+  },
+  "app.py|app.py::ModernTreeview": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::ModernTreeview",
+   "start_line": 199,
+   "end_line": 199,
+   "type": "CLASS",
+   "content_hash": "27c0fe8fde041117"
+  },
+  "app.py|app.py::refresh_data": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::refresh_data",
+   "start_line": 241,
+   "end_line": 252,
+   "type": "FUNCTION",
+   "content_hash": "01e9603ce1b491e3"
+  },
+  "app.py|app.py::set_title": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::set_title",
+   "start_line": 253,
+   "end_line": 255,
+   "type": "FUNCTION",
+   "content_hash": "1318072a267c84ac"
+  },
+  "app.py|app.py::ModernConsole": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::ModernConsole",
+   "start_line": 256,
+   "end_line": 256,
+   "type": "CLASS",
+   "content_hash": "1978e63588a582fa"
+  },
+  "app.py|app.py::load_command_history": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_command_history",
+   "start_line": 310,
+   "end_line": 332,
+   "type": "FUNCTION",
+   "content_hash": "bdcfb76a985516a8"
+  },
+  "app.py|app.py::send_command": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::send_command",
+   "start_line": 333,
+   "end_line": 357,
+   "type": "FUNCTION",
+   "content_hash": "8c35b8370be18702"
+  },
+  "app.py|app.py::navigate_history_up": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::navigate_history_up",
+   "start_line": 358,
+   "end_line": 371,
+   "type": "FUNCTION",
+   "content_hash": "e4d61ae48aae7db6"
+  },
+  "app.py|app.py::navigate_history_down": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::navigate_history_down",
+   "start_line": 372,
+   "end_line": 386,
+   "type": "FUNCTION",
+   "content_hash": "72a70c884c9dafe0"
+  },
+  "app.py|app.py::add_text": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::add_text",
+   "start_line": 387,
+   "end_line": 390,
+   "type": "FUNCTION",
+   "content_hash": "8c6e32a3143a55c8"
+  },
+  "app.py|app.py::ImplantCard": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::ImplantCard",
+   "start_line": 391,
+   "end_line": 391,
+   "type": "CLASS",
+   "content_hash": "7dc3e225d7858147"
+  },
+  "app.py|app.py::load_latest_client_info": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_latest_client_info",
+   "start_line": 489,
+   "end_line": 538,
+   "type": "FUNCTION",
+   "content_hash": "497cceb08839b5e4"
+  },
+  "app.py|app.py::update_status_indicator": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::update_status_indicator",
+   "start_line": 539,
+   "end_line": 553,
+   "type": "FUNCTION",
+   "content_hash": "4c1b3cc3a418887d"
+  },
+  "app.py|app.py::on_card_click": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::on_card_click",
+   "start_line": 554,
+   "end_line": 557,
+   "type": "FUNCTION",
+   "content_hash": "ab6641f8b04df9bb"
+  },
+  "app.py|app.py::open_console": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::open_console",
+   "start_line": 558,
+   "end_line": 561,
+   "type": "FUNCTION",
+   "content_hash": "944c7cdd052ebcaa"
+  },
+  "app.py|app.py::open_files": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::open_files",
+   "start_line": 562,
+   "end_line": 565,
+   "type": "FUNCTION",
+   "content_hash": "e378959a850bf7e6"
+  },
+  "app.py|app.py::open_processes": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::open_processes",
+   "start_line": 566,
+   "end_line": 569,
+   "type": "FUNCTION",
+   "content_hash": "5c2762cb6e1e4133"
+  },
+  "app.py|app.py::load_os_image": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_os_image",
+   "start_line": 570,
+   "end_line": 600,
+   "type": "FUNCTION",
+   "content_hash": "c2fe09563200815a"
+  },
+  "app.py|app.py::toggle_view": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::toggle_view",
+   "start_line": 601,
+   "end_line": 610,
+   "type": "FUNCTION",
+   "content_hash": "d684572c33f0bd4f"
+  },
+  "app.py|app.py::show_table_view": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::show_table_view",
+   "start_line": 611,
+   "end_line": 655,
+   "type": "FUNCTION",
+   "content_hash": "8a73da7958ff86ff"
+  },
+  "app.py|app.py::show_card_view": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::show_card_view",
+   "start_line": 656,
+   "end_line": 661,
+   "type": "FUNCTION",
+   "content_hash": "07852014ba035b45"
+  },
+  "app.py|app.py::login": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::login",
+   "start_line": 662,
+   "end_line": 682,
+   "type": "FUNCTION",
+   "content_hash": "04a08fd49e52411f"
+  },
+  "app.py|app.py::show_notification": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::show_notification",
+   "start_line": 683,
+   "end_line": 698,
+   "type": "FUNCTION",
+   "content_hash": "71a9ba0ada501810"
+  },
+  "app.py|app.py::refresh_clients": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::refresh_clients",
+   "start_line": 699,
+   "end_line": 717,
+   "type": "FUNCTION",
+   "content_hash": "061fcfef3efbde5f"
+  },
+  "app.py|app.py::select_client": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::select_client",
+   "start_line": 718,
+   "end_line": 728,
+   "type": "FUNCTION",
+   "content_hash": "7ae91ad604af15dc"
+  },
+  "app.py|app.py::create_beacon_tab": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::create_beacon_tab",
+   "start_line": 729,
+   "end_line": 755,
+   "type": "FUNCTION",
+   "content_hash": "f9404c3417345918"
+  },
+  "app.py|app.py::load_implant_config": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_implant_config",
+   "start_line": 756,
+   "end_line": 768,
+   "type": "FUNCTION",
+   "content_hash": "fa7da61ed96a8c39"
+  },
+  "app.py|app.py::create_intel_tab": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::create_intel_tab",
+   "start_line": 769,
+   "end_line": 849,
+   "type": "FUNCTION",
+   "content_hash": "298b2fb4b383da8e"
+  },
+  "app.py|app.py::create_section_header": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::create_section_header",
+   "start_line": 1042,
+   "end_line": 1048,
+   "type": "FUNCTION",
+   "content_hash": "39a02b9c92706518"
+  },
+  "app.py|app.py::load_intel_data": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_intel_data",
+   "start_line": 1049,
+   "end_line": 1114,
+   "type": "FUNCTION",
+   "content_hash": "639b47dd9e8c15f2"
+  },
+  "app.py|app.py::is_client_active": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::is_client_active",
+   "start_line": 922,
+   "end_line": 927,
+   "type": "FUNCTION",
+   "content_hash": "a03635c9f98602da"
+  },
+  "app.py|app.py::load_latest_client_info_dict": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_latest_client_info_dict",
+   "start_line": 928,
+   "end_line": 962,
+   "type": "FUNCTION",
+   "content_hash": "73239794b6908b7a"
+  },
+  "app.py|app.py::refresh_table_view": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::refresh_table_view",
+   "start_line": 963,
+   "end_line": 986,
+   "type": "FUNCTION",
+   "content_hash": "f3f92dced32b43c8"
+  },
+  "app.py|app.py::create_table_view_frame": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::create_table_view_frame",
+   "start_line": 987,
+   "end_line": 1010,
+   "type": "FUNCTION",
+   "content_hash": "3d75476fbe5614fc"
+  },
+  "app.py|app.py::on_table_select": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::on_table_select",
+   "start_line": 1011,
+   "end_line": 1020,
+   "type": "FUNCTION",
+   "content_hash": "da9117359fc3670e"
+  },
+  "app.py|app.py::toggle_global_view": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::toggle_global_view",
+   "start_line": 1021,
+   "end_line": 1041,
+   "type": "FUNCTION",
+   "content_hash": "1a59c27542cc3dc8"
+  },
+  "app.py|app.py::LogHandler": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::LogHandler",
+   "start_line": 1115,
+   "end_line": 1115,
+   "type": "CLASS",
+   "content_hash": "bb32cb44b4461678"
+  },
+  "app.py|app.py::on_modified": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::on_modified",
+   "start_line": 1120,
+   "end_line": 1130,
+   "type": "FUNCTION",
+   "content_hash": "9a43e287cc8bfc55"
+  },
+  "app.py|app.py::process_log_file": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::process_log_file",
+   "start_line": 1131,
+   "end_line": 1162,
+   "type": "FUNCTION",
+   "content_hash": "d1cd5a32e6b5068f"
+  },
+  "app.py|app.py::process_queue": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::process_queue",
+   "start_line": 1163,
+   "end_line": 1180,
+   "type": "FUNCTION",
+   "content_hash": "fde6ef714a686deb"
+  },
+  "app.py|app.py::start_polling": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::start_polling",
+   "start_line": 1181,
+   "end_line": 1189,
+   "type": "FUNCTION",
+   "content_hash": "9fa338227644bbdc"
+  },
+  "app.py|app.py::stop_polling": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::stop_polling",
+   "start_line": 1190,
+   "end_line": 1196,
+   "type": "FUNCTION",
+   "content_hash": "2ef2b757b22a5e2e"
+  },
+  "app.py|app.py::auto_refresh_clients": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::auto_refresh_clients",
+   "start_line": 1197,
+   "end_line": 1205,
+   "type": "FUNCTION",
+   "content_hash": "5e7eef882e776c60"
+  },
+  "app.py|app.py::load_implants_data": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_implants_data",
+   "start_line": 1206,
+   "end_line": 1217,
+   "type": "FUNCTION",
+   "content_hash": "eb5467459ffad481"
+  },
+  "app.py|app.py::load_banners_data": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_banners_data",
+   "start_line": 1218,
+   "end_line": 1225,
+   "type": "FUNCTION",
+   "content_hash": "8fe866e06d242d9d"
+  },
+  "app.py|app.py::load_access_log": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::load_access_log",
+   "start_line": 1226,
+   "end_line": 1243,
+   "type": "FUNCTION",
+   "content_hash": "ac62bf40ff3b50fb"
+  },
+  "app.py|app.py::upload_file": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::upload_file",
+   "start_line": 1244,
+   "end_line": 1264,
+   "type": "FUNCTION",
+   "content_hash": "40aa6ae15a39ae32"
+  },
+  "app.py|app.py::create_modern_ui": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::create_modern_ui",
+   "start_line": 1265,
+   "end_line": 1291,
+   "type": "FUNCTION",
+   "content_hash": "537a0b6fe533dee1"
+  },
+  "app.py|app.py::configure_canvas_width": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::configure_canvas_width",
+   "start_line": 1292,
+   "end_line": 1341,
+   "type": "FUNCTION",
+   "content_hash": "e61fca1391ff5f40"
+  },
+  "app.py|app.py::configure_scroll_region": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::configure_scroll_region",
+   "start_line": 1342,
+   "end_line": 1426,
+   "type": "FUNCTION",
+   "content_hash": "c57f1db1633fb68c"
+  },
+  "app.py|app.py::create_tools_grid": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::create_tools_grid",
+   "start_line": 1427,
+   "end_line": 1478,
+   "type": "FUNCTION",
+   "content_hash": "a4dd1502fdc8cf56"
+  },
+  "app.py|app.py::create_tool_card": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::create_tool_card",
+   "start_line": 1479,
+   "end_line": 1502,
+   "type": "FUNCTION",
+   "content_hash": "20c2dbc5d7510a89"
+  },
+  "app.py|app.py::create_modern_menu": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::create_modern_menu",
+   "start_line": 1503,
+   "end_line": 1540,
+   "type": "FUNCTION",
+   "content_hash": "b28c9e6ba7a3c5a2"
+  },
+  "app.py|app.py::setup_keyboard_shortcuts": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::setup_keyboard_shortcuts",
+   "start_line": 1541,
+   "end_line": 1550,
+   "type": "FUNCTION",
+   "content_hash": "1abdbe2826e2416a"
+  },
+  "app.py|app.py::export_logs": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::export_logs",
+   "start_line": 1551,
+   "end_line": 1585,
+   "type": "FUNCTION",
+   "content_hash": "f7dcb72c98676cf9"
+  },
+  "app.py|app.py::manage_payloads": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::manage_payloads",
+   "start_line": 1586,
+   "end_line": 1625,
+   "type": "FUNCTION",
+   "content_hash": "6ade8020dab5aa07"
+  },
+  "app.py|app.py::show_statistics": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::show_statistics",
+   "start_line": 1626,
+   "end_line": 1667,
+   "type": "FUNCTION",
+   "content_hash": "b2592fee95e01759"
+  },
+  "app.py|app.py::show_settings": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::show_settings",
+   "start_line": 1668,
+   "end_line": 1720,
+   "type": "FUNCTION",
+   "content_hash": "7be1cd6b9291decc"
+  },
+  "app.py|app.py::show_help": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::show_help",
+   "start_line": 1721,
+   "end_line": 1791,
+   "type": "FUNCTION",
+   "content_hash": "741a9bffdeefcadb"
+  },
+  "app.py|app.py::show_about": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::show_about",
+   "start_line": 1792,
+   "end_line": 1803,
+   "type": "FUNCTION",
+   "content_hash": "27a93324128cf983"
+  },
+  "app.py|app.py::on_closing": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::on_closing",
+   "start_line": 1804,
+   "end_line": 1810,
+   "type": "FUNCTION",
+   "content_hash": "39a913f74cba6a02"
+  },
+  "app.py|app.py::main": {
+   "file_path": "app.py",
+   "qualified_name": "app.py::main",
+   "start_line": 1811,
+   "end_line": 1829,
+   "type": "FUNCTION",
+   "content_hash": "8adc75bc066a9766"
+  },
+  "beacon_sessions.go|beacon_sessions.go::beaconSession": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::beaconSession",
+   "start_line": 21,
+   "end_line": 28,
+   "type": "CLASS",
+   "content_hash": "df54af46fbbedb0b"
+  },
+  "beacon_sessions.go|beacon_sessions.go::BeaconSessionStore": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::BeaconSessionStore",
+   "start_line": 29,
+   "end_line": 33,
+   "type": "CLASS",
+   "content_hash": "b2a29e596a292745"
+  },
+  "beacon_sessions.go|beacon_sessions.go::NewBeaconSessionStore": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::NewBeaconSessionStore",
+   "start_line": 34,
+   "end_line": 37,
+   "type": "FUNCTION",
+   "content_hash": "86554539b279d64d"
+  },
+  "beacon_sessions.go|beacon_sessions.go::sweep": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::sweep",
+   "start_line": 38,
+   "end_line": 45,
+   "type": "FUNCTION",
+   "content_hash": "6fa06fa4d12611d6"
+  },
+  "beacon_sessions.go|beacon_sessions.go::Create": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::Create",
+   "start_line": 46,
+   "end_line": 75,
+   "type": "FUNCTION",
+   "content_hash": "4494dbe30b382db0"
+  },
+  "beacon_sessions.go|beacon_sessions.go::getLocked": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::getLocked",
+   "start_line": 76,
+   "end_line": 87,
+   "type": "FUNCTION",
+   "content_hash": "aea5cf99dc12f77a"
+  },
+  "beacon_sessions.go|beacon_sessions.go::get": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::get",
+   "start_line": 88,
+   "end_line": 93,
+   "type": "FUNCTION",
+   "content_hash": "69b9b4ba66e3397f"
+  },
+  "beacon_sessions.go|beacon_sessions.go::Keys": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::Keys",
+   "start_line": 94,
+   "end_line": 101,
+   "type": "FUNCTION",
+   "content_hash": "771f80c32bb397f2"
+  },
+  "beacon_sessions.go|beacon_sessions.go::BindClient": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::BindClient",
+   "start_line": 102,
+   "end_line": 118,
+   "type": "FUNCTION",
+   "content_hash": "079e34828d7e95ff"
+  },
+  "beacon_sessions.go|beacon_sessions.go::SealToBeacon": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::SealToBeacon",
+   "start_line": 119,
+   "end_line": 129,
+   "type": "FUNCTION",
+   "content_hash": "e6d52cf99d490fa7"
+  },
+  "beacon_sessions.go|beacon_sessions.go::OpenFromBeacon": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::OpenFromBeacon",
+   "start_line": 130,
+   "end_line": 139,
+   "type": "FUNCTION",
+   "content_hash": "b5bf8005bfbecdea"
+  },
+  "beacon_sessions.go|beacon_sessions.go::Drop": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::Drop",
+   "start_line": 140,
+   "end_line": 145,
+   "type": "FUNCTION",
+   "content_hash": "55420b5a404536ff"
+  },
+  "beacon_sessions.go|beacon_sessions.go::EncodeHandshakeResponse": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::EncodeHandshakeResponse",
+   "start_line": 146,
+   "end_line": 154,
+   "type": "FUNCTION",
+   "content_hash": "e8d23b7542d1efb9"
+  },
+  "beacon_sessions.go|beacon_sessions.go::BeaconNewCounter": {
+   "file_path": "beacon_sessions.go",
+   "qualified_name": "beacon_sessions.go::BeaconNewCounter",
+   "start_line": 155,
+   "end_line": 161,
+   "type": "FUNCTION",
+   "content_hash": "05bdc03f506df057"
+  },
+  "crypto.go|crypto.go::beaconHandshakeMessage": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::beaconHandshakeMessage",
+   "start_line": 36,
+   "end_line": 42,
+   "type": "CLASS",
+   "content_hash": "a63a2fe239089881"
+  },
+  "crypto.go|crypto.go::BeaconSessionKeys": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::BeaconSessionKeys",
+   "start_line": 43,
+   "end_line": 48,
+   "type": "CLASS",
+   "content_hash": "c23eeab2573d7813"
+  },
+  "crypto.go|crypto.go::BeaconHybridResponder": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::BeaconHybridResponder",
+   "start_line": 49,
+   "end_line": 50,
+   "type": "CLASS",
+   "content_hash": "645f09b1a5ce3c53"
+  },
+  "crypto.go|crypto.go::base64DecodeStrict": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::base64DecodeStrict",
+   "start_line": 51,
+   "end_line": 57,
+   "type": "FUNCTION",
+   "content_hash": "fbace2645d5ff145"
+  },
+  "crypto.go|crypto.go::Respond": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::Respond",
+   "start_line": 58,
+   "end_line": 113,
+   "type": "FUNCTION",
+   "content_hash": "e463785a0ebe9b36"
+  },
+  "crypto.go|crypto.go::deriveBeaconSessionKeys": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::deriveBeaconSessionKeys",
+   "start_line": 114,
+   "end_line": 137,
+   "type": "FUNCTION",
+   "content_hash": "34a39479cf371a27"
+  },
+  "crypto.go|crypto.go::keyFor": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::keyFor",
+   "start_line": 138,
+   "end_line": 151,
+   "type": "FUNCTION",
+   "content_hash": "b28ba0817f8994d4"
+  },
+  "crypto.go|crypto.go::BeaconSealFrame": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::BeaconSealFrame",
+   "start_line": 152,
+   "end_line": 178,
+   "type": "FUNCTION",
+   "content_hash": "d317f57143c3d2a9"
+  },
+  "crypto.go|crypto.go::BeaconReplayWindow": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::BeaconReplayWindow",
+   "start_line": 179,
+   "end_line": 184,
+   "type": "CLASS",
+   "content_hash": "24e18b33326d940d"
+  },
+  "crypto.go|crypto.go::NewBeaconReplayWindow": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::NewBeaconReplayWindow",
+   "start_line": 185,
+   "end_line": 191,
+   "type": "FUNCTION",
+   "content_hash": "109bfd1439d720a2"
+  },
+  "crypto.go|crypto.go::Accepts": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::Accepts",
+   "start_line": 192,
+   "end_line": 205,
+   "type": "FUNCTION",
+   "content_hash": "34e0a36a53475455"
+  },
+  "crypto.go|crypto.go::Remember": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::Remember",
+   "start_line": 206,
+   "end_line": 226,
+   "type": "FUNCTION",
+   "content_hash": "1bdd40ac0130517b"
+  },
+  "crypto.go|crypto.go::BeaconOpenFrame": {
+   "file_path": "crypto.go",
+   "qualified_name": "crypto.go::BeaconOpenFrame",
+   "start_line": 227,
+   "end_line": 269,
+   "type": "FUNCTION",
+   "content_hash": "79baa216cfa8d8ed"
+  },
+  "handlers.go|handlers.go::beaconReport": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::beaconReport",
+   "start_line": 33,
+   "end_line": 45,
+   "type": "CLASS",
+   "content_hash": "37cee20d8f406817"
+  },
+  "handlers.go|handlers.go::RegisterC2Routes": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::RegisterC2Routes",
+   "start_line": 46,
+   "end_line": 86,
+   "type": "FUNCTION",
+   "content_hash": "9f95f3073fbfa9fe"
+  },
+  "handlers.go|handlers.go::HandleBeaconHandshake": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleBeaconHandshake",
+   "start_line": 87,
+   "end_line": 110,
+   "type": "FUNCTION",
+   "content_hash": "54e2f25720cb5d1c"
+  },
+  "handlers.go|handlers.go::HandleLazyBeaconPoll": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleLazyBeaconPoll",
+   "start_line": 111,
+   "end_line": 138,
+   "type": "FUNCTION",
+   "content_hash": "fd9800d7e6df84b0"
+  },
+  "handlers.go|handlers.go::HandleLazyBeaconReport": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleLazyBeaconReport",
+   "start_line": 139,
+   "end_line": 172,
+   "type": "FUNCTION",
+   "content_hash": "916a12e8ecaece52"
+  },
+  "handlers.go|handlers.go::touchClient": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::touchClient",
+   "start_line": 173,
+   "end_line": 196,
+   "type": "FUNCTION",
+   "content_hash": "72ea118efa2e084d"
+  },
+  "handlers.go|handlers.go::pendingCommand": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::pendingCommand",
+   "start_line": 197,
+   "end_line": 213,
+   "type": "FUNCTION",
+   "content_hash": "5f4e6406b4b3b6d3"
+  },
+  "handlers.go|handlers.go::recordResult": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::recordResult",
+   "start_line": 214,
+   "end_line": 269,
+   "type": "FUNCTION",
+   "content_hash": "40b925ed8c6e0657"
+  },
+  "handlers.go|handlers.go::HandleLogin": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleLogin",
+   "start_line": 270,
+   "end_line": 297,
+   "type": "FUNCTION",
+   "content_hash": "fe0b2bacd494b797"
+  },
+  "handlers.go|handlers.go::HandleGetConnectedClients": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleGetConnectedClients",
+   "start_line": 298,
+   "end_line": 317,
+   "type": "FUNCTION",
+   "content_hash": "3d33b14310070076"
+  },
+  "handlers.go|handlers.go::HandleIssueCommandLegacy": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleIssueCommandLegacy",
+   "start_line": 318,
+   "end_line": 326,
+   "type": "FUNCTION",
+   "content_hash": "ff70a5330a0a66e6"
+  },
+  "handlers.go|handlers.go::HandleIssueCommand": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleIssueCommand",
+   "start_line": 327,
+   "end_line": 340,
+   "type": "FUNCTION",
+   "content_hash": "e7ee3ea3f2767848"
+  },
+  "handlers.go|handlers.go::enqueueCommand": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::enqueueCommand",
+   "start_line": 341,
+   "end_line": 359,
+   "type": "FUNCTION",
+   "content_hash": "aa32e8a8ad165f63"
+  },
+  "handlers.go|handlers.go::writeLogCSV": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::writeLogCSV",
+   "start_line": 360,
+   "end_line": 402,
+   "type": "FUNCTION",
+   "content_hash": "cf8ac40498a27311"
+  },
+  "handlers.go|handlers.go::HandleListClients": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleListClients",
+   "start_line": 403,
+   "end_line": 424,
+   "type": "FUNCTION",
+   "content_hash": "8f5119b99d8bd0fe"
+  },
+  "handlers.go|handlers.go::HandleGetResults": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::HandleGetResults",
+   "start_line": 425,
+   "end_line": 454,
+   "type": "FUNCTION",
+   "content_hash": "bad8eda44affd896"
+  },
+  "handlers.go|handlers.go::truncate": {
+   "file_path": "handlers.go",
+   "qualified_name": "handlers.go::truncate",
+   "start_line": 455,
+   "end_line": 460,
+   "type": "FUNCTION",
+   "content_hash": "f045bc7d1a1fa602"
+  },
+  "main.go|main.go::main": {
+   "file_path": "main.go",
+   "qualified_name": "main.go::main",
+   "start_line": 13,
+   "end_line": 87,
+   "type": "FUNCTION",
+   "content_hash": "814cf870b4f09c0c"
+  },
+  "schemas.go|schemas.go::InitializeCollections": {
+   "file_path": "schemas.go",
+   "qualified_name": "schemas.go::InitializeCollections",
+   "start_line": 10,
+   "end_line": 223,
+   "type": "FUNCTION",
+   "content_hash": "1f31cc66664ff306"
+  },
+  "web/js/dashboard.js|web/js/dashboard.js::loadDashboard": {
+   "file_path": "web/js/dashboard.js",
+   "qualified_name": "web/js/dashboard.js::loadDashboard",
+   "start_line": 10,
+   "end_line": 35,
+   "type": "FUNCTION",
+   "content_hash": "94760511c4657b8c"
+  },
+  "web/js/dashboard.js|web/js/dashboard.js::loadImplantsList": {
+   "file_path": "web/js/dashboard.js",
+   "qualified_name": "web/js/dashboard.js::loadImplantsList",
+   "start_line": 36,
+   "end_line": 61,
+   "type": "FUNCTION",
+   "content_hash": "961d34862cdd6622"
+  },
+  "web/js/dashboard.js|web/js/dashboard.js::openTerminal": {
+   "file_path": "web/js/dashboard.js",
+   "qualified_name": "web/js/dashboard.js::openTerminal",
+   "start_line": 62,
+   "end_line": 65,
+   "type": "FUNCTION",
+   "content_hash": "01d52c6166f10564"
+  },
+  "web/js/dashboard.js|web/js/dashboard.js::logout": {
+   "file_path": "web/js/dashboard.js",
+   "qualified_name": "web/js/dashboard.js::logout",
+   "start_line": 66,
+   "end_line": 76,
+   "type": "FUNCTION",
+   "content_hash": "e4c0061556a21366"
+  }
+ },
+ "components": [
+  {
+   "name": "project",
+   "description": "project groups 8 files (go, js, py, sh) around setup_modern_theme, StatusBar, __init__, update_status, update_time. Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de...",
+   "key_entities": [
+    {
+     "qualified_name": "app.py::setup_modern_theme",
+     "reference_file": "app.py",
+     "reference_start_line": 73,
+     "reference_end_line": 171
+    },
+    {
+     "qualified_name": "app.py::StatusBar",
+     "reference_file": "app.py",
+     "reference_start_line": 172,
+     "reference_end_line": 172
+    },
+    {
+     "qualified_name": "app.py::__init__",
+     "reference_file": "app.py",
+     "reference_start_line": 173,
+     "reference_end_line": 187
+    },
+    {
+     "qualified_name": "app.py::update_status",
+     "reference_file": "app.py",
+     "reference_start_line": 188,
+     "reference_end_line": 193
+    },
+    {
+     "qualified_name": "app.py::update_time",
+     "reference_file": "app.py",
+     "reference_start_line": 194,
+     "reference_end_line": 198
+    },
+    {
+     "qualified_name": "app.py::ModernTreeview",
+     "reference_file": "app.py",
+     "reference_start_line": 199,
+     "reference_end_line": 199
+    },
+    {
+     "qualified_name": "app.py::__init__",
+     "reference_file": "app.py",
+     "reference_start_line": 200,
+     "reference_end_line": 240
+    },
+    {
+     "qualified_name": "app.py::refresh_data",
+     "reference_file": "app.py",
+     "reference_start_line": 241,
+     "reference_end_line": 252
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "app.py",
+     "methods": [
+      "app.py::setup_modern_theme",
+      "app.py::StatusBar",
+      "app.py::__init__",
+      "app.py::update_status",
+      "app.py::update_time",
+      "app.py::ModernTreeview",
+      "app.py::__init__",
+      "app.py::refresh_data",
+      "app.py::set_title",
+      "app.py::ModernConsole",
+      "app.py::__init__",
+      "app.py::load_command_history",
+      "app.py::send_command",
+      "app.py::navigate_history_up",
+      "app.py::navigate_history_down",
+      "app.py::add_text",
+      "app.py::ImplantCard",
+      "app.py::__init__",
+      "app.py::load_latest_client_info",
+      "app.py::update_status_indicator",
+      "app.py::on_card_click",
+      "app.py::open_console",
+      "app.py::open_files",
+      "app.py::open_processes",
+      "app.py::load_os_image",
+      "app.py::toggle_view",
+      "app.py::show_table_view",
+      "app.py::show_card_view",
+      "app.py::login",
+      "app.py::show_notification",
+      "app.py::refresh_clients",
+      "app.py::select_client",
+      "app.py::create_beacon_tab",
+      "app.py::load_implant_config",
+      "app.py::create_intel_tab",
+      "app.py::create_section_header",
+      "app.py::load_intel_data",
+      "app.py::is_client_active",
+      "app.py::load_latest_client_info_dict",
+      "app.py::refresh_table_view",
+      "app.py::create_table_view_frame",
+      "app.py::on_table_select",
+      "app.py::toggle_global_view",
+      "app.py::create_section_header",
+      "app.py::load_intel_data",
+      "app.py::LogHandler",
+      "app.py::__init__",
+      "app.py::on_modified",
+      "app.py::process_log_file",
+      "app.py::process_queue",
+      "app.py::start_polling",
+      "app.py::stop_polling",
+      "app.py::auto_refresh_clients",
+      "app.py::load_implants_data",
+      "app.py::load_banners_data",
+      "app.py::load_access_log",
+      "app.py::upload_file",
+      "app.py::create_modern_ui",
+      "app.py::configure_canvas_width",
+      "app.py::configure_scroll_region",
+      "app.py::create_tools_grid",
+      "app.py::create_tool_card",
+      "app.py::create_modern_menu",
+      "app.py::setup_keyboard_shortcuts",
+      "app.py::export_logs",
+      "app.py::manage_payloads",
+      "app.py::show_statistics",
+      "app.py::show_settings",
+      "app.py::show_help",
+      "app.py::show_about",
+      "app.py::on_closing",
+      "app.py::main"
+     ]
+    },
+    {
+     "file_path": "beacon_sessions.go",
+     "methods": [
+      "beacon_sessions.go::beaconSession",
+      "beacon_sessions.go::BeaconSessionStore",
+      "beacon_sessions.go::NewBeaconSessionStore",
+      "beacon_sessions.go::sweep",
+      "beacon_sessions.go::Create",
+      "beacon_sessions.go::getLocked",
+      "beacon_sessions.go::get",
+      "beacon_sessions.go::Keys",
+      "beacon_sessions.go::BindClient",
+      "beacon_sessions.go::SealToBeacon",
+      "beacon_sessions.go::OpenFromBeacon",
+      "beacon_sessions.go::Drop",
+      "beacon_sessions.go::EncodeHandshakeResponse",
+      "beacon_sessions.go::BeaconNewCounter"
+     ]
+    },
+    {
+     "file_path": "crypto.go",
+     "methods": [
+      "crypto.go::beaconHandshakeMessage",
+      "crypto.go::BeaconSessionKeys",
+      "crypto.go::BeaconHybridResponder",
+      "crypto.go::base64DecodeStrict",
+      "crypto.go::Respond",
+      "crypto.go::deriveBeaconSessionKeys",
+      "crypto.go::keyFor",
+      "crypto.go::BeaconSealFrame",
+      "crypto.go::BeaconReplayWindow",
+      "crypto.go::NewBeaconReplayWindow",
+      "crypto.go::Accepts",
+      "crypto.go::Remember",
+      "crypto.go::BeaconOpenFrame"
+     ]
+    },
+    {
+     "file_path": "handlers.go",
+     "methods": [
+      "handlers.go::beaconReport",
+      "handlers.go::RegisterC2Routes",
+      "handlers.go::HandleBeaconHandshake",
+      "handlers.go::HandleLazyBeaconPoll",
+      "handlers.go::HandleLazyBeaconReport",
+      "handlers.go::touchClient",
+      "handlers.go::pendingCommand",
+      "handlers.go::recordResult",
+      "handlers.go::HandleLogin",
+      "handlers.go::HandleGetConnectedClients",
+      "handlers.go::HandleIssueCommandLegacy",
+      "handlers.go::HandleIssueCommand",
+      "handlers.go::enqueueCommand",
+      "handlers.go::writeLogCSV",
+      "handlers.go::HandleListClients",
+      "handlers.go::HandleGetResults",
+      "handlers.go::truncate"
+     ]
+    },
+    {
+     "file_path": "install.sh",
+     "methods": []
+    },
+    {
+     "file_path": "main.go",
+     "methods": [
+      "main.go::main"
+     ]
+    },
+    {
+     "file_path": "schemas.go",
+     "methods": [
+      "schemas.go::InitializeCollections"
+     ]
+    },
+    {
+     "file_path": "web/js/dashboard.js",
+     "methods": [
+      "web/js/dashboard.js::loadDashboard",
+      "web/js/dashboard.js::loadImplantsList",
+      "web/js/dashboard.js::openTerminal",
+      "web/js/dashboard.js::logout"
+     ]
+    }
+   ],
+   "component_id": "1",
+   "can_expand": true,
+   "components": [
+    {
+     "name": "root",
+     "description": "root groups 7 files (go, py, sh) around setup_modern_theme, StatusBar, __init__, update_status, update_time. Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de...",
+     "key_entities": [
+      {
+       "qualified_name": "app.py::setup_modern_theme",
+       "reference_file": "app.py",
+       "reference_start_line": 73,
+       "reference_end_line": 171
+      },
+      {
+       "qualified_name": "app.py::StatusBar",
+       "reference_file": "app.py",
+       "reference_start_line": 172,
+       "reference_end_line": 172
+      },
+      {
+       "qualified_name": "app.py::__init__",
+       "reference_file": "app.py",
+       "reference_start_line": 173,
+       "reference_end_line": 187
+      },
+      {
+       "qualified_name": "app.py::update_status",
+       "reference_file": "app.py",
+       "reference_start_line": 188,
+       "reference_end_line": 193
+      },
+      {
+       "qualified_name": "app.py::update_time",
+       "reference_file": "app.py",
+       "reference_start_line": 194,
+       "reference_end_line": 198
+      },
+      {
+       "qualified_name": "app.py::ModernTreeview",
+       "reference_file": "app.py",
+       "reference_start_line": 199,
+       "reference_end_line": 199
+      },
+      {
+       "qualified_name": "app.py::__init__",
+       "reference_file": "app.py",
+       "reference_start_line": 200,
+       "reference_end_line": 240
+      },
+      {
+       "qualified_name": "app.py::refresh_data",
+       "reference_file": "app.py",
+       "reference_start_line": 241,
+       "reference_end_line": 252
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "app.py",
+       "methods": [
+        "app.py::setup_modern_theme",
+        "app.py::StatusBar",
+        "app.py::__init__",
+        "app.py::update_status",
+        "app.py::update_time",
+        "app.py::ModernTreeview",
+        "app.py::__init__",
+        "app.py::refresh_data",
+        "app.py::set_title",
+        "app.py::ModernConsole",
+        "app.py::__init__",
+        "app.py::load_command_history",
+        "app.py::send_command",
+        "app.py::navigate_history_up",
+        "app.py::navigate_history_down",
+        "app.py::add_text",
+        "app.py::ImplantCard",
+        "app.py::__init__",
+        "app.py::load_latest_client_info",
+        "app.py::update_status_indicator",
+        "app.py::on_card_click",
+        "app.py::open_console",
+        "app.py::open_files",
+        "app.py::open_processes",
+        "app.py::load_os_image",
+        "app.py::toggle_view",
+        "app.py::show_table_view",
+        "app.py::show_card_view",
+        "app.py::login",
+        "app.py::show_notification",
+        "app.py::refresh_clients",
+        "app.py::select_client",
+        "app.py::create_beacon_tab",
+        "app.py::load_implant_config",
+        "app.py::create_intel_tab",
+        "app.py::create_section_header",
+        "app.py::load_intel_data",
+        "app.py::is_client_active",
+        "app.py::load_latest_client_info_dict",
+        "app.py::refresh_table_view",
+        "app.py::create_table_view_frame",
+        "app.py::on_table_select",
+        "app.py::toggle_global_view",
+        "app.py::create_section_header",
+        "app.py::load_intel_data",
+        "app.py::LogHandler",
+        "app.py::__init__",
+        "app.py::on_modified",
+        "app.py::process_log_file",
+        "app.py::process_queue",
+        "app.py::start_polling",
+        "app.py::stop_polling",
+        "app.py::auto_refresh_clients",
+        "app.py::load_implants_data",
+        "app.py::load_banners_data",
+        "app.py::load_access_log",
+        "app.py::upload_file",
+        "app.py::create_modern_ui",
+        "app.py::configure_canvas_width",
+        "app.py::configure_scroll_region",
+        "app.py::create_tools_grid",
+        "app.py::create_tool_card",
+        "app.py::create_modern_menu",
+        "app.py::setup_keyboard_shortcuts",
+        "app.py::export_logs",
+        "app.py::manage_payloads",
+        "app.py::show_statistics",
+        "app.py::show_settings",
+        "app.py::show_help",
+        "app.py::show_about",
+        "app.py::on_closing",
+        "app.py::main"
+       ]
+      },
+      {
+       "file_path": "beacon_sessions.go",
+       "methods": [
+        "beacon_sessions.go::beaconSession",
+        "beacon_sessions.go::BeaconSessionStore",
+        "beacon_sessions.go::NewBeaconSessionStore",
+        "beacon_sessions.go::sweep",
+        "beacon_sessions.go::Create",
+        "beacon_sessions.go::getLocked",
+        "beacon_sessions.go::get",
+        "beacon_sessions.go::Keys",
+        "beacon_sessions.go::BindClient",
+        "beacon_sessions.go::SealToBeacon",
+        "beacon_sessions.go::OpenFromBeacon",
+        "beacon_sessions.go::Drop",
+        "beacon_sessions.go::EncodeHandshakeResponse",
+        "beacon_sessions.go::BeaconNewCounter"
+       ]
+      },
+      {
+       "file_path": "crypto.go",
+       "methods": [
+        "crypto.go::beaconHandshakeMessage",
+        "crypto.go::BeaconSessionKeys",
+        "crypto.go::BeaconHybridResponder",
+        "crypto.go::base64DecodeStrict",
+        "crypto.go::Respond",
+        "crypto.go::deriveBeaconSessionKeys",
+        "crypto.go::keyFor",
+        "crypto.go::BeaconSealFrame",
+        "crypto.go::BeaconReplayWindow",
+        "crypto.go::NewBeaconReplayWindow",
+        "crypto.go::Accepts",
+        "crypto.go::Remember",
+        "crypto.go::BeaconOpenFrame"
+       ]
+      },
+      {
+       "file_path": "handlers.go",
+       "methods": [
+        "handlers.go::beaconReport",
+        "handlers.go::RegisterC2Routes",
+        "handlers.go::HandleBeaconHandshake",
+        "handlers.go::HandleLazyBeaconPoll",
+        "handlers.go::HandleLazyBeaconReport",
+        "handlers.go::touchClient",
+        "handlers.go::pendingCommand",
+        "handlers.go::recordResult",
+        "handlers.go::HandleLogin",
+        "handlers.go::HandleGetConnectedClients",
+        "handlers.go::HandleIssueCommandLegacy",
+        "handlers.go::HandleIssueCommand",
+        "handlers.go::enqueueCommand",
+        "handlers.go::writeLogCSV",
+        "handlers.go::HandleListClients",
+        "handlers.go::HandleGetResults",
+        "handlers.go::truncate"
+       ]
+      },
+      {
+       "file_path": "install.sh",
+       "methods": []
+      },
+      {
+       "file_path": "main.go",
+       "methods": [
+        "main.go::main"
+       ]
+      },
+      {
+       "file_path": "schemas.go",
+       "methods": [
+        "schemas.go::InitializeCollections"
+       ]
+      }
+     ],
+     "component_id": "1.1",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 118,
+     "top_symbols": [
+      {
+       "n": "setup_modern_theme",
+       "k": "function"
+      },
+      {
+       "n": "StatusBar",
+       "k": "class"
+      },
+      {
+       "n": "__init__",
+       "k": "method"
+      }
+     ],
+     "top_symbols_more": 108
+    },
+    {
+     "name": "web",
+     "description": "web groups 1 files (js) around loadDashboard, loadImplantsList, openTerminal, logout.",
+     "key_entities": [
+      {
+       "qualified_name": "web/js/dashboard.js::loadDashboard",
+       "reference_file": "web/js/dashboard.js",
+       "reference_start_line": 10,
+       "reference_end_line": 35
+      },
+      {
+       "qualified_name": "web/js/dashboard.js::loadImplantsList",
+       "reference_file": "web/js/dashboard.js",
+       "reference_start_line": 36,
+       "reference_end_line": 61
+      },
+      {
+       "qualified_name": "web/js/dashboard.js::openTerminal",
+       "reference_file": "web/js/dashboard.js",
+       "reference_start_line": 62,
+       "reference_end_line": 65
+      },
+      {
+       "qualified_name": "web/js/dashboard.js::logout",
+       "reference_file": "web/js/dashboard.js",
+       "reference_start_line": 66,
+       "reference_end_line": 76
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "web/js/dashboard.js",
+       "methods": [
+        "web/js/dashboard.js::loadDashboard",
+        "web/js/dashboard.js::loadImplantsList",
+        "web/js/dashboard.js::openTerminal",
+        "web/js/dashboard.js::logout"
+       ]
+      }
+     ],
+     "component_id": "1.2",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 4,
+     "top_symbols": [
+      {
+       "n": "loadDashboard",
+       "k": "function"
+      },
+      {
+       "n": "loadImplantsList",
+       "k": "function"
+      },
+      {
+       "n": "openTerminal",
+       "k": "function"
+      }
+     ],
+     "top_symbols_more": 1
+    }
+   ],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 122,
+   "top_symbols": [
+    {
+     "n": "setup_modern_theme",
+     "k": "function"
+    },
+    {
+     "n": "StatusBar",
+     "k": "class"
+    },
+    {
+     "n": "__init__",
+     "k": "method"
+    }
+   ],
+   "top_symbols_more": 112,
+   "hub": true
+  }
+ ],
+ "components_relations": []
+}

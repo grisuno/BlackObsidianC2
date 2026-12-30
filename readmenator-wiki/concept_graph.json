@@ -1,13 +1,45 @@
 {
   "concepts": [
     {
-      "name": "con",
+      "name": "beacon",
       "files": [
         "app.py",
+        "beacon_sessions.go",
         "crypto.go",
         "handlers.go"
       ],
-      "mentions": 5,
+      "mentions": 23,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "open",
+      "files": [
+        "app.py",
+        "beacon_sessions.go",
+        "crypto.go",
+        "web/js/dashboard.js"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "client",
+      "files": [
+        "app.py",
+        "beacon_sessions.go",
+        "handlers.go"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "handshake",
+      "files": [
+        "beacon_sessions.go",
+        "crypto.go",
+        "handlers.go"
+      ],
+      "mentions": 3,
       "confidence": "EXTRACTED"
     },
     {
@@ -17,6 +49,15 @@
         "web/js/dashboard.js"
       ],
       "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "create",
+      "files": [
+        "app.py",
+        "beacon_sessions.go"
+      ],
+      "mentions": 10,
       "confidence": "EXTRACTED"
     },
     {
@@ -38,24 +79,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "get",
-      "files": [
-        "crypto.go",
-        "handlers.go"
-      ],
-      "mentions": 6,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "clients",
-      "files": [
-        "app.py",
-        "handlers.go"
-      ],
-      "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "crea",
       "files": [
         "app.py",
@@ -65,84 +88,57 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "datos",
+      "name": "session",
+      "files": [
+        "beacon_sessions.go",
+        "crypto.go"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "clients",
+      "files": [
+        "app.py",
+        "handlers.go"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "get",
+      "files": [
+        "beacon_sessions.go",
+        "handlers.go"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "frame",
       "files": [
         "app.py",
         "crypto.go"
       ],
-      "mentions": 4,
+      "mentions": 3,
       "confidence": "EXTRACTED"
     },
     {
-      "name": "desde",
+      "name": "keys",
       "files": [
-        "app.py",
+        "beacon_sessions.go",
         "crypto.go"
       ],
-      "mentions": 4,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "handler",
-      "files": [
-        "app.py",
-        "handlers.go"
-      ],
-      "mentions": 4,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "open",
-      "files": [
-        "app.py",
-        "web/js/dashboard.js"
-      ],
-      "mentions": 4,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "compatible",
-      "files": [
-        "crypto.go",
-        "handlers.go"
-      ],
       "mentions": 3,
       "confidence": "EXTRACTED"
     },
     {
-      "name": "login",
+      "name": "new",
       "files": [
-        "app.py",
-        "handlers.go"
+        "beacon_sessions.go",
+        "crypto.go"
       ],
       "mentions": 3,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "logs",
-      "files": [
-        "app.py",
-        "handlers.go"
-      ],
-      "mentions": 3,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "usando",
-      "files": [
-        "crypto.go",
-        "schemas.go"
-      ],
-      "mentions": 3,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "funci",
-      "files": [
-        "app.py",
-        "handlers.go"
-      ],
-      "mentions": 2,
       "confidence": "EXTRACTED"
     },
     {
@@ -164,7 +160,7 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "nueva",
+      "name": "login",
       "files": [
         "app.py",
         "handlers.go"
@@ -173,19 +169,10 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "python",
+      "name": "seal",
       "files": [
-        "crypto.go",
-        "handlers.go"
-      ],
-      "mentions": 2,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "upload",
-      "files": [
-        "app.py",
-        "handlers.go"
+        "beacon_sessions.go",
+        "crypto.go"
       ],
       "mentions": 2,
       "confidence": "EXTRACTED"
@@ -193,15 +180,15 @@
   ],
   "relations": [],
   "dialectic": [
-    "Thesis: `clients` centralizes 2 files; Antithesis: `command` pulls 2 files with 2 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `clients` centralizes 2 files; Antithesis: `con` pulls 3 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `clients` centralizes 2 files; Antithesis: `funci` pulls 2 files with 2 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `clients` centralizes 2 files; Antithesis: `handler` pulls 2 files with 2 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `clients` centralizes 2 files; Antithesis: `log` pulls 2 files with 2 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `clients` centralizes 2 files; Antithesis: `login` pulls 2 files with 2 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `clients` centralizes 2 files; Antithesis: `logs` pulls 2 files with 2 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `clients` centralizes 2 files; Antithesis: `nueva` pulls 2 files with 2 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `clients` centralizes 2 files; Antithesis: `upload` pulls 2 files with 2 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `command` centralizes 2 files; Antithesis: `con` pulls 3 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `client` pulls 3 files with 3 shared (Jaccard 0.75); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `clients` pulls 2 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `command` pulls 2 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `create` pulls 2 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `frame` pulls 2 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `get` pulls 2 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `handshake` pulls 3 files with 3 shared (Jaccard 0.75); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `keys` pulls 2 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `log` pulls 2 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `login` pulls 2 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
   ]
 }
